@@ -42,6 +42,10 @@ export type DocMetadata = {
    */
   group?: string;
   /**
+   * Flag to indicate if the post should show a table of contents in the UI.
+   */
+  showToc?: boolean;
+  /**
    * Post creation date as an ISO date string (e.g. YYYY-MM-DD). Used for sorting.
    */
   createdAt: string;
