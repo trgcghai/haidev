@@ -74,7 +74,7 @@ export const components: MDXRemoteProps["components"] = {
       {...(props as ImageProps)}
       alt={props.alt}
       src={props.src}
-      className="mb-4 object-cover h-auto"
+      className={`mb-4 object-cover h-auto ${props.className}`}
       loading="eager"
       quality={100}
     />

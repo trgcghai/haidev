@@ -9,7 +9,13 @@ function parseFrontmatter(fileContent: string) {
   const file = matter(fileContent);
 
   return {
-    metadata: file.data as DocMetadata,
+    metadata: {
+      ...file.data,
+      showToc: file.data.showToc ?? true, // Default to true if not specified
+      pinned: file.data.pinned ?? false, // Default to false if not specified
+      hidden: file.data.hidden ?? false, // Default to false if not specified
+      featured: file.data.featured ?? false, // Default to false if not specified
+    } as DocMetadata,
     content: file.content,
   };
 }
