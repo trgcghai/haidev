@@ -4,26 +4,21 @@ description: Play audio with a seek bar, playback speed controls, and a compact 
 createdAt: "2026-12-10"
 ---
 
-## Usage
+## Examples
 
-Place a file at `public/sample.mp3`, then pass its public URL to the required `src` prop (a string).
+#### Standalone
 
-<CodeBlock
-  language="tsx"
-  className="mb-6"
-  title="page.tsx"
-  code='import { AudioPlayer } from "@/components/audio-player";
+Place your media file at `public/samples/audio.mp3` and pass its public URL to `src`. The player manages playback with its built-in controls. Click the timestamp to switch between elapsed and remaining time.
 
-export default function Example() {
-&#32;&#32;return <AudioPlayer src="/sample.mp3" />;
-}'
-/>
+<UsageExample name="audio-player-standalone" label="Standalone" />
 
-Click the timestamp to switch between elapsed and remaining time.
+#### Controlled
 
-## Keyboard controls
+Set `controls={false}` to hide the control panel and keep the seek bar available. The parent manages playback, volume, mute, and loop through their props and change callbacks. The fullscreen button expands the example container so the external controls stay accessible.
 
-Press <Kbd>Tab</Kbd> to focus the player to activate its shortcuts.
+<UsageExample name="audio-player-controlled" label="controlled" />
+
+### Keyboard controls
 
 | Key                                                                  | Action                                           |
 | -------------------------------------------------------------------- | ------------------------------------------------ |
@@ -33,3 +28,32 @@ Press <Kbd>Tab</Kbd> to focus the player to activate its shortcuts.
 | <Kbd>M</Kbd>                                                         | Mute or unmute                                   |
 | <Kbd> <LucideArrowUp /> </Kbd> / <Kbd> <LucideArrowDown /> </Kbd>    | Raise / lower volume by 5%                       |
 | <KbdGroup><Kbd>Ctrl</Kbd> + <Kbd>L</Kbd></KbdGroup>                  | Toggle loop if the browser releases the shortcut |
+
+### API reference
+
+| Prop                                                                                                       | Default        | Type                             | Description                                                       |
+| ---------------------------------------------------------------------------------------------------------- | -------------- | -------------------------------- | ----------------------------------------------------------------- |
+| `src` <span className="text-red-600" aria-hidden="true">\*</span><span className="sr-only">Required</span> | -              | `string`                         | Public URL of the media file.                                     |
+| `ref`                                                                                                      | -              | `Ref<PlayerHandle>`              | Exposes `seekTo(seconds)` for seeking from the parent.            |
+| `className`                                                                                                | -              | `string`                         | Additional classes for the player container.                      |
+| `aria-label`                                                                                               | `Audio player` | `string`                         | Accessible name of the player region.                             |
+| `controls`                                                                                                 | `true`         | `boolean`                        | Shows the control panel. The seek bar stays available when false. |
+| `preload`                                                                                                  | `"metadata"`   | `"none" \| "metadata" \| "auto"` | Hints how much media the browser should preload.                  |
+| `playing`                                                                                                  | -              | `boolean`                        | Controls playback. Starts paused when uncontrolled.               |
+| `onPlayingChange`                                                                                          | -              | `(playing: boolean) => void`     | Receives play and pause requests and playback stops.              |
+| `volume`                                                                                                   | -              | `number`                         | Controls the volume (0–1).                                        |
+| `defaultVolume`                                                                                            | `1`            | `number`                         | Initial volume (0–1) when uncontrolled.                           |
+| `onVolumeChange`                                                                                           | -              | `(volume: number) => void`       | Receives the new volume (0–1).                                    |
+| `muted`                                                                                                    | -              | `boolean`                        | Controls the mute state.                                          |
+| `defaultMuted`                                                                                             | `false`        | `boolean`                        | Initial mute state when uncontrolled.                             |
+| `onMutedChange`                                                                                            | -              | `(muted: boolean) => void`       | Receives the new mute state.                                      |
+| `playbackRate`                                                                                             | -              | `number`                         | Controls the playback speed multiplier.                           |
+| `defaultPlaybackRate`                                                                                      | `1`            | `number`                         | Initial playback speed multiplier when uncontrolled.              |
+| `onPlaybackRateChange`                                                                                     | -              | `(playbackRate: number) => void` | Receives the new playback speed multiplier.                       |
+| `loop`                                                                                                     | -              | `boolean`                        | Controls the repeat mode.                                         |
+| `defaultLoop`                                                                                              | `false`        | `boolean`                        | Initial repeat mode when uncontrolled.                            |
+| `onLoopChange`                                                                                             | -              | `(loop: boolean) => void`        | Receives the new repeat mode.                                     |
+| `onTimeUpdate`                                                                                             | -              | `(seconds: number) => void`      | Reports the current playback position in seconds.                 |
+| `onDurationChange`                                                                                         | -              | `(seconds: number) => void`      | Reports a change in media duration in seconds.                    |
+| `onEnded`                                                                                                  | -              | `() => void`                     | Runs when playback reaches the end.                               |
+| `onError`                                                                                                  | -              | `(message: string) => void`      | Receives a player error message.                                  |
