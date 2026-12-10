@@ -1,18 +1,13 @@
-import { VideoPlayer } from "@/app/[lang]/playground/video-player";
-import { Separator } from "@/components/ui/separator";
+import { AudioPlayer } from "./audio-player";
+import { VideoPlayer } from "./video-player";
 
-const page = () => {
+export default function PlaygroundPage() {
   return (
-    <>
-      <video controls src={"/playground/video.mp4"} />
+    <div className="mx-auto grid w-full max-w-3xl gap-3">
+      <VideoPlayer src="/playground/video.mp4" />
+      <AudioPlayer src="/playground/audio.mp3" />
 
-      <VideoPlayer src={"/playground/video.mp4"} />
-
-      <Separator />
-
-      <audio controls src={"/playground/audio.mp3"} />
-    </>
+      {/* <video src="/playground/video.mp4" controls /> */}
+    </div>
   );
-};
-
-export default page;
+}
