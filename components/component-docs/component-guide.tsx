@@ -65,14 +65,7 @@ export default async function ComponentGuide({
       .flatMap((entry) => entry.files)
       .map(async (file) => ({
         name: path.basename(file.path),
-        code: await readFile(
-          path.join(
-            process.cwd(),
-            "registry/components/components",
-            path.basename(file.path),
-          ),
-          "utf8",
-        ),
+        code: await readFile(path.join(process.cwd(), file.path), "utf8"),
       })),
   );
 
@@ -97,7 +90,10 @@ export default async function ComponentGuide({
             <CodeBlock
               filename={slug + "-demo.tsx"}
               language="tsx"
-              code={exampleCode.replace("../components/", "@/components/")}
+              code={exampleCode.replace(
+                "../components/players/",
+                "@/components/",
+              )}
             />
           </TabsContent>
         </Tabs>
@@ -151,7 +147,7 @@ export default async function ComponentGuide({
                         aria-hidden
                         className="size-4 shrink-0 text-muted-foreground"
                       />
-                      <span className="truncate font-mono text-xs">
+                      <span className="truncate font-mono text-sm">
                         {source.name}
                       </span>
                       <ChevronRight

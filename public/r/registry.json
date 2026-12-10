@@ -16,11 +16,12 @@
         "card",
         "slider",
         "select",
-        "@haidev/player-shortcuts"
+        "tooltip",
+        "@haidev/player-helpers"
       ],
       "files": [
         {
-          "path": "registry/components/components/audio-player.tsx",
+          "path": "registry/components/components/players/audio-player.tsx",
           "type": "registry:component"
         }
       ]
@@ -37,24 +38,28 @@
         "button",
         "card",
         "slider",
+        "tooltip",
         "@haidev/player-select",
-        "@haidev/player-shortcuts"
+        "@haidev/player-helpers"
       ],
       "files": [
         {
-          "path": "registry/components/components/video-player.tsx",
+          "path": "registry/components/components/players/video-player.tsx",
           "type": "registry:component"
         }
       ]
     },
     {
-      "name": "player-shortcuts",
+      "name": "player-helpers",
       "type": "registry:component",
-      "title": "Player Shortcuts",
-      "registryDependencies": ["tooltip"],
+      "title": "Player Helpers",
       "files": [
         {
-          "path": "registry/components/components/player-shortcuts.tsx",
+          "path": "registry/components/components/players/usePlayer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/components/players/player-helpers.tsx",
           "type": "registry:component"
         }
       ]
@@ -70,7 +75,7 @@
       ],
       "files": [
         {
-          "path": "registry/components/components/player-select.tsx",
+          "path": "registry/components/components/players/player-select.tsx",
           "type": "registry:component"
         }
       ]
