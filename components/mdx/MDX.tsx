@@ -1,3 +1,4 @@
+import { ExamplePreview } from "@/components/component-docs/example-preview";
 import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import Image, { ImageProps } from "next/image";
 import {
@@ -132,6 +133,7 @@ export const components: MDXRemoteProps["components"] = {
       </span>
     </li>
   ),
+  ComponentPreview: ExamplePreview,
   LinkGithubButton,
   Carousel,
   Steps: ({ className, ...props }: React.ComponentProps<"div">) => (
