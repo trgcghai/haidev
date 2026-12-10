@@ -59,7 +59,7 @@ export default function PlaygroundPage() {
       </div>
       <VideoPlayer
         ref={video}
-        src="/samples/video.mp4"
+        src="/samples/video.mov"
         playing={active === "video"}
         onPlayingChange={(playing) => changePlayback("video", playing)}
         muted={muted}
