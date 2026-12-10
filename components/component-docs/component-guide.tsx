@@ -3,18 +3,16 @@ import path from "node:path";
 import { Install } from "@/components/component-docs/install";
 import { PackageManagerCommand } from "./package-manager-command";
 import { CodeBlock } from "./code-block";
-import { ComponentPreview } from "./component-preview";
+import { UsageExample } from "./usage-example";
 import { ChevronRight, FileCode2 } from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import registry from "@/registry.json";
 import { cn } from "@/lib/utils";
 import { Heading } from "@/components/ui/heading";
-import { examples } from "@/registry/components/examples/__index__";
 
 export default async function ComponentGuide({
   slug,
@@ -27,17 +25,6 @@ export default async function ComponentGuide({
     "relative space-y-3 ps-9 pb-6 last:pb-0",
     "before:absolute before:start-0 before:top-0 before:grid before:size-6 before:place-items-center before:rounded-full before:border before:border-border before:bg-muted before:text-xs before:font-medium before:text-muted-foreground before:content-[counter(list-item)]",
     "after:absolute after:start-[calc(0.75rem-0.5px)] after:top-6 after:bottom-0 after:w-px after:bg-border",
-  );
-
-  const Example = examples[slug as keyof typeof examples];
-
-  const exampleCode = await readFile(
-    path.join(
-      process.cwd(),
-      "registry/components/examples",
-      slug + "-example.tsx",
-    ),
-    "utf8",
   );
 
   const item = registry.items.find((item) => item.name === slug)!;
@@ -72,31 +59,7 @@ export default async function ComponentGuide({
   return (
     <>
       <section id="preview" aria-label="Preview" className="mb-6">
-        <Tabs defaultValue="preview">
-          <TabsList aria-label={title}>
-            <TabsTrigger className="p-3 text-sm" value="preview">
-              Preview
-            </TabsTrigger>
-            <TabsTrigger className="p-3 text-sm" value="code">
-              Code
-            </TabsTrigger>
-          </TabsList>
-          <TabsContent value="preview">
-            <ComponentPreview fullWidth>
-              <Example />
-            </ComponentPreview>
-          </TabsContent>
-          <TabsContent value="code">
-            <CodeBlock
-              filename={slug + "-demo.tsx"}
-              language="tsx"
-              code={exampleCode.replace(
-                "../components/players/",
-                "@/components/",
-              )}
-            />
-          </TabsContent>
-        </Tabs>
+        <UsageExample name={slug} label={title} />
       </section>
       <section className="mb-6 space-y-3">
         <Heading

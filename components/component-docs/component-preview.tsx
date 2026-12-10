@@ -45,7 +45,7 @@ export function ComponentPreview({
     <div
       data-slot="component-preview"
       className={cn(
-        "w-full min-w-0 max-w-full rounded-lg border bg-background",
+        "w-full min-w-0 max-w-full rounded-xl border bg-background",
         className,
       )}
     >
@@ -74,7 +74,12 @@ export function ComponentPreview({
           alignItems: `safe ${verticalAlign}`,
         }}
       >
-        <div className={cn("min-w-0 max-w-full", fullWidth && "w-full")}>
+        <div
+          className={cn(
+            "min-w-0 max-w-full flex items-center justify-center",
+            fullWidth && "w-full",
+          )}
+        >
           {children}
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { UsageExample } from "@/components/component-docs/usage-example";
 import { CodeBlock } from "@/components/component-docs/code-block";
 import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import Image, { ImageProps } from "next/image";
@@ -135,6 +136,7 @@ export const components: MDXRemoteProps["components"] = {
       </span>
     </li>
   ),
+  UsageExample,
   CodeBlock,
   Kbd: (props) => <Kbd className="rounded-sm text-sm" {...props} />,
   KbdGroup,
