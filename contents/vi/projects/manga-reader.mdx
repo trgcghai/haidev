@@ -1,8 +1,8 @@
 ---
 title: "Manga Reader"
-description: "Giới thiệu về dự án Manga Reader ưu tiên hoạt động cục bộ (local-first), bao gồm các công nghệ sử dụng, tính năng, quy trình thiết lập, quy trình đóng góp và thông tin về giấy phép."
+description: "Ứng dụng đọc manga và truyện tranh tự lưu trữ, giúp quản lý bộ sưu tập, lưu tiến độ đọc và theo dõi chương mới từ các nguồn do bạn cấu hình."
 featured: true
-keywords: manga, trình đọc manga, tự lưu trữ (self-hosted), ứng dụng tự lưu trữ
+keywords: manga, đọc truyện tranh, quản lý thư viện truyện, ứng dụng tự lưu trữ
 tags: react, tanstack, nestjs, PostgreSQL, docker
 createdAt: "2026-08-28"
 updatedAt: "2026-08-28"
@@ -12,60 +12,66 @@ updatedAt: "2026-08-28"
 
 ## Tổng quan
 
-Là 1 FOSS để đọc manga và quản lý thư viện của bản thân. Mô hình self-host, mọi dữ liệu nằm trên máy của bạn. Các tính năng chính bao gồm đọc truyện, quản lý thư viện, tiến trình đọc, theo dõi tiến độ bộ truyện dựa vào các manga sites khác.
+Manga Reader là ứng dụng web miễn phí, mã nguồn mở, giúp bạn tập hợp và quản lý bộ sưu tập manga, truyện tranh ở một nơi. Bạn có thể sắp xếp các bộ truyện, chương và bản dịch, đọc ngay trên trình duyệt và tiếp tục từ vị trí đã dừng nhờ tính năng lưu tiến độ đọc. Tính năng theo dõi tùy chọn kiểm tra các nguồn do bạn cấu hình để cập nhật thông tin về chương mới, giúp bạn theo dõi lịch ra chương bên cạnh việc quản lý bộ sưu tập riêng. Được thiết kế để tự lưu trữ (self-hosted), ứng dụng cho phép bạn chủ động quản lý thư viện và hạ tầng lưu trữ của mình.
 
 ## Công nghệ sử dụng
 
-Dự án sử dụng kiến ​​trúc full-stack dựa trên TypeScript.
+Dự án sử dụng TypeScript cho cả frontend và backend, với giao diện React, API NestJS cùng các dịch vụ riêng cho cơ sở dữ liệu, bộ nhớ đệm và lưu trữ tệp.
 
 - `Backend`: NestJS
-- `Frontend`: React, TanStack, ShadcnUI, TailwindCSS
-- `Storage`: MinIO
-- `Database & Caching`: PostgreSQL, Redis
-- `Packaging`: Docker compose
+- `Frontend`: React, TanStack Start, Vite, shadcn/ui, Tailwind CSS
+- `Lưu trữ`: Dịch vụ lưu trữ đối tượng tương thích S3, chẳng hạn như MinIO
+- `Cơ sở dữ liệu & Bộ nhớ đệm`: PostgreSQL và Redis
+- `Đóng gói`: Docker Compose
 
-## Cách sử dụng
+## Cách chạy dự án
 
-Cách được khuyến nghị là dùng Docker Compose từ thư mục gốc:
+Để chạy ứng dụng ở chế độ phát triển bằng Docker Compose, hãy cài Docker có hỗ trợ Compose và chuẩn bị PostgreSQL, Redis cùng dịch vụ lưu trữ tương thích S3 với một bucket đã tạo sẵn. Clone repository và tạo tệp cấu hình cục bộ:
 
 ```bash
-git clone https://github.com/trgcghai/Manga-Reader.git
+git clone https://github.com/trgcghai/Manga-Reader-2.0.git
+cd Manga-Reader
+cp .env.example .env
 ```
+
+Điền thông tin kết nối cơ sở dữ liệu, Redis và dịch vụ lưu trữ vào `.env`, sử dụng các địa chỉ có thể truy cập từ bên trong Docker. Với Docker Desktop, các dịch vụ chạy trên máy chủ thường có thể được truy cập qua `host.docker.internal`. Đặt `STORAGE_PUBLIC_URL` thành địa chỉ dịch vụ lưu trữ mà trình duyệt có thể truy cập. Khi chạy môi trường phát triển trên máy cá nhân, đặt `PORT=3001`, `FRONTEND_URL=http://localhost:4000` và `VITE_API_URL=http://localhost:4001`, sau đó khởi động ứng dụng:
 
 ```bash
 docker compose up -d --build
 ```
 
-Bên dưới là các port mặc định của docker compose, bạn có thể tùy chỉnh port nếu nó trùng với port bạn đang sử dụng. Nếu bạn đã có sẵn MinIO, có thể sử dụng MinIO của bạn và tắt MinIO trong compose đi.
+Tệp Compose khởi động frontend và backend; PostgreSQL, Redis và dịch vụ lưu trữ đối tượng được chạy riêng. Nếu cần, bạn có thể đổi cổng trên máy chủ trong `docker-compose.yml`, rồi cập nhật các URL tương ứng trong `.env`. Mã nguồn được sao chép vào image, vì vậy sau khi sửa mã, bạn cần build lại image của dịch vụ có thay đổi.
 
-| Dịch vụ       | URL                     |
-| ------------- | ----------------------- |
-| Frontend      | `http://localhost:3000` |
-| Backend       | `http://localhost:3001` |
-| MinIO Console | `http://localhost:9001` |
+Các địa chỉ truy cập cục bộ:
 
-Bạn cũng có thể chạy thủ công từng ứng dụng.
+| Dịch vụ      | URL                         |
+| ------------ | --------------------------- |
+| Frontend     | `http://localhost:4000`     |
+| Backend      | `http://localhost:4001`     |
+| Tài liệu API | `http://localhost:4001/api` |
 
-Backend:
+Bạn cũng có thể chạy thủ công cả hai ứng dụng bằng Node.js 22.12 trở lên và npm, cùng các dịch vụ cơ sở dữ liệu, bộ nhớ đệm và lưu trữ được quản lý riêng như trên. Chạy các nhóm lệnh dưới đây trong những cửa sổ terminal riêng, bắt đầu từ thư mục gốc của repository.
+
+Backend: sao chép `.env.example` thành `backend/.env`, cấu hình kết nối đến các dịch vụ và đặt `PORT=3001`, `FRONTEND_URL=http://localhost:3000`.
 
 ```bash
 cd backend
-npm install
+npm ci
 npm run start:dev
 ```
 
-Frontend:
+Frontend: tạo tệp `frontend/.env.local` với nội dung `VITE_API_URL=http://localhost:3001`. Sau khi máy chủ phát triển khởi động, truy cập `http://localhost:3000`.
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
 ## Giấy phép
 
-Dự án này được cấp phép theo Giấy phép MIT (MIT License).
+Dự án được phát hành theo giấy phép MIT.
 
 ## Liên kết
 
-<LinkGithubButton href="https://github.com/trgcghai/Manga-Reader" />
+<LinkGithubButton href="https://github.com/trgcghai/Manga-Reader-2.0" />

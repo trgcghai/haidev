@@ -1,6 +1,6 @@
 ---
 title: "Manga Reader"
-description: "An introduction to the local-first Manga Reader project, including its stack, features, setup, contribution workflow, and license notes."
+description: "A self-hosted manga and comic reader for organizing your collection, saving reading progress, and following chapter updates from sources you configure."
 featured: true
 keywords: manga, manga reader, self-hosted, self-hosted application
 tags: react, tanstack, nestjs, PostgreSQL, docker
@@ -12,55 +12,59 @@ updatedAt: "2026-08-28"
 
 ## Overview
 
-A FOSS for reading and managing your manga / comic library. Self-hosted, everything stays on your computer. The main features includes reading, manga / comic management, reading progress, tracking manga progress based from 3rd sources such as other manga sites.
+Manga Reader is a free, open-source web application that brings your manga and comic collection into one place. You can organize titles, chapters, and translations, read in your browser, and pick up where you left off with saved reading progress. Optional tracking checks sources you configure for chapter updates, helping you follow releases alongside your own collection. Designed for self-hosting, the app keeps you in control of your library and the infrastructure that stores it.
 
 ## Stack
 
-The project uses a TypeScript-based full-stack architecture.
+The project uses TypeScript across the frontend and backend, with a React interface, a NestJS API, and dedicated services for data, caching, and file storage.
 
 - `Backend`: NestJS
-- `Frontend`: React, TanStack, ShadcnUI, TailwindCSS
-- `Storage`: MinIO
-- `Database & Caching`: PostgreSQL, Redis
+- `Frontend`: React, TanStack Start, Vite, shadcn/ui, Tailwind CSS
+- `Storage`: S3-compatible object storage, such as MinIO
+- `Database & Caching`: PostgreSQL and Redis
 - `Packaging`: Docker Compose
 
 ## How to Run
 
-The recommended way to run the project is with Docker Compose from the repository root:
+To run the development app with Docker Compose, install Docker with Compose support and prepare PostgreSQL, Redis, and S3-compatible storage with an existing bucket. Clone the repository and create your local configuration:
 
 ```bash
-git clone https://github.com/trgcghai/Manga-Reader.git
+git clone https://github.com/trgcghai/Manga-Reader-2.0.git
+cd Manga-Reader
+cp .env.example .env
 ```
+
+Fill in the database, Redis, and storage settings in `.env`, using addresses reachable from inside Docker. On Docker Desktop, services running on your host can usually be reached through `host.docker.internal`. Set `STORAGE_PUBLIC_URL` to a storage URL your browser can reach. For local development, use `PORT=3001`, `FRONTEND_URL=http://localhost:4000`, and `VITE_API_URL=http://localhost:4001`, then start the app:
 
 ```bash
 docker compose up -d --build
 ```
 
-Below are the default ports of the compose, you can modify as you want if it conflicts with your existed ports. If you already have your MinIO, feel free to use it and shut the MinIO of the compose off.
+The Compose file starts the frontend and backend; PostgreSQL, Redis, and object storage run separately. You can change the host ports in `docker-compose.yml` if needed, then update the corresponding URLs in `.env`. Source files are copied into the images, so rebuild the affected service after making code changes.
 
 Common local URLs:
 
-| Service       | URL                     |
-| ------------- | ----------------------- |
-| Frontend      | `http://localhost:3000` |
-| Backend       | `http://localhost:3001` |
-| MinIO Console | `http://localhost:9001` |
+| Service           | URL                         |
+| ----------------- | --------------------------- |
+| Frontend          | `http://localhost:4000`     |
+| Backend           | `http://localhost:4001`     |
+| API documentation | `http://localhost:4001/api` |
 
-You can also run each app manually.
+You can also run both apps manually with Node.js 22.12 or later and npm, using the same separately managed database, cache, and storage services. Run the following commands from the repository root in separate terminals.
 
-Backend:
+Backend: copy `.env.example` to `backend/.env`, configure the service connections, and set `PORT=3001` and `FRONTEND_URL=http://localhost:3000`.
 
 ```bash
 cd backend
-npm install
+npm ci
 npm run start:dev
 ```
 
-Frontend:
+Frontend: create `frontend/.env.local` with `VITE_API_URL=http://localhost:3001`. Once the development server starts, open `http://localhost:3000`.
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -70,4 +74,4 @@ This project is licensed under the MIT License.
 
 ## Links
 
-<LinkGithubButton href="https://github.com/trgcghai/Manga-Reader" />
+<LinkGithubButton href="https://github.com/trgcghai/Manga-Reader-2.0" />
