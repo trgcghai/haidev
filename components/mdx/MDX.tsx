@@ -1,4 +1,4 @@
-import { ExamplePreview } from "@/components/component-docs/example-preview";
+import { CodeBlock } from "@/components/component-docs/code-block";
 import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import Image, { ImageProps } from "next/image";
 import {
@@ -10,6 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Heading } from "@/components/ui/heading";
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import { Code } from "@/components/ui/typography";
 import Link from "next/link";
 import { remarkHeading } from "fumadocs-core/mdx-plugins";
@@ -19,6 +20,7 @@ import remarkGfm from "remark-gfm";
 import LinkGithubButton from "@/components/projects/link-github-button";
 import Carousel from "@/components/common/carousel";
 import { cn } from "@/lib/utils";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Space } from "lucide-react";
 
 export const components: MDXRemoteProps["components"] = {
   h1: (props: React.ComponentProps<"h1">) => (
@@ -133,7 +135,9 @@ export const components: MDXRemoteProps["components"] = {
       </span>
     </li>
   ),
-  ComponentPreview: ExamplePreview,
+  CodeBlock,
+  Kbd: (props) => <Kbd className="rounded-sm text-sm" {...props} />,
+  KbdGroup,
   LinkGithubButton,
   Carousel,
   Steps: ({ className, ...props }: React.ComponentProps<"div">) => (
@@ -151,6 +155,24 @@ export const components: MDXRemoteProps["components"] = {
   ),
 };
 
+export const iconComponents: MDXRemoteProps["components"] = {
+  LucideSpace: (props) => (
+    <Space className="size-4" aria-hidden={true} {...props} />
+  ),
+  LucideArrowRight: (props) => (
+    <ArrowRight className="size-4" aria-hidden={true} {...props} />
+  ),
+  LucideArrowLeft: (props) => (
+    <ArrowLeft className="size-4" aria-hidden={true} {...props} />
+  ),
+  LucideArrowUp: (props) => (
+    <ArrowUp className="size-4" aria-hidden={true} {...props} />
+  ),
+  LucideArrowDown: (props) => (
+    <ArrowDown className="size-4" aria-hidden={true} {...props} />
+  ),
+};
+
 const options: MDXRemoteProps["options"] = {
   mdxOptions: {
     remarkPlugins: [remarkGfm, remarkHeading],
@@ -162,7 +184,13 @@ const options: MDXRemoteProps["options"] = {
 };
 
 const MDX = ({ code }: { code: string }) => {
-  return <MDXRemote source={code} components={components} options={options} />;
+  return (
+    <MDXRemote
+      source={code}
+      components={{ ...components, ...iconComponents }}
+      options={options}
+    />
+  );
 };
 
 export default MDX;
