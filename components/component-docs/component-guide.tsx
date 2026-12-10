@@ -11,16 +11,10 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import AudioExample from "@/registry/components/examples/audio-player-example";
-import VideoExample from "@/registry/components/examples/video-player-example";
 import registry from "@/registry.json";
 import { cn } from "@/lib/utils";
 import { Heading } from "@/components/ui/heading";
-
-const examples = {
-  "audio-player": AudioExample,
-  "video-player": VideoExample,
-};
+import { examples } from "@/registry/components/examples/__index__";
 
 export default async function ComponentGuide({
   slug,
