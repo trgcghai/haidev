@@ -1,6 +1,15 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { Install, Snippet } from "@/components/component-docs/install";
+import { Install } from "@/components/component-docs/install";
+import { PackageManagerCommand } from "./package-manager-command";
+import { CodeBlock } from "./code-block";
+import { ComponentPreview } from "./component-preview";
+import { ChevronRight, FileCode2 } from "lucide-react";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import AudioExample from "@/registry/components/examples/audio-player-example";
 import VideoExample from "@/registry/components/examples/video-player-example";
@@ -70,21 +79,23 @@ export default async function ComponentGuide({
       <section id="preview" aria-label="Preview" className="mb-6">
         <Tabs defaultValue="preview">
           <TabsList aria-label={title}>
-            <TabsTrigger className="p-2 text-sm" value="preview">
+            <TabsTrigger className="p-3 text-sm" value="preview">
               Preview
             </TabsTrigger>
-            <TabsTrigger className="p-2 text-sm" value="code">
+            <TabsTrigger className="p-3 text-sm" value="code">
               Code
             </TabsTrigger>
           </TabsList>
           <TabsContent value="preview">
-            <Example />
+            <ComponentPreview fullWidth>
+              <Example />
+            </ComponentPreview>
           </TabsContent>
           <TabsContent value="code">
-            <Snippet
-              code={exampleCode
-                .replace("../components/", "@/components/")
-                .trim()}
+            <CodeBlock
+              filename={slug + "-demo.tsx"}
+              language="tsx"
+              code={exampleCode.replace("../components/", "@/components/")}
             />
           </TabsContent>
         </Tabs>
@@ -97,25 +108,55 @@ export default async function ComponentGuide({
           slug={slug}
           sourceInstructions={
             <div className="space-y-3 text-sm">
+              {packages.length > 0 && (
+                <>
+                  <p>
+                    Install the package dependencies in your base-mira project.
+                  </p>
+                  <PackageManagerCommand
+                    mode="install"
+                    command={packages.join(" ")}
+                  />
+                </>
+              )}
+              {dependencies.length > 0 && (
+                <>
+                  <p>Add the required shadcn/ui components.</p>
+                  <PackageManagerCommand
+                    command={`shadcn@latest add ${dependencies.join(" ")}`}
+                  />
+                </>
+              )}
               <p>
-                In a base-mira shadcn/ui project, install these packages and
-                components with npm or the equivalent commands.
-              </p>
-              <Snippet
-                code={`npm install ${packages.join(" ")}\nnpx shadcn@latest add ${dependencies.join(" ")}`}
-              />
-              <p>
-                Save these files together in the directory mapped to
-                @/components. Adjust the imports if your project uses a
-                different alias.
+                Copy these files into your project and import the component
+                where you need it.
               </p>
               {sources.map((source) => (
-                <details key={source.name}>
-                  <summary className="cursor-pointer py-1 font-mono">
-                    {source.name}
-                  </summary>
-                  <Snippet code={source.code.trim()} />
-                </details>
+                <Collapsible
+                  key={source.name}
+                  className="min-w-0 overflow-hidden rounded-lg border bg-muted/40"
+                >
+                  <CollapsibleTrigger className="group flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+                    <FileCode2
+                      aria-hidden
+                      className="size-4 shrink-0 text-muted-foreground"
+                    />
+                    <span className="truncate font-mono text-xs">
+                      {source.name}
+                    </span>
+                    <ChevronRight
+                      aria-hidden
+                      className="ml-auto size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-aria-expanded:rotate-90 motion-reduce:transition-none"
+                    />
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-200 ease-in-out data-starting-style:h-0 data-starting-style:opacity-0 data-ending-style:h-0 data-ending-style:opacity-0 motion-reduce:transition-none">
+                    <CodeBlock
+                      className="rounded-none border-0 border-t bg-transparent"
+                      language="tsx"
+                      code={source.code}
+                    />
+                  </CollapsibleContent>
+                </Collapsible>
               ))}
             </div>
           }
