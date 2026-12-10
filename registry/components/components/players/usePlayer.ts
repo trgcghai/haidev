@@ -13,6 +13,7 @@ export type PlayerHandle = { seekTo: (seconds: number) => void };
 
 export type PlayerProps = {
   src: string;
+  controls?: boolean;
   ref?: Ref<PlayerHandle>;
   className?: string;
   "aria-label"?: string;

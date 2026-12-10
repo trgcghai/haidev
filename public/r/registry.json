@@ -38,8 +38,8 @@
         "button",
         "card",
         "slider",
-        "tooltip",
         "@haidev/player-select",
+        "tooltip",
         "@haidev/player-helpers"
       ],
       "files": [
