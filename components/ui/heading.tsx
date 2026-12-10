@@ -11,15 +11,6 @@ type HeadingProps<T extends HeadingTypes> = React.ComponentProps<T> & {
   as?: T;
 };
 
-const headingTags: Record<HeadingTypes, string> = {
-  h1: "#",
-  h2: "##",
-  h3: "###",
-  h4: "####",
-  h5: "#####",
-  h6: "######",
-};
-
 export function Heading<T extends HeadingTypes = "h1">({
   as,
   className,
@@ -30,7 +21,7 @@ export function Heading<T extends HeadingTypes = "h1">({
   if (!props.id) {
     return (
       <Comp className={className} {...props}>
-        {headingTags[Comp]} {props.children}
+        {props.children}
       </Comp>
     );
   }
@@ -44,7 +35,7 @@ export function Heading<T extends HeadingTypes = "h1">({
       {...props}
     >
       <a href={`#${props.id}`} className="peer not-prose">
-        {headingTags[Comp]} {props.children}
+        {props.children}
       </a>
 
       <CopyButton
