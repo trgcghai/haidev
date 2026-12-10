@@ -22,6 +22,7 @@
   "menuColor": "default",
   "menuAccent": "subtle",
   "registries": {
+    "@haidev": "https://haidev.id.vn/r/{name}.json",
     "@fancy": "https://fancycomponents.dev/r/{name}.json",
     "@ncdai": "https://chanhdai.com/r/{name}.json",
     "@bklit": "https://ui.bklit.com/r/{name}.json"

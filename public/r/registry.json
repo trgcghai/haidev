@@ -1,0 +1,79 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "haidev",
+  "homepage": "https://haidev.id.vn",
+  "items": [
+    {
+      "name": "audio-player",
+      "type": "registry:component",
+      "title": "Audio Player",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "card",
+        "slider",
+        "select",
+        "@haidev/player-shortcuts"
+      ],
+      "files": [
+        {
+          "path": "registry/components/components/audio-player.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:component",
+      "title": "Video Player",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "card",
+        "slider",
+        "@haidev/player-select",
+        "@haidev/player-shortcuts"
+      ],
+      "files": [
+        {
+          "path": "registry/components/components/video-player.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "player-shortcuts",
+      "type": "registry:component",
+      "title": "Player Shortcuts",
+      "registryDependencies": ["tooltip"],
+      "files": [
+        {
+          "path": "registry/components/components/player-shortcuts.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "player-select",
+      "type": "registry:component",
+      "title": "Player Select",
+      "description": "A Base UI select that can render its popup inside a fullscreen player.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/components/components/player-select.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
