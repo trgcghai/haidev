@@ -1,4 +1,4 @@
-import { registries } from "@/registry/tools";
+import { registries } from "@/registry/tools/tools";
 import { lang } from "next/root-params";
 import { cache } from "react";
 
