@@ -63,7 +63,7 @@ export const components: MDXRemoteProps["components"] = {
   ),
   p: (props) => (
     <p
-      className="md:text-base text-secondary-foreground/80 mb-6 text-wrap tracking-wide wrap-normal"
+      className="md:text-base text-secondary-foreground/80 mb-6 text-wrap tracking-wide wrap-normal leading-loose"
       {...props}
     >
       {props.children}
@@ -81,13 +81,13 @@ export const components: MDXRemoteProps["components"] = {
   ),
   pre: (props) => (
     <pre
-      className="rounded-xl border bg-gray-300 dark:bg-gray-800 dark:text-secondary-foreground p-4 mb-6 w-full"
+      className="rounded-xl border bg-gray-300 dark:bg-gray-800 dark:text-secondary-foreground p-3 mb-6 w-full"
       {...props}
     />
   ),
   code: (props) => (
     <Code
-      className="overflow-x-scroll py-1 px-2 bg-gray-300 dark:bg-gray-800 dark:text-secondary-foreground rounded-xl"
+      className="overflow-x-scroll py-0.5 px-2 bg-gray-300 dark:bg-gray-800 dark:text-secondary-foreground rounded-md"
       {...props}
     />
   ),
