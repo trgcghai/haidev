@@ -1,0 +1,32 @@
+---
+title: Audio Player
+description: Play audio with a seek bar, playback speed controls, and a compact volume slider.
+createdAt: "2026-12-10"
+---
+
+## Usage
+
+Place a file at `public/sample.mp3`, then pass its public URL to the required `src` prop (a string).
+
+```tsx
+import { AudioPlayer } from "@/components/audio-player";
+
+export default function Example() {
+  return <AudioPlayer src="/sample.mp3" />;
+}
+```
+
+Click the timestamp to switch between elapsed and remaining time.
+
+## Keyboard controls
+
+Tab to the player to activate its shortcuts.
+
+| Key      | Action                                           |
+| -------- | ------------------------------------------------ |
+| Space    | Play or pause                                    |
+| ← / →    | Seek back / forward 10 seconds                   |
+| J / L    | Seek back / forward 5 seconds                    |
+| M        | Mute or unmute                                   |
+| ↑ / ↓    | Raise / lower volume by 5%                       |
+| Ctrl + L | Toggle loop if the browser releases the shortcut |

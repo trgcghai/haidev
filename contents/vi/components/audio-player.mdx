@@ -1,0 +1,32 @@
+---
+title: Trình phát âm thanh
+description: Nghe âm thanh, tua đến vị trí bất kỳ và điều chỉnh tốc độ phát.
+createdAt: "2026-12-10"
+---
+
+## Cách dùng
+
+Đặt tệp vào `public/sample.mp3`, rồi truyền đường dẫn công khai vào prop bắt buộc `src` (kiểu `string`).
+
+```tsx
+import { AudioPlayer } from "@/components/audio-player";
+
+export default function Example() {
+  return <AudioPlayer src="/sample.mp3" />;
+}
+```
+
+Nhấn vào thời gian để chuyển giữa thời gian đã phát và thời gian còn lại.
+
+## Phím tắt
+
+Dùng Tab để đưa tiêu điểm vào trình phát.
+
+| Phím     | Tác vụ                                     |
+| -------- | ------------------------------------------ |
+| Space    | Phát hoặc tạm dừng                         |
+| ← / →    | Lùi / tiến 10 giây                         |
+| J / L    | Lùi / tiến 5 giây                          |
+| M        | Tắt / bật tiếng                            |
+| ↑ / ↓    | Tăng / giảm âm lượng 5%                    |
+| Ctrl + L | Bật / tắt lặp lại nếu trình duyệt cho phép |

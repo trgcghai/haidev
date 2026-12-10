@@ -1,0 +1,33 @@
+---
+title: Video Player
+description: Play video with an overlay toolbar, playback speed controls, and fullscreen mode.
+createdAt: "2026-12-10"
+---
+
+## Usage
+
+Place a file at `public/sample.mp4`, then pass its public URL to the required `src` prop (a string).
+
+```tsx
+import { VideoPlayer } from "@/components/video-player";
+
+export default function Example() {
+  return <VideoPlayer src="/sample.mp4" />;
+}
+```
+
+Click the timestamp to switch between elapsed and remaining time. Installation includes the custom Select that keeps the speed menu inside the fullscreen player.
+
+## Keyboard controls
+
+Tab to the player to activate its shortcuts.
+
+| Key      | Action                                           |
+| -------- | ------------------------------------------------ |
+| Space    | Play or pause                                    |
+| ← / →    | Seek back / forward 10 seconds                   |
+| J / L    | Seek back / forward 5 seconds                    |
+| M        | Mute or unmute                                   |
+| ↑ / ↓    | Raise / lower volume by 5%                       |
+| Ctrl + L | Toggle loop if the browser releases the shortcut |
+| F        | Toggle fullscreen                                |

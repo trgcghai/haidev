@@ -4,7 +4,7 @@ import {
 } from "@/components/providers/JsonLdScript";
 import MDX from "@/components/mdx/MDX";
 import { JSON_LD_ID } from "@/constants/json-ld";
-import { getBlogPosts, getDocBySlug, getGroupedBlogs } from "@/lib/documents";
+import { getBlogPosts, getBlogsBySlug, getGroupedBlogs } from "@/lib/documents";
 import { absoluteUrl, formatDate } from "@/lib/utils";
 import { Doc } from "@/types/document";
 import { Metadata } from "next";
@@ -31,7 +31,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/blogs/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const doc = await getDocBySlug(slug);
+  const doc = await getBlogsBySlug(slug);
 
   if (!doc) {
     return notFound();
@@ -104,7 +104,7 @@ function getPageJsonLd(doc: Doc): WithContext<BlogPosting> {
 
 const Page = async ({ params }: PageProps<"/[lang]/blogs/[slug]">) => {
   const { slug, lang } = await params;
-  const doc = await getDocBySlug(slug);
+  const doc = await getBlogsBySlug(slug);
 
   if (!doc) {
     notFound();

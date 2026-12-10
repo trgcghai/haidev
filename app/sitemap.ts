@@ -1,5 +1,9 @@
 import { CONFIG, ROUTES } from "@/constants/config";
-import { getBlogPosts, getProjectPosts } from "@/lib/documents";
+import {
+  getBlogPosts,
+  getComponentDocs,
+  getProjectPosts,
+} from "@/lib/documents";
 import { getEnTools, getViTools } from "@/lib/tools";
 import type { MetadataRoute } from "next";
 
@@ -27,6 +31,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(project.metadata.updatedAt).toISOString(),
   }));
 
+  const viComponents = (await getComponentDocs("vi")).map((component) => ({
+    url: `${CONFIG.SITE.url}/vi/${ROUTES.COMPONENTS.slug}/${component.slug}`,
+    lastModified: new Date(component.metadata.updatedAt).toISOString(),
+  }));
+
+  const enComponents = (await getComponentDocs("en")).map((component) => ({
+    url: `${CONFIG.SITE.url}/en/${ROUTES.COMPONENTS.slug}/${component.slug}`,
+    lastModified: new Date(component.metadata.updatedAt).toISOString(),
+  }));
+
   const viTools = getViTools().map((tool) => ({
     url: `${CONFIG.SITE.url}/vi/${ROUTES.TOOLS.slug}/${tool.slug}`,
     lastModified: new Date(tool.updatedAt).toISOString(),
@@ -50,6 +64,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...viRoutes,
     ...enRoutes,
+    ...viComponents,
+    ...enComponents,
     ...viPosts,
     ...enPosts,
     ...viProjects,

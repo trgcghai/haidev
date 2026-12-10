@@ -1,0 +1,33 @@
+---
+title: Trình phát video
+description: Phát video với thanh điều khiển tự ẩn, tùy chỉnh tốc độ và chế độ toàn màn hình.
+createdAt: "2026-12-10"
+---
+
+## Cách dùng
+
+Đặt tệp vào `public/sample.mp4`, rồi truyền đường dẫn công khai vào prop bắt buộc `src` (kiểu `string`).
+
+```tsx
+import { VideoPlayer } from "@/components/video-player";
+
+export default function Example() {
+  return <VideoPlayer src="/sample.mp4" />;
+}
+```
+
+Nhấn vào thời gian để chuyển giữa thời gian đã phát và thời gian còn lại. Trình cài đặt cũng thêm Select tùy chỉnh để menu tốc độ hoạt động ở chế độ toàn màn hình.
+
+## Phím tắt
+
+Dùng Tab để đưa tiêu điểm vào trình phát.
+
+| Phím     | Tác vụ                                     |
+| -------- | ------------------------------------------ |
+| Space    | Phát hoặc tạm dừng                         |
+| ← / →    | Lùi / tiến 10 giây                         |
+| J / L    | Lùi / tiến 5 giây                          |
+| M        | Tắt / bật tiếng                            |
+| ↑ / ↓    | Tăng / giảm âm lượng 5%                    |
+| Ctrl + L | Bật / tắt lặp lại nếu trình duyệt cho phép |
+| F        | Bật / tắt toàn màn hình                    |

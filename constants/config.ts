@@ -176,6 +176,13 @@ export const CONFIG = {
           "The code is public, and so are the numbers. Visitors, sessions, and views, compared with the previous period.",
         header: false,
       },
+      {
+        url: "/components",
+        slug: "components",
+        title: "Components",
+        description: "Preview and install reusable React components.",
+        header: true,
+      },
     ],
   },
 };
@@ -199,6 +206,7 @@ export const ROUTES = {
   PROJECTS: getRoute("projects"),
   TOOLS: getRoute("tools"),
   INSIGHTS: getRoute("insights"),
+  COMPONENTS: getRoute("components"),
 };
 
 export type SocialName = keyof typeof CONFIG.USER.socials;

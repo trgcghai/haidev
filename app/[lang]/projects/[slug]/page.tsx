@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CONFIG, ROUTES } from "@/constants/config";
 import { JSON_LD_ID } from "@/constants/json-ld";
-import { getDocBySlug, getProjectPosts } from "@/lib/documents";
+import { getProjectBySlug, getProjectPosts } from "@/lib/documents";
 import { absoluteUrl, formatDate } from "@/lib/utils";
 import { Doc } from "@/types/document";
 import { getTableOfContents } from "fumadocs-core/content/toc";
@@ -29,7 +29,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const doc = await getDocBySlug(slug);
+  const doc = await getProjectBySlug(slug);
 
   if (!doc) {
     return notFound();
@@ -104,7 +104,7 @@ function getPageJsonLd(doc: Doc): WithContext<SoftwareApplication> {
 
 const Page = async ({ params }: PageProps<"/[lang]/projects/[slug]">) => {
   const { slug, lang } = await params;
-  const doc = await getDocBySlug(slug);
+  const doc = await getProjectBySlug(slug);
 
   if (!doc) {
     notFound();

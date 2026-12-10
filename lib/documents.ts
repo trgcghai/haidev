@@ -88,8 +88,22 @@ export const getAllDocsWithLang = cache(async (rootlang: string) => {
     });
 });
 
-export async function getDocBySlug(slug: string) {
-  return getAllDocs().then((docs) => docs.find((doc) => doc.slug === slug));
+export async function getProjectBySlug(slug: string) {
+  return getDocsByCategory(PROJECTS_CATEGORY).then((docs) =>
+    docs.find((doc) => doc.slug === slug),
+  );
+}
+
+export async function getBlogsBySlug(slug: string) {
+  return getDocsByCategory(BLOGS_CATEGORY).then((docs) =>
+    docs.find((doc) => doc.slug === slug),
+  );
+}
+
+export async function getComponentBySlug(slug: string) {
+  return getDocsByCategory(COMPONENTS_CATEGORY).then((docs) =>
+    docs.find((doc) => doc.slug === slug),
+  );
 }
 
 export async function getDocsByCategory(category: string, lang?: string) {
@@ -107,10 +121,16 @@ export async function getDocsByCategory(category: string, lang?: string) {
 /** Categories derived from the contents' content subfolder. */
 export const BLOGS_CATEGORY = "blogs";
 export const PROJECTS_CATEGORY = "projects";
+export const COMPONENTS_CATEGORY = "components";
 
 /** Blog posts — docs under the `blog/` content folder. */
 export async function getBlogPosts(lang?: string) {
   return getDocsByCategory(BLOGS_CATEGORY, lang);
+}
+
+/** Component docs — docs under the `components/` content folder. */
+export async function getComponentDocs(lang?: string) {
+  return getDocsByCategory(COMPONENTS_CATEGORY, lang);
 }
 
 /** Project docs — docs under the `projects/` content folder. */
