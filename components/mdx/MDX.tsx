@@ -17,6 +17,7 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import LinkGithubButton from "@/components/projects/link-github-button";
 import Carousel from "@/components/common/carousel";
+import { cn } from "@/lib/utils";
 
 export const components: MDXRemoteProps["components"] = {
   h1: (props: React.ComponentProps<"h1">) => (
@@ -79,15 +80,22 @@ export const components: MDXRemoteProps["components"] = {
       quality={100}
     />
   ),
-  pre: (props) => (
+  pre: ({ className, ...props }) => (
     <pre
-      className="rounded-xl border bg-gray-300 dark:bg-gray-800 dark:text-secondary-foreground p-3 mb-6 w-full"
+      className={cn(
+        "mb-6 max-w-full overflow-x-auto rounded-lg border bg-muted/50 p-4 font-mono text-sm leading-relaxed whitespace-pre text-foreground",
+        "[&>code]:rounded-none [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-inherit",
+        className,
+      )}
       {...props}
     />
   ),
-  code: (props) => (
+  code: ({ className, ...props }) => (
     <Code
-      className="overflow-x-scroll py-0.5 px-2 bg-gray-300 dark:bg-gray-800 dark:text-secondary-foreground rounded-md"
+      className={cn(
+        "rounded bg-muted px-1.5 py-0.5 font-mono text-[0.875em] tracking-normal text-foreground",
+        className,
+      )}
       {...props}
     />
   ),
@@ -126,6 +134,19 @@ export const components: MDXRemoteProps["components"] = {
   ),
   LinkGithubButton,
   Carousel,
+  Steps: ({ className, ...props }: React.ComponentProps<"div">) => (
+    <div
+      className={cn(
+        "relative md:ml-3 md:pl-7 prose-h3:text-base",
+        "before:pointer-events-none before:absolute before:top-0 before:left-0 before:hidden before:h-full before:w-px before:-translate-x-1/2 before:bg-line before:md:flex",
+        className,
+      )}
+      {...props}
+    />
+  ),
+  Step: ({ className, ...props }: React.ComponentProps<"h3">) => (
+    <h3 className={cn("step font-medium", className)} {...props} />
+  ),
 };
 
 const options: MDXRemoteProps["options"] = {

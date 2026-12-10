@@ -307,3 +307,13 @@
     @apply prose-strong:font-medium;
     @apply prose-blockquote:border-l prose-blockquote:font-normal prose-blockquote:text-muted-foreground prose-blockquote:not-italic prose-blockquote:[&_p:first-of-type]:before:content-none prose-blockquote:[&_p:last-of-type]:after:content-none;
 }
+
+@utility step {
+  counter-increment: step;
+  @apply max-md:pl-10;
+
+  &:before {
+    content: counter(step);
+    @apply absolute inline-flex size-6 items-center justify-center rounded-lg bg-muted text-center indent-0 text-[0.8125rem]/6 font-normal text-foreground max-md:left-0 md:-ml-10;
+  }
+}
