@@ -2,11 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Maximize, Pause, Play, Repeat, Volume2, VolumeX } from "lucide-react";
+import { usePlayer, type PlayerProps } from "./usePlayer";
+import { handlePlayerKey, toggleFullscreen } from "./player-helpers";
+export type { PlayerHandle, PlayerProps } from "./usePlayer";
+import { cn } from "@/lib/utils";
 import {
-  handlePlayerKey,
-  ShortcutHint,
-  toggleFullscreen,
-} from "./player-shortcuts";
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+
 import { Button } from "@/components/ui/button";
 
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -28,22 +33,29 @@ function timestamp(seconds: number) {
   );
 }
 
-export function VideoPlayer({ src }: { src: string }) {
+export function VideoPlayer(props: PlayerProps) {
   const playerRef = useRef<HTMLDivElement>(null);
-  const ref = useRef<HTMLVideoElement>(null);
-
-  const [playing, setPlaying] = useState(false);
-  const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(1);
-  const [muted, setMuted] = useState(false);
+  const {
+    mediaProps,
+    ref,
+    playing,
+    time,
+    duration,
+    volume,
+    muted,
+    rate,
+    setRate,
+    loop,
+    actions,
+    preview,
+    setPreview,
+    seekTo,
+    error,
+    reportError,
+  } = usePlayer<HTMLVideoElement>(props);
   const [volumeOpen, setVolumeOpen] = useState(false);
   const [remaining, setRemaining] = useState(false);
-  const [rate, setRate] = useState(1);
-  const [loop, setLoop] = useState(false);
-  const [error, setError] = useState("");
 
-  const [preview, setPreview] = useState<number | null>(null);
   const [active, setActive] = useState(true);
   const [speedOpen, setSpeedOpen] = useState(false);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -68,38 +80,7 @@ export function VideoPlayer({ src }: { src: string }) {
   }
 
   const position = preview ?? time;
-  function syncDuration(media: HTMLMediaElement) {
-    setDuration(
-      Number.isFinite(media.duration)
-        ? media.duration
-        : media.seekable.length
-          ? media.seekable.end(media.seekable.length - 1)
-          : 0,
-    );
-  }
-
-  // Preloaded metadata can arrive before React attaches its event handlers.
-  const attachMedia = useCallback((media: HTMLVideoElement | null) => {
-    ref.current = media;
-    if (media) syncDuration(media);
-  }, []);
-
-  async function togglePlayback() {
-    const media = ref.current;
-    if (!media) return;
-    if (!media.paused) return media.pause();
-    try {
-      await media.play();
-    } catch (err) {
-      if (!(err instanceof DOMException && err.name === "AbortError")) {
-        setError(
-          "Playback failed. Check that the file is available and try again.",
-        );
-      }
-    }
-  }
-
-  const fullscreen = () => toggleFullscreen(playerRef.current, setError);
+  const fullscreen = () => toggleFullscreen(playerRef.current, reportError);
 
   return (
     <Card
@@ -108,13 +89,9 @@ export function VideoPlayer({ src }: { src: string }) {
       tabIndex={0}
       onKeyDownCapture={(event) => {
         showControls();
-        handlePlayerKey(event, ref.current, {
-          play: togglePlayback,
-          loop: () => setLoop((value) => !value),
-          fullscreen,
-        });
+        handlePlayerKey(event, ref.current, { ...actions, fullscreen });
       }}
-      aria-label="Video player"
+      aria-label={props["aria-label"] ?? "Video player"}
       onPointerEnter={showControls}
       onPointerMove={showControls}
       onPointerLeave={() => {
@@ -122,43 +99,20 @@ export function VideoPlayer({ src }: { src: string }) {
         setActive(false);
       }}
       onFocus={showControls}
-      className="relative isolate gap-0 bg-black py-0 [--card-spacing:--spacing(3)] fullscreen:justify-center"
+      className={cn(
+        "relative isolate gap-0 bg-black py-0 [--card-spacing:--spacing(3)] fullscreen:justify-center",
+        props.className,
+      )}
     >
       <video
-        ref={attachMedia}
-        src={src}
-        preload="metadata"
-        loop={loop}
+        {...mediaProps}
         playsInline
         onClick={() => {
           playerRef.current?.focus({ preventScroll: true });
           showControls();
-          void togglePlayback();
+          void actions.play();
         }}
         className="block aspect-video max-h-[70vh] w-full bg-black object-contain group-[&:fullscreen]/card:h-full group-[&:fullscreen]/card:max-h-none"
-        onLoadStart={() => {
-          setTime(0);
-          setPreview(null);
-          setError("");
-        }}
-        onLoadedMetadata={(e) => syncDuration(e.currentTarget)}
-        onDurationChange={(e) => syncDuration(e.currentTarget)}
-        onProgress={(e) => syncDuration(e.currentTarget)}
-        onTimeUpdate={({ currentTarget }) => setTime(currentTarget.currentTime)}
-        onPlay={() => {
-          setPlaying(true);
-          setError("");
-        }}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onRateChange={({ currentTarget }) =>
-          setRate(currentTarget.playbackRate)
-        }
-        onVolumeChange={({ currentTarget }) => {
-          setMuted(currentTarget.muted);
-          setVolume(currentTarget.volume);
-        }}
-        onError={() => setError("This video file could not be loaded.")}
       />
       <div
         data-visible={controlsVisible}
@@ -179,26 +133,30 @@ export function VideoPlayer({ src }: { src: string }) {
             }
             onValueCommitted={(value) => {
               const target = Array.isArray(value) ? value[0] : Number(value);
-              if (ref.current && duration > 0) {
-                ref.current.currentTime = target;
-                setTime(target);
-              }
+              seekTo(target);
               setPreview(null);
             }}
           />
         </CardContent>
         <CardFooter className="flex-wrap gap-1.5 py-2">
-          <ShortcutHint text={playing ? "Pause (Space)" : "Play (Space)"}>
-            <Button
-              aria-keyshortcuts="Space"
-              size="icon-lg"
-              className="rounded-full"
-              aria-label={playing ? "Pause video" : "Play video"}
-              onClick={togglePlayback}
-            >
-              {playing ? <Pause /> : <Play />}
-            </Button>
-          </ShortcutHint>
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  aria-keyshortcuts="Space"
+                  size="icon-lg"
+                  className="rounded-full"
+                  aria-label={playing ? "Pause video" : "Play video"}
+                  onClick={actions.play}
+                >
+                  {playing ? <Pause /> : <Play />}
+                </Button>
+              }
+            />
+            <TooltipContent>
+              {playing ? "Pause (Space)" : "Play (Space)"}
+            </TooltipContent>
+          </Tooltip>
           <Button
             variant="ghost"
             size="sm"
@@ -243,21 +201,26 @@ export function VideoPlayer({ src }: { src: string }) {
               data-open={volumeOpen}
               className="absolute inset-y-0 right-0 z-10 flex w-8 flex-row-reverse items-center overflow-hidden rounded-full ring-1 ring-inset ring-transparent transition-[width] duration-100 ease-out data-[open=true]:w-28 data-[open=true]:bg-popover data-[open=true]:text-popover-foreground data-[open=true]:ring-border motion-reduce:transition-none"
             >
-              <ShortcutHint text="Mute (M)">
-                <Button
-                  aria-keyshortcuts="M ArrowUp ArrowDown"
-                  size="icon-lg"
-                  variant="ghost"
-                  className="rounded-full hover:bg-transparent"
-                  aria-label={muted ? "Unmute video" : "Mute video"}
-                  onClick={() => {
-                    setVolumeOpen(true);
-                    if (ref.current) ref.current.muted = !ref.current.muted;
-                  }}
-                >
-                  {muted || !volume ? <VolumeX /> : <Volume2 />}
-                </Button>
-              </ShortcutHint>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      aria-keyshortcuts="M ArrowUp ArrowDown"
+                      size="icon-lg"
+                      variant="ghost"
+                      className="rounded-full hover:bg-transparent"
+                      aria-label={muted ? "Unmute video" : "Mute video"}
+                      onClick={() => {
+                        setVolumeOpen(true);
+                        actions.mute();
+                      }}
+                    >
+                      {muted || !volume ? <VolumeX /> : <Volume2 />}
+                    </Button>
+                  }
+                />
+                <TooltipContent>Mute (M)</TooltipContent>
+              </Tooltip>
               <div inert={!volumeOpen} className="shrink-0 px-2">
                 <Slider
                   aria-label="Video volume"
@@ -267,11 +230,9 @@ export function VideoPlayer({ src }: { src: string }) {
                   step={0.01}
                   value={[muted ? 0 : volume]}
                   onValueChange={(value) => {
-                    if (!ref.current) return;
-                    ref.current.volume = Array.isArray(value)
-                      ? value[0]
-                      : Number(value);
-                    ref.current.muted = false;
+                    actions.volume(
+                      Array.isArray(value) ? value[0] : Number(value),
+                    );
                   }}
                 />
               </div>
@@ -281,8 +242,7 @@ export function VideoPlayer({ src }: { src: string }) {
             onOpenChange={setSpeedOpen}
             value={rate}
             onValueChange={(value) => {
-              if (ref.current && value != null)
-                ref.current.playbackRate = value;
+              if (value != null) setRate(value);
             }}
           >
             <SelectTrigger
@@ -305,32 +265,42 @@ export function VideoPlayer({ src }: { src: string }) {
               ))}
             </SelectContent>
           </Select>
-          <ShortcutHint text="Loop (Ctrl + L)">
-            <Button
-              aria-keyshortcuts="Control+L"
-              variant={loop ? "default" : "ghost"}
-              size="icon-lg"
-              aria-label="Loop video"
-              aria-pressed={loop}
-              onClick={() => setLoop(!loop)}
-            >
-              <Repeat
-                aria-label={loop ? "Disable loop" : "Enable loop"}
-                aria-hidden={true}
-              />
-            </Button>
-          </ShortcutHint>
-          <ShortcutHint text="Fullscreen (F)">
-            <Button
-              aria-keyshortcuts="F"
-              size="icon-lg"
-              variant="ghost"
-              aria-label="Toggle fullscreen"
-              onClick={fullscreen}
-            >
-              <Maximize />
-            </Button>
-          </ShortcutHint>
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  aria-keyshortcuts="Control+L"
+                  variant={loop ? "default" : "ghost"}
+                  size="icon-lg"
+                  aria-label="Loop video"
+                  aria-pressed={loop}
+                  onClick={actions.loop}
+                >
+                  <Repeat
+                    aria-label={loop ? "Disable loop" : "Enable loop"}
+                    aria-hidden={true}
+                  />
+                </Button>
+              }
+            />
+            <TooltipContent>Loop (Ctrl + L)</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  aria-keyshortcuts="F"
+                  size="icon-lg"
+                  variant="ghost"
+                  aria-label="Toggle fullscreen"
+                  onClick={fullscreen}
+                >
+                  <Maximize />
+                </Button>
+              }
+            />
+            <TooltipContent>Fullscreen (F)</TooltipContent>
+          </Tooltip>
         </CardFooter>
       </div>
       {error && (

@@ -1,24 +1,5 @@
-import type { KeyboardEvent, ReactElement } from "react";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-
-export function ShortcutHint({
-  text,
-  children,
-}: {
-  text: string;
-  children: ReactElement;
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger render={children} />
-      <TooltipContent>{text}</TooltipContent>
-    </Tooltip>
-  );
-}
+import type { KeyboardEvent } from "react";
+import { mediaDuration } from "./usePlayer";
 
 export async function toggleFullscreen(
   frame: HTMLElement | null,
@@ -38,7 +19,13 @@ export async function toggleFullscreen(
 export function handlePlayerKey(
   event: KeyboardEvent<HTMLDivElement>,
   media: HTMLMediaElement | null,
-  actions: { play: () => void; loop: () => void; fullscreen?: () => void },
+  actions: {
+    play: () => void;
+    loop: () => void;
+    mute: () => void;
+    volume: (value: number) => void;
+    fullscreen?: () => void;
+  },
 ) {
   const target = event.target;
   if (
@@ -65,16 +52,14 @@ export function handlePlayerKey(
   } else if (key === " " || key === "m" || key === "f") {
     if (!event.repeat) {
       if (key === " ") actions.play();
-      if (key === "m") media.muted = !media.muted;
+      if (key === "m") actions.mute();
       if (key === "f") actions.fullscreen?.();
     }
   } else if (key === "arrowup" || key === "arrowdown") {
     const current = media.muted ? 0 : media.volume;
-    media.volume = Math.min(
-      1,
-      Math.max(0, current + (key === "arrowup" ? 0.05 : -0.05)),
+    actions.volume(
+      Math.min(1, Math.max(0, current + (key === "arrowup" ? 0.05 : -0.05))),
     );
-    media.muted = false;
   } else {
     const seekSteps: Record<string, number> = {
       arrowleft: -10,
@@ -83,11 +68,7 @@ export function handlePlayerKey(
       l: 5,
     };
     if (!Object.hasOwn(seekSteps, key)) return;
-    const end = Number.isFinite(media.duration)
-      ? media.duration
-      : media.seekable.length
-        ? media.seekable.end(media.seekable.length - 1)
-        : 0;
+    const end = mediaDuration(media);
     if (end > 0)
       media.currentTime = Math.min(
         end,
