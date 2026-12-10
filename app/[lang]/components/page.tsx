@@ -1,67 +1,127 @@
-import Link from "next/link";
-import { AudioLines, Film, Component } from "lucide-react";
+import { Metadata } from "next";
+import { CONFIG, ROUTES } from "@/constants/config";
+import {
+  jsonLdBreadcrumbList,
+  JsonLdScript,
+} from "@/components/providers/JsonLdScript";
+import { JSON_LD_ID } from "@/constants/json-ld";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { absoluteUrl } from "@/lib/utils";
+import { CollectionPage, WithContext } from "schema-dts";
 import { getComponentDocs } from "@/lib/documents";
-import { locales } from "@/constants/dictionary";
-import { notFound } from "next/navigation";
+import { Doc } from "@/types/document";
+import { ComponentCard } from "@/components/component-docs/component-card";
 
-type Props = { params: Promise<{ lang: string }> };
+const DESCRIPTION =
+  "Preview React components, explore their source, and install them in your project.";
 
-export const metadata = { title: "Components" };
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Components - Công Hải",
+    description: DESCRIPTION,
+    openGraph: {
+      url: absoluteUrl("/components"),
+      type: "website",
+      title: CONFIG.SITE.title,
+      description: CONFIG.USER.description,
+      countryName: CONFIG.USER.address,
+      siteName: CONFIG.SITE.name,
+      locale: CONFIG.USER.locale,
+      images: [new URL(CONFIG.USER.banner, CONFIG.SITE.url).toString()],
+    },
+    keywords: CONFIG.USER.keywords,
+    alternates: { canonical: absoluteUrl("/components") },
+    icons: CONFIG.SITE.icons,
+    authors: CONFIG.SITE.authors,
+    creator: CONFIG.SITE.creator,
+    publisher: CONFIG.SITE.publisher,
+  };
+}
 
-export default async function ComponentsPage({ params }: Props) {
-  const { lang } = await params;
-  if (!locales.some((locale) => locale === lang)) notFound();
-  const docs = await getComponentDocs("en");
+function getCollectionPageJsonLd(docs: Doc[]): WithContext<CollectionPage> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": absoluteUrl("/components"),
+    url: absoluteUrl("/components"),
+    name: "Components - Công Hải",
+    description: DESCRIPTION,
+    isPartOf: { "@id": JSON_LD_ID.website },
+    about: { "@id": JSON_LD_ID.person },
+    keywords: CONFIG.USER.keywords,
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Components List",
+      alternateName: "List of Components",
+      description: DESCRIPTION,
+      numberOfItems: docs.length,
+      itemListElement: docs.map((doc, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: absoluteUrl(`${"/components"}/${doc.slug}`),
+        description: doc.metadata.description,
+        name: doc.metadata.title,
+        publisher: { "@id": JSON_LD_ID.person },
+        author: { "@id": JSON_LD_ID.person },
+        image:
+          doc.metadata.image ||
+          absoluteUrl(
+            `/images?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`,
+          ),
+      })),
+    },
+  };
+}
+
+const ComponentsListPage = async () => {
+  const docs = await getComponentDocs();
+
   return (
-    <section lang="en" aria-labelledby="components">
-      <h1 id="components">
-        <LetterSwapForward
-          label="# Components"
-          reverse
-          className="text-lg md:text-2xl font-semibold w-fit text-primary"
-        />
-      </h1>
-      <p className="my-4 text-sm sm:text-base text-muted-foreground tracking-wide">
-        Preview React components, explore their source, and install them in your
-        project.
-      </p>
-      <div className="relative -mx-1 py-4">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {docs.map(({ slug, metadata }) => {
-            const Icon =
-              slug === "audio-player"
-                ? AudioLines
-                : slug === "video-player"
-                  ? Film
-                  : Component;
-            return (
-              <Link
-                key={slug}
-                href={`/${lang}/components/${slug}`}
-                className="rounded-xl p-2 transition-colors hover:bg-accent/30 focus-visible:outline-primary"
-              >
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle>
-                      <h2 className="flex items-center gap-2">
-                        <Icon aria-hidden className="size-5 text-primary" />
-                        {metadata.title}
-                      </h2>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">
-                      {metadata.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              </Link>
-            );
-          })}
+    <>
+      <JsonLdScript data={getCollectionPageJsonLd(docs)} />
+      <JsonLdScript
+        data={jsonLdBreadcrumbList([
+          {
+            name: "Home",
+            href: "/",
+          },
+          {
+            name: "Components",
+            href: "/components",
+          },
+        ])}
+      />
+      <div lang="en">
+        <h2 id="components">
+          <LetterSwapForward
+            label="# Components"
+            reverse
+            className="text-lg md:text-2xl font-semibold w-fit text-primary"
+          />
+        </h2>
+        <p className="my-4 text-sm sm:text-base text-muted-foreground w-full wrap-break-word text-wrap tracking-wide">
+          {DESCRIPTION}
+        </p>
+        <div className="relative py-4 -mx-1">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {docs.map((doc, index) => (
+              <ComponentCard
+                key={doc.slug}
+                index={index}
+                name={doc.metadata.title}
+                description={doc.metadata.description}
+                pinned={doc.metadata.pinned}
+                url={`${ROUTES.COMPONENTS.url}/${doc.slug}`}
+                coverUrl={
+                  doc.metadata.image ||
+                  `/images?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`
+                }
+              />
+            ))}
+          </div>
         </div>
       </div>
-    </section>
+    </>
   );
-}
+};
+export default ComponentsListPage;
