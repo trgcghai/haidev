@@ -8,13 +8,16 @@ createdAt: "2026-12-10"
 
 Đặt tệp vào `public/sample.mp3`, rồi truyền đường dẫn công khai vào prop bắt buộc `src` (kiểu `string`).
 
-```tsx
-import { AudioPlayer } from "@/components/audio-player";
+<CodeBlock
+  language="tsx"
+  className="mb-6"
+  title="page.tsx"
+  code='import { AudioPlayer } from "@/components/audio-player";
 
 export default function Example() {
-  return <AudioPlayer src="/sample.mp3" />;
-}
-```
+&#32;&#32;return <AudioPlayer src="/sample.mp3" />;
+}'
+/>
 
 Nhấn vào thời gian để chuyển giữa thời gian đã phát và thời gian còn lại.
 

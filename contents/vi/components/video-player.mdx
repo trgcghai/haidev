@@ -8,13 +8,16 @@ createdAt: "2026-12-10"
 
 Đặt tệp vào `public/sample.mp4`, rồi truyền đường dẫn công khai vào prop bắt buộc `src` (kiểu `string`).
 
-```tsx
-import { VideoPlayer } from "@/components/video-player";
+<CodeBlock
+  language="tsx"
+  className="mb-6"
+  title="page.tsx"
+  code='import { VideoPlayer } from "@/components/video-player";
 
 export default function Example() {
-  return <VideoPlayer src="/sample.mp4" />;
-}
-```
+&#32;&#32;return <VideoPlayer src="/sample.mp4" />;
+}'
+/>
 
 Nhấn vào thời gian để chuyển giữa thời gian đã phát và thời gian còn lại. Trình cài đặt cũng thêm Select tùy chỉnh để menu tốc độ hoạt động ở chế độ toàn màn hình.
 

@@ -8,13 +8,16 @@ createdAt: "2026-12-10"
 
 Place a file at `public/sample.mp3`, then pass its public URL to the required `src` prop (a string).
 
-```tsx
-import { AudioPlayer } from "@/components/audio-player";
+<CodeBlock
+  language="tsx"
+  className="mb-6"
+  title="page.tsx"
+  code='import { AudioPlayer } from "@/components/audio-player";
 
 export default function Example() {
-  return <AudioPlayer src="/sample.mp3" />;
-}
-```
+&#32;&#32;return <AudioPlayer src="/sample.mp3" />;
+}'
+/>
 
 Click the timestamp to switch between elapsed and remaining time.
 

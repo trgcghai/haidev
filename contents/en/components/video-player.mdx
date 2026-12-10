@@ -8,13 +8,16 @@ createdAt: "2026-12-10"
 
 Place a file at `public/sample.mp4`, then pass its public URL to the required `src` prop (a string).
 
-```tsx
-import { VideoPlayer } from "@/components/video-player";
+<CodeBlock
+  language="tsx"
+  className="mb-6"
+  title="page.tsx"
+  code='import { VideoPlayer } from "@/components/video-player";
 
 export default function Example() {
-  return <VideoPlayer src="/sample.mp4" />;
-}
-```
+&#32;&#32;return <VideoPlayer src="/sample.mp4" />;
+}'
+/>
 
 Click the timestamp to switch between elapsed and remaining time. Installation includes the custom Select that keeps the speed menu inside the fullscreen player.
 
