@@ -184,9 +184,11 @@ const Page = async ({ params }: PageProps<"/[lang]/blogs/[slug]">) => {
         </p>
       </section>
 
-      <div className="mb-4">
-        <Toc items={toc} title={dict.common.toc} />
-      </div>
+      {doc.metadata.showToc && (
+        <div className="mb-4">
+          <Toc items={toc} title={dict.common.toc} />
+        </div>
+      )}
 
       <MDX code={doc.content} />
 
