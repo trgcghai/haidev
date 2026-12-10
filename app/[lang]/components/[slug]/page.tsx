@@ -36,7 +36,7 @@ export async function generateMetadata({
   const postUrl = "/" + ROUTES.COMPONENTS.slug + "/" + doc.slug;
 
   return {
-    title,
+    title: title + " - Haidev",
     description,
     alternates: { canonical: absoluteUrl(postUrl) },
     authors: CONFIG.SITE.authors,
