@@ -84,7 +84,6 @@ export const CONFIG = {
       },
     },
     email: "conghai.tpma@gmail.com",
-    locale: "vi-VN",
     timezone: "Asia/Ho_Chi_Minh",
   },
   SITE: {

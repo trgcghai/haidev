@@ -20,7 +20,7 @@ const Experience = () => {
             start: item.period.start,
             end: item.period.end ? item.period.end : undefined,
           },
-          description: workExperienceDescriptions[index].en,
+          description: workExperienceDescriptions[index],
           isExpanded: true,
           skills: item.skills,
         },
