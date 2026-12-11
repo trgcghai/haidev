@@ -1,6 +1,6 @@
 "use client";
 
-import { Dictionary } from "@/app/[lang]/dictionaries";
+import type { UiCopy } from "@/lib/ui";
 import { CopyButton } from "@/components/common/copy-button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { absoluteUrl } from "@/lib/utils";
@@ -10,10 +10,11 @@ import { toast } from "sonner";
 
 interface DocActionsProps {
   doc: Doc;
-  dict: Dictionary["common"]["docActions"];
+  dict: UiCopy["common"]["docActions"];
+  sharePath?: string;
 }
 
-const DocActions = ({ doc, dict }: DocActionsProps) => {
+const DocActions = ({ doc, dict, sharePath }: DocActionsProps) => {
   const isMobile = useIsMobile();
   return (
     <div className="flex items-center gap-2">
@@ -29,7 +30,8 @@ const DocActions = ({ doc, dict }: DocActionsProps) => {
       </CopyButton>
       <CopyButton
         variant="outline"
-        text={absoluteUrl(`/blogs/${doc.slug}`)}
+        text={absoluteUrl(sharePath ?? `/blogs/${doc.slug}`)}
+        aria-label={dict.share}
         size={isMobile ? "icon-lg" : "lg"}
         className="gap-2 hover:text-primary"
         idleIcon={<ShareIcon />}

@@ -2,7 +2,12 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
+      { source: "/vi/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   transpilePackages: ["next-mdx-remote"],
   images: {

@@ -1,27 +1,20 @@
-import { Dictionary } from "@/app/[lang]/dictionaries";
+import type { UiCopy } from "@/lib/ui";
 import {
   Metric,
   MetricChange,
   MetricLabel,
   MetricValue,
 } from "@/components/metrics/metric";
-import { Locale } from "@/constants/dictionary";
 import { formatNumber } from "@/lib/utils";
 import { InsightsData } from "@/types/metrics";
 
 interface MetricsSummaryProps {
   summary: InsightsData["summary"];
   changes: InsightsData["changes"];
-  dict: Dictionary["pages"]["insight"];
-  locale: Locale;
+  dict: UiCopy["pages"]["insight"];
 }
 
-const MetricsSummary = ({
-  summary,
-  changes,
-  dict,
-  locale,
-}: MetricsSummaryProps) => {
+const MetricsSummary = ({ summary, changes, dict }: MetricsSummaryProps) => {
   return (
     <div className="relative">
       <dl className="grid grid-cols-1 md:grid-cols-2">
@@ -33,7 +26,7 @@ const MetricsSummary = ({
               compareText={dict.comparedText}
             />
           </MetricLabel>
-          <MetricValue>{formatNumber(summary.visitors, locale)}</MetricValue>
+          <MetricValue>{formatNumber(summary.visitors)}</MetricValue>
         </Metric>
 
         <Metric>
@@ -44,7 +37,7 @@ const MetricsSummary = ({
               compareText={dict.comparedText}
             />
           </MetricLabel>
-          <MetricValue>{formatNumber(summary.views, locale)}</MetricValue>
+          <MetricValue>{formatNumber(summary.views)}</MetricValue>
         </Metric>
       </dl>
     </div>

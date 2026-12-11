@@ -2,12 +2,12 @@ import { cn } from "@/lib/utils";
 import Grid from "@/components/charts/grid";
 import LineChart, { Line } from "@/components/charts/line-chart";
 import { ChartTooltip } from "@/components/charts/tooltip";
-import { Dictionary } from "@/app/[lang]/dictionaries";
+import type { UiCopy } from "@/lib/ui";
 import { InsightsSeriesItem } from "@/types/metrics";
 
 interface MetricsSeriesProps {
   series: InsightsSeriesItem[];
-  dict: Dictionary["pages"]["insight"];
+  dict: UiCopy["pages"]["insight"];
 }
 
 const MetricsSeries = ({ series, dict }: MetricsSeriesProps) => {

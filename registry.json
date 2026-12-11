@@ -1,0 +1,95 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "haidev",
+  "homepage": "https://haidev.id.vn",
+  "items": [
+    {
+      "name": "audio-player",
+      "type": "registry:component",
+      "title": "Audio Player",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "card",
+        "slider",
+        "select",
+        "tooltip",
+        "@haidev/player-helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/components/components/players/audio-player.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:component",
+      "title": "Video Player",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "card",
+        "slider",
+        "@haidev/player-select",
+        "tooltip",
+        "@haidev/player-helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/components/components/players/video-player.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "player-helpers",
+      "type": "registry:component",
+      "title": "Player Helpers",
+      "files": [
+        {
+          "path": "registry/components/components/players/usePlayer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/components/players/player-helpers.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/components/players/player-buttons.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "tooltip"
+      ]
+    },
+    {
+      "name": "player-select",
+      "type": "registry:component",
+      "title": "Player Select",
+      "description": "A Base UI select that can render its popup inside a fullscreen player.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/components/components/players/player-select.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

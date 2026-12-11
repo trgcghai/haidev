@@ -1,9 +1,8 @@
-import { Dictionary } from "@/app/[lang]/dictionaries";
-import { LocalizedLink } from "@/components/common/LocalizedLink";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeftIcon } from "lucide-react";
 
-const BackButton = ({ dict }: { dict: Dictionary }) => {
+const BackButton = ({ label }: { label: string }) => {
   return (
     <div className="mb-4 flex items-center justify-between gap-4">
       <Button
@@ -12,10 +11,10 @@ const BackButton = ({ dict }: { dict: Dictionary }) => {
         size="sm"
         nativeButton={false}
         render={
-          <LocalizedLink href="/tools">
+          <Link href="/tools">
             <ArrowLeftIcon />
-            {dict.pages.tools.heading}
-          </LocalizedLink>
+            {label}
+          </Link>
         }
       />
     </div>

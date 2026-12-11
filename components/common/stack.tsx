@@ -1,15 +1,13 @@
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui";
 import { TechStack } from "@/components/common/tech-stack";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 
-const Stack = async () => {
-  const dict = await getSafeDictionary();
-
+const Stack = () => {
   return (
     <div>
       <h2 id="stack">
         <LetterSwapForward
-          label={`# ${dict.root.stack}`}
+          label={`# ${uiCopy.root.stack}`}
           reverse={true}
           className="text-lg md:text-2xl font-semibold w-fit text-primary"
         />

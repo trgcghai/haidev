@@ -14,9 +14,9 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { ComponentProps, KeyboardEvent, RefObject } from "react";
+import * as m from "motion/react-m";
 import {
   animate,
-  motion,
   useInView,
   useMotionValue,
   useMotionValueEvent,
@@ -699,12 +699,12 @@ function AppleCarouselPlayButton({
         strokeLinejoin="round"
         className="size-6"
       >
-        <motion.path
+        <m.path
           initial={false}
           animate={{ d: icon.left }}
           transition={transition}
         />
-        <motion.path
+        <m.path
           initial={false}
           animate={{ d: icon.right }}
           transition={transition}

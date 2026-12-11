@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useEffect, useRef } from "react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 
 import { cn } from "@/lib/utils";
 
@@ -95,10 +95,10 @@ const LineNavItem = memo(function LineNavItem({
     <>
       {/*
         Rendered as a plain anchor to stay framework-agnostic. For client-side
-        navigation in Next.js, swap `motion.a` for `motion.create(Link)`
+        navigation in Next.js, swap `m.a` for `m.create(Link)`
         (import Link from "next/link").
       */}
-      <motion.a
+      <m.a
         ref={ref}
         aria-current={active ? "page" : undefined}
         className="group relative flex h-px items-center gap-3 after:absolute after:top-1/2 after:left-0 after:size-full after:-translate-y-1/2 after:p-3.5"
@@ -108,7 +108,7 @@ const LineNavItem = memo(function LineNavItem({
         whileHover="hover"
         onClick={onClick}
       >
-        <motion.span
+        <m.span
           className="block h-px shrink-0 bg-foreground/20 transition-[background-color] ease-out group-hover:bg-foreground group-aria-[current=page]:bg-foreground"
           variants={lineVariants}
           transition={{ type: "spring", stiffness: 200, damping: 20 }}
@@ -116,7 +116,7 @@ const LineNavItem = memo(function LineNavItem({
         <span className="text-sm whitespace-nowrap text-muted-foreground transition-[color] ease-out group-hover:text-foreground group-aria-[current=page]:text-foreground">
           {title}
         </span>
-      </motion.a>
+      </m.a>
 
       {!isLast && (
         <>

@@ -1,7 +1,6 @@
-import { Locale } from "@/constants/dictionary";
 import { clsx, type ClassValue } from "clsx";
 import { DateArg, format } from "date-fns";
-import { enUS, vi } from "date-fns/locale";
+import { enUS } from "date-fns/locale";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
@@ -12,12 +11,12 @@ export function absoluteUrl(path: string) {
   return `${process.env.NEXT_PUBLIC_APP_URL}${path}`;
 }
 
-export function formatDate(date: DateArg<Date> & {}, lang: string) {
+export function formatDate(date: DateArg<Date> & {}) {
   return format(date, "PPP", {
-    locale: lang === "vi" ? vi : enUS,
+    locale: enUS,
   });
 }
 
-export function formatNumber(value: number, locale: Locale): string {
-  return value.toLocaleString(locale === "vi" ? "vi-VN" : "en-US");
+export function formatNumber(value: number): string {
+  return value.toLocaleString("en-US");
 }

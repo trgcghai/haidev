@@ -1,4 +1,4 @@
-import { Dictionary } from "@/app/[lang]/dictionaries";
+import type { UiCopy } from "@/lib/ui";
 import { LineNav } from "@/components/common/line-nav";
 import { useState } from "react";
 
@@ -13,7 +13,7 @@ const ITEMS = [
   { key: "insights", href: "#insights" },
 ];
 
-const HomeLineNav = ({ dict }: { dict: Dictionary["lineNav"] }) => {
+const HomeLineNav = ({ dict }: { dict: UiCopy["lineNav"] }) => {
   const [activeHref, setActiveHref] = useState("#welcome");
 
   return (
@@ -21,7 +21,7 @@ const HomeLineNav = ({ dict }: { dict: Dictionary["lineNav"] }) => {
       className="w-60"
       items={ITEMS.map((i) => ({
         href: i.href,
-        title: dict[i.key as keyof Dictionary["lineNav"]],
+        title: dict[i.key as keyof UiCopy["lineNav"]],
       }))}
       activeHref={activeHref}
       scrollActiveIntoView={false}

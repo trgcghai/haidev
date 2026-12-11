@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps } from "react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 
 import { cn } from "@/lib/utils";
 import type { CopyState } from "@/hooks/use-copy-to-clipboard";
@@ -29,7 +29,7 @@ export function CopyStateIcon({
 }: CopyStateIconProps) {
   return (
     <IconSwap>
-      <IconSwapItem key={state} as={motion.span}>
+      <IconSwapItem key={state} as={m.span}>
         {state === "idle" && (idleIcon ?? <CopyIcon data-slot="idle-icon" />)}
 
         {state === "done" && (doneIcon ?? <CheckIcon data-slot="done-icon" />)}

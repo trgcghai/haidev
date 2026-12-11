@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimationOptions, motion, stagger, useAnimate } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimationOptions, stagger, useAnimate } from "motion/react";
 
 interface TextProps {
   label: string;
@@ -98,15 +99,15 @@ const LetterSwapForward = ({
             key={i}
             aria-hidden={true}
           >
-            <motion.span className={`relative letter`} style={{ top: 0 }}>
+            <m.span className={`relative letter`} style={{ top: 0 }}>
               {letter}
-            </motion.span>
-            <motion.span
+            </m.span>
+            <m.span
               className="absolute letter-secondary "
               style={{ top: reverse ? "-100%" : "100%" }}
             >
               {letter}
-            </motion.span>
+            </m.span>
           </span>
         );
       })}

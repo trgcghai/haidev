@@ -2,11 +2,8 @@
 
 import { ElementType, useEffect, useRef, useState, useMemo } from "react";
 import cn from "clsx";
-import {
-  motion,
-  useAnimationControls,
-  ValueAnimationTransition,
-} from "motion/react";
+import * as m from "motion/react-m";
+import { useAnimationControls, ValueAnimationTransition } from "motion/react";
 
 interface ComesInGoesOutUnderlineProps {
   /**
@@ -66,7 +63,7 @@ const ComesInGoesOutUnderline = ({
   const controls = useAnimationControls();
   const textRef = useRef<HTMLSpanElement>(null);
   const blocked = useRef(false);
-  const MotionComponent = useMemo(() => motion.create(as ?? "span"), [as]);
+  const MotionComponent = useMemo(() => m.create(as ?? "span"), [as]);
 
   useEffect(() => {
     const updateUnderlineStyles = () => {
@@ -125,7 +122,7 @@ const ComesInGoesOutUnderline = ({
       {...props}
     >
       <span>{children}</span>
-      <motion.span
+      <m.span
         className={cn("absolute bg-current w-0", {
           "left-0": direction === "left",
           "right-0": direction === "right",
