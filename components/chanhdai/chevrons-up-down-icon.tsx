@@ -1,7 +1,8 @@
 "use client";
 
 import { useImperativeHandle } from "react";
-import { motion, useAnimation } from "motion/react";
+import * as m from "motion/react-m";
+import { useAnimation } from "motion/react";
 
 export type ChevronsUpDownIconHandle = {
   startAnimation: () => void;
@@ -41,7 +42,7 @@ export function ChevronsUpDownIcon({
       aria-hidden
       {...props}
     >
-      <motion.path
+      <m.path
         d="M7 15L12 20L17 15"
         variants={{
           normal: {
@@ -57,7 +58,7 @@ export function ChevronsUpDownIcon({
           duration,
         }}
       />
-      <motion.path
+      <m.path
         d="M7 9L12 4L17 9"
         variants={{
           normal: {

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { cn } from "@/lib/utils";
 import {
   LINE_LOADING_PULSE_EASE,
@@ -27,7 +27,7 @@ export function ChartLoadingLabel({
   }
 
   return (
-    <motion.div
+    <m.div
       animate={{
         y: exiting ? LOADING_LABEL_EXIT_Y_PX : 0,
         opacity: exiting ? 0 : 1,
@@ -49,7 +49,7 @@ export function ChartLoadingLabel({
         className="font-medium text-sm tracking-wide [--color:var(--muted-foreground)] [--shimmering-color:var(--foreground)]"
         text={text}
       />
-    </motion.div>
+    </m.div>
   );
 }
 

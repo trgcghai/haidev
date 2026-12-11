@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { MotionProvider } from "@/components/providers/motion-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
@@ -91,18 +92,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
-          <TooltipProvider>
-            <Header />
+          <MotionProvider>
+            <TooltipProvider>
+              <Header />
 
-            <div className="container max-w-7xl mt-8 space-y-12 md:space-y-16 mx-auto border rounded-sm p-4 bg-neutral-50/40 dark:bg-neutral-800/40">
-              <NuqsAdapter>{children}</NuqsAdapter>
+              <div className="container max-w-7xl mt-8 space-y-12 md:space-y-16 mx-auto border rounded-sm p-4 bg-neutral-50/40 dark:bg-neutral-800/40">
+                <NuqsAdapter>{children}</NuqsAdapter>
 
-              <Footer />
+                <Footer />
+              </div>
+            </TooltipProvider>
+            <div className="fixed top-1/2 left-0 z-50 -translate-y-1/2 p-2 hidden xl:block">
+              <LineNavProvider dict={uiCopy.lineNav} />
             </div>
-          </TooltipProvider>
-          <div className="fixed top-1/2 left-0 z-50 -translate-y-1/2 p-2 hidden xl:block">
-            <LineNavProvider dict={uiCopy.lineNav} />
-          </div>
+          </MotionProvider>
           <Toaster position="top-center" />
           <Analytics />
           <SpeedInsights />

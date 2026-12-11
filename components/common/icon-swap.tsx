@@ -1,16 +1,17 @@
 "use client";
 
 import type { AnimatePresenceProps, HTMLMotionProps } from "motion/react";
-import { AnimatePresence, motion } from "motion/react";
+import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 
 export function IconSwap(props: React.PropsWithChildren<AnimatePresenceProps>) {
   return <AnimatePresence mode="popLayout" initial={false} {...props} />;
 }
 
-type MotionElement = typeof motion.div | typeof motion.span;
+type MotionElement = typeof m.div | typeof m.span;
 
 export function IconSwapItem({
-  as: Component = motion.div,
+  as: Component = m.div,
   ...props
 }: HTMLMotionProps<"div"> & {
   as?: MotionElement;

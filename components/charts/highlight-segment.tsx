@@ -1,7 +1,8 @@
 /* eslint-disable react-hooks/refs */
 "use client";
 
-import { type MotionValue, motion } from "motion/react";
+import * as m from "motion/react-m";
+import { type MotionValue } from "motion/react";
 import { type RefObject, useId } from "react";
 
 // Hover-highlight overlay: re-strokes the base path `d`, clipped to a vertical
@@ -42,10 +43,10 @@ export function HighlightSegment({
     <>
       <defs>
         <clipPath id={clipId}>
-          <motion.rect height={height} width={width} x={x} y={0} />
+          <m.rect height={height} width={width} x={x} y={0} />
         </clipPath>
       </defs>
-      <motion.path
+      <m.path
         animate={{ opacity: 1 }}
         clipPath={`url(#${clipId})`}
         d={pathRef.current.getAttribute("d") || ""}
