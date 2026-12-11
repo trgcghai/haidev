@@ -1,13 +1,11 @@
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 import { MetricsBlock } from "@/components/metrics";
 import {
   jsonLdBreadcrumbList,
   JsonLdScript,
 } from "@/components/providers/JsonLdScript";
 import { CONFIG } from "@/constants/config";
-import { Locale } from "@/constants/dictionary";
 import { Metadata } from "next";
-import { lang as rootLang } from "next/root-params";
 
 const title = "Insights";
 const description =
@@ -36,9 +34,7 @@ export const metadata: Metadata = {
   },
 };
 
-const Page = async () => {
-  const [dict, lang] = await Promise.all([getSafeDictionary(), rootLang()]);
-
+const Page = () => {
   return (
     <>
       <JsonLdScript
@@ -54,7 +50,7 @@ const Page = async () => {
         ])}
       />
 
-      <MetricsBlock dict={dict} lang={lang as Locale} />
+      <MetricsBlock dict={uiCopy.pages.insight} />
     </>
   );
 };

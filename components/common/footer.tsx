@@ -1,14 +1,12 @@
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 import ComesInGoesOutUnderline from "@/components/fancy/text/underline-comes-in-goes-out";
 import Link from "next/link";
 
-const Footer = async () => {
-  const dict = await getSafeDictionary();
-
+const Footer = () => {
   return (
     <footer className="grid grid-cols-1 gap-4 md:grid-cols-3 text-sm text-gray-600 mt-40 border-t pt-4 md:text-left text-center">
       <div>
-        {`${dict.footer.inspiredBy} `}
+        {`${uiCopy.footer.inspiredBy} `}
         <div className="gap-2 flex justify-center md:justify-start">
           <Link
             href="https://tiesen.id.vn/"
@@ -44,7 +42,7 @@ const Footer = async () => {
       </div>
 
       <div>
-        {`${dict.footer.designedAndBuiltBy} `}
+        {`${uiCopy.footer.designedAndBuiltBy} `}
         <div className="gap-2 flex justify-center md:justify-start">
           <Link href="/" className="hover:text-primary">
             <ComesInGoesOutUnderline direction="left">
@@ -55,7 +53,7 @@ const Footer = async () => {
       </div>
 
       <div>
-        {`${dict.footer.componentsAndAnimationsBy} `}
+        {`${uiCopy.footer.componentsAndAnimationsBy} `}
         <div className="gap-2 flex justify-center md:justify-start">
           <Link
             href="https://chanhdai.com/components"

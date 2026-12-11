@@ -1,4 +1,3 @@
-import { Locale } from "@/constants/dictionary";
 import { clsx, type ClassValue } from "clsx";
 import { DateArg, format } from "date-fns";
 import { enUS, vi } from "date-fns/locale";
@@ -18,6 +17,6 @@ export function formatDate(date: DateArg<Date> & {}, lang: string) {
   });
 }
 
-export function formatNumber(value: number, locale: Locale): string {
-  return value.toLocaleString(locale === "vi" ? "vi-VN" : "en-US");
+export function formatNumber(value: number): string {
+  return value.toLocaleString("en-US");
 }

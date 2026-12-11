@@ -11,7 +11,7 @@ import { getBlogPosts } from "@/lib/documents";
 import { Blog, WithContext } from "schema-dts";
 import { absoluteUrl } from "@/lib/utils";
 import { Doc } from "@/types/document";
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 
 const DESCRIPTION =
   "Explore my blogs, where I share my thoughts, experiences, and insights on various topics.";
@@ -82,8 +82,6 @@ const BlogListPage = async () => {
   const pinned = blogs.filter((b) => b.metadata.pinned);
   const notPinned = blogs.filter((b) => !b.metadata.pinned);
 
-  const dict = await getSafeDictionary();
-
   return (
     <>
       <JsonLdScript data={getBlogJsonLd(blogs)} />
@@ -104,13 +102,13 @@ const BlogListPage = async () => {
       <div className="">
         <h2 id="blogs">
           <LetterSwapForward
-            label={`# ${dict.pages.blogs.heading}`}
+            label={`# ${uiCopy.pages.blogs.heading}`}
             reverse={true}
             className="text-lg md:text-2xl font-semibold w-fit text-primary"
           />
         </h2>
         <p className="my-4 text-sm sm:text-base text-muted-foreground wrap-break-word text-wrap tracking-wide">
-          {dict.pages.blogs.description}
+          {uiCopy.pages.blogs.description}
         </p>
 
         <div className="relative py-4 -mx-1">

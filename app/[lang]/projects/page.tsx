@@ -11,7 +11,7 @@ import { absoluteUrl } from "@/lib/utils";
 import { CollectionPage, WithContext } from "schema-dts";
 import { getProjectPosts } from "@/lib/documents";
 import { Doc } from "@/types/document";
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 
 const DESCRIPTION =
   "Check out my projects, where I showcase my work and demonstrate my skills in web development, design, and problem-solving.";
@@ -80,8 +80,6 @@ const ProjectsListPage = async () => {
   const pinned = projects.filter((b) => b.metadata.pinned);
   const notPinned = projects.filter((b) => !b.metadata.pinned);
 
-  const dict = await getSafeDictionary();
-
   return (
     <>
       <JsonLdScript data={getCollectionPageJsonLd(projects)} />
@@ -102,13 +100,13 @@ const ProjectsListPage = async () => {
       <div className="">
         <h2 id="projects">
           <LetterSwapForward
-            label={`# ${dict.pages.projects.heading}`}
+            label={`# ${uiCopy.pages.projects.heading}`}
             reverse={true}
             className="text-lg md:text-2xl font-semibold w-fit text-primary"
           />
         </h2>
         <p className="my-4 text-sm sm:text-base text-muted-foreground w-full wrap-break-word text-wrap tracking-wide">
-          {dict.pages.projects.description}
+          {uiCopy.pages.projects.description}
         </p>
         <div className="relative py-4 -mx-1">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

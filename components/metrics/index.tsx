@@ -1,8 +1,7 @@
 "use client";
 import { format } from "date-fns";
 
-import { Dictionary } from "@/app/[lang]/dictionaries";
-import { Locale } from "@/constants/dictionary";
+import type { UiCopy } from "@/lib/ui-copy";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 import {
   MetricsSeriesSkeleton,
@@ -14,11 +13,10 @@ import useInsights from "@/hooks/use-insights";
 import { LocalizedLink } from "@/components/common/LocalizedLink";
 
 interface MetricsBlockProps {
-  dict: Dictionary;
-  lang: Locale;
+  dict: UiCopy["pages"]["insight"];
 }
 
-export const MetricsBlock = ({ dict, lang }: MetricsBlockProps) => {
+export const MetricsBlock = ({ dict }: MetricsBlockProps) => {
   const { data, error, loading } = useInsights();
 
   return (
@@ -26,7 +24,7 @@ export const MetricsBlock = ({ dict, lang }: MetricsBlockProps) => {
       <h2 id="insights" className="flex items-center">
         <LocalizedLink href="/insights" className="flex items-center">
           <LetterSwapForward
-            label={`# ${dict.pages.insight.heading}`}
+            label={`# ${dict.heading}`}
             reverse={true}
             className="text-lg md:text-2xl font-semibold w-fit text-primary"
           />
@@ -43,7 +41,7 @@ export const MetricsBlock = ({ dict, lang }: MetricsBlockProps) => {
 
       {!data && error && (
         <div className="flex flex-col items-center justify-center gap-2 p-4 mt-4">
-          <p className="text-muted-foreground">{dict.pages.insight.noData}</p>
+          <p className="text-muted-foreground">{dict.noData}</p>
         </div>
       )}
 
@@ -52,11 +50,10 @@ export const MetricsBlock = ({ dict, lang }: MetricsBlockProps) => {
           <MetricsSummary
             summary={data.summary}
             changes={data.changes}
-            dict={dict.pages.insight}
-            locale={lang as Locale}
+            dict={dict}
           />
 
-          <MetricsSeries series={data.series} dict={dict.pages.insight} />
+          <MetricsSeries series={data.series} dict={dict} />
         </>
       )}
     </div>

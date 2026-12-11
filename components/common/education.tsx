@@ -1,14 +1,13 @@
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 import { GraduationCap } from "lucide-react";
 
-const Education = async () => {
-  const dict = await getSafeDictionary();
+const Education = () => {
   return (
     <div>
       <h2 id="education">
         <LetterSwapForward
-          label={`# ${dict.root.education.heading}`}
+          label={`# ${uiCopy.root.education.heading}`}
           reverse={true}
           className="text-lg md:text-2xl font-semibold w-fit text-primary"
         />
@@ -21,18 +20,18 @@ const Education = async () => {
         <div>
           <p className="wrap-break-word text-base font-semibold text-gray-600 sm:text-lg">
             <span className="flex-1 font-medium text-balance text-foreground">
-              {dict.root.education.major}
+              {uiCopy.root.education.major}
             </span>
-            <span className="text-sm text-muted-foreground">{` ${dict.root.education.at} `}</span>
+            <span className="text-sm text-muted-foreground">{` ${uiCopy.root.education.at} `}</span>
             <span className="flex-1 font-medium text-balance text-foreground">
-              {dict.root.education.school}
+              {uiCopy.root.education.school}
             </span>
           </p>
           <p className="text-base text-muted-foreground">
-            {dict.root.education.period}
+            {uiCopy.root.education.period}
           </p>
           <p className="text-base text-muted-foreground">
-            {dict.root.education.gpa}
+            {uiCopy.root.education.gpa}
           </p>
         </div>
       </div>

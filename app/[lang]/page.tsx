@@ -9,13 +9,9 @@ import { CONFIG } from "@/constants/config";
 import { rootPageJsonLd } from "@/constants/json-ld";
 import Image from "next/image";
 import { MetricsBlock } from "@/components/metrics";
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
-import { lang as rootLang } from "next/root-params";
-import { Locale } from "@/constants/dictionary";
+import { uiCopy } from "@/lib/ui-copy";
 
-export default async function Home() {
-  const [dict, lang] = await Promise.all([getSafeDictionary(), rootLang()]);
-
+export default function Home() {
   return (
     <>
       <section id="banner" className="mb-12 md:mb-12">
@@ -41,7 +37,7 @@ export default async function Home() {
 
       <FeaturedProjects />
 
-      <MetricsBlock dict={dict} lang={lang as Locale} />
+      <MetricsBlock dict={uiCopy.pages.insight} />
 
       <JsonLdScript data={rootPageJsonLd} />
     </>

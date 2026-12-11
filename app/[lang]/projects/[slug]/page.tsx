@@ -1,4 +1,4 @@
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 import DocActions from "@/components/common/doc-actions";
 import { LocalizedLink } from "@/components/common/LocalizedLink";
 import Toc from "@/components/common/toc";
@@ -112,8 +112,6 @@ const Page = async ({ params }: PageProps<"/[lang]/projects/[slug]">) => {
 
   const toc = getTableOfContents(doc.content);
 
-  const dict = await getSafeDictionary();
-
   return (
     <>
       <JsonLdScript data={getPageJsonLd(doc)} />
@@ -144,12 +142,12 @@ const Page = async ({ params }: PageProps<"/[lang]/projects/[slug]">) => {
           render={
             <LocalizedLink href="/projects">
               <ArrowLeftIcon />
-              {dict.pages.projects.heading}
+              {uiCopy.pages.projects.heading}
             </LocalizedLink>
           }
         />
 
-        <DocActions doc={doc} dict={dict.common.docActions} />
+        <DocActions doc={doc} dict={uiCopy.common.docActions} />
       </div>
 
       <section className="mb-4 space-y-4">
@@ -183,7 +181,7 @@ const Page = async ({ params }: PageProps<"/[lang]/projects/[slug]">) => {
       </section>
 
       <section className="mb-4">
-        <Toc items={toc} title={dict.common.toc} />
+        <Toc items={toc} title={uiCopy.common.toc} />
       </section>
 
       <MDX code={doc.content} />

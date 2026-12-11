@@ -4,20 +4,17 @@ import truncate from "lodash/truncate";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 import { ROUTES } from "@/constants/config";
 import { getFeaturedProjects } from "@/lib/documents";
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 import { LocalizedLink } from "@/components/common/LocalizedLink";
 
 const FeaturedProjects = async () => {
-  const [dict, featuredProjects] = await Promise.all([
-    getSafeDictionary(),
-    getFeaturedProjects(),
-  ]);
+  const featuredProjects = await getFeaturedProjects();
 
   return (
     <div>
       <h2 id="projects">
         <LetterSwapForward
-          label={`# ${dict.root.projects}`}
+          label={`# ${uiCopy.root.projects}`}
           reverse={true}
           className="text-lg md:text-2xl font-semibold w-fit text-primary"
         />
@@ -45,7 +42,7 @@ const FeaturedProjects = async () => {
                     className="text-primary hover:underline"
                   >
                     <ComesInGoesOutUnderline direction="left">
-                      {`${dict.common.seeMore}`}
+                      {`${uiCopy.common.seeMore}`}
                     </ComesInGoesOutUnderline>
                   </LocalizedLink>
                 </p>

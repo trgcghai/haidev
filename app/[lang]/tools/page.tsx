@@ -10,7 +10,7 @@ import { Metadata } from "next";
 import { CollectionPage, WithContext } from "schema-dts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 import { getAllTools } from "@/lib/tools";
 import { LocalizedLink } from "@/components/common/LocalizedLink";
 
@@ -74,7 +74,7 @@ function getCollectionPageJsonLd(tools: Tool[]): WithContext<CollectionPage> {
 }
 
 const Page = async () => {
-  const [dict, tools] = await Promise.all([getSafeDictionary(), getAllTools()]);
+  const tools = await getAllTools();
 
   return (
     <>
@@ -96,13 +96,13 @@ const Page = async () => {
       <div className="">
         <h2 id="tools">
           <LetterSwapForward
-            label={`# ${dict.pages.tools.heading}`}
+            label={`# ${uiCopy.pages.tools.heading}`}
             reverse={true}
             className="text-lg md:text-2xl font-semibold w-fit text-primary"
           />
         </h2>
         <p className="my-4 text-sm sm:text-base text-muted-foreground w-full wrap-break-word text-wrap tracking-wide">
-          {dict.pages.tools.description}
+          {uiCopy.pages.tools.description}
         </p>
         <div className="relative py-4 -mx-1">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-4 items-stretch">

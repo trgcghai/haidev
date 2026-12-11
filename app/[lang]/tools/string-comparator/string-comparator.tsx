@@ -13,7 +13,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { Dictionary } from "@/app/[lang]/dictionaries";
+import type { UiCopy } from "@/lib/ui-copy";
 
 type ComparisonResult = {
   index: number;
@@ -25,7 +25,7 @@ type ComparisonResult = {
 interface StringComparatorProps {
   title: string;
   description: string;
-  dict: Dictionary["tools"]["string-comparator"];
+  dict: UiCopy["tools"]["string-comparator"];
 }
 
 export default function StringComparator({

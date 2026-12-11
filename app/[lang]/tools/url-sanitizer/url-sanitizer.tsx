@@ -1,5 +1,5 @@
 "use client";
-import { Dictionary } from "@/app/[lang]/dictionaries";
+import type { UiCopy } from "@/lib/ui-copy";
 import { sanitizeUrl } from "@/app/[lang]/tools/url-sanitizer/url-sanitizer-util";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -12,7 +12,7 @@ import { toast } from "sonner";
 interface UrlSanitizerProps {
   title: string;
   description: string;
-  dict: Dictionary["tools"]["url-sanitizer"];
+  dict: UiCopy["tools"]["url-sanitizer"];
 }
 
 const UrlSanitizer = ({ title, description, dict }: UrlSanitizerProps) => {
@@ -28,7 +28,7 @@ const UrlSanitizer = ({ title, description, dict }: UrlSanitizerProps) => {
     setInputUrls(e.target.value);
   };
 
-  const handleSanitizeUrls = async () => {
+  const handleSanitizeUrls = () => {
     const urls = inputUrls
       .split("\n")
       .map((url) => url.trim())

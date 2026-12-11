@@ -8,7 +8,7 @@ import { JSON_LD_ID } from "@/constants/json-ld";
 import { absoluteUrl } from "@/lib/utils";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 import { getComponentBySlug, getComponentDocs } from "@/lib/documents";
 import MDX from "@/components/mdx/MDX";
 import ComponentGuide from "@/components/component-docs/component-guide";
@@ -100,8 +100,6 @@ const Page = async ({ params }: PageProps<"/[lang]/components/[slug]">) => {
     return notFound();
   }
 
-  const dict = await getSafeDictionary();
-
   const { metadata, content } = doc;
 
   return (
@@ -138,7 +136,7 @@ const Page = async ({ params }: PageProps<"/[lang]/components/[slug]">) => {
             </LocalizedLink>
           }
         />
-        <DocActions doc={doc} dict={dict.common.docActions} />
+        <DocActions doc={doc} dict={uiCopy.common.docActions} />
       </div>
       <section className="mb-4 space-y-4">
         <h1

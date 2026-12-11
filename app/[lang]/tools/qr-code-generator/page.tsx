@@ -1,4 +1,4 @@
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 import QrCodeGenerator from "@/app/[lang]/tools/qr-code-generator/qr-code-generator";
 import {
   jsonLdBreadcrumbList,
@@ -83,8 +83,6 @@ const Page = async () => {
     notFound();
   }
 
-  const dict = await getSafeDictionary();
-
   return (
     <>
       <JsonLdScript data={getPageJsonLd(tool)} />
@@ -106,20 +104,20 @@ const Page = async () => {
         ])}
       />
 
-      <BackButton dict={dict} />
+      <BackButton label={uiCopy.pages.tools.heading} />
 
       <Suspense
         fallback={
           <div>
             <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
-            {dict.pages.tools.loading}
+            {uiCopy.pages.tools.loading}
           </div>
         }
       >
         <QrCodeGenerator
           title={tool.name}
           description={tool.description}
-          dict={dict.tools["qr-code-generator"]}
+          dict={uiCopy.tools["qr-code-generator"]}
         />
       </Suspense>
     </>

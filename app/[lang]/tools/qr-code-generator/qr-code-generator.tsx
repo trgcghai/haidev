@@ -23,12 +23,12 @@ import {
 } from "@/types/qr";
 import { CopyQrButton } from "@/components/common/copy-button";
 import useQrGenerator from "@/hooks/use-qr-generator";
-import { Dictionary } from "@/app/[lang]/dictionaries";
+import type { UiCopy } from "@/lib/ui-copy";
 
 interface QrCodeGeneratorProps {
   title: string;
   description: string;
-  dict: Dictionary["tools"]["qr-code-generator"];
+  dict: UiCopy["tools"]["qr-code-generator"];
 }
 
 const QrCodeGenerator = ({

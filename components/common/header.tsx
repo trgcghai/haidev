@@ -14,13 +14,10 @@ import { AnimationToggle } from "@/components/common/animation-toggle";
 import Image from "next/image";
 import { CONFIG } from "@/constants/config";
 import { Menu } from "lucide-react";
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
-import { LanguageSwitcher } from "@/components/common/language-switcher";
+import { uiCopy } from "@/lib/ui-copy";
 import { LocalizedLink } from "@/components/common/LocalizedLink";
 
-const Header = async () => {
-  const dict = await getSafeDictionary();
-
+const Header = () => {
   return (
     <div className="container max-w-7xl mt-8 mx-auto border rounded-sm px-4 py-2 flex items-center justify-between bg-neutral-50/40 dark:bg-neutral-800/40">
       <Link href="/" className="flex items-center gap-2 shrink-0">
@@ -43,7 +40,7 @@ const Header = async () => {
                   href={r.url}
                   className="hover:text-primary text-sm"
                 >
-                  {dict.header[r.slug as keyof typeof dict.header]}
+                  {uiCopy.header[r.slug as keyof typeof uiCopy.header]}
                 </LocalizedLink>
               </Button>
             ))}
@@ -51,27 +48,26 @@ const Header = async () => {
 
         <Separator orientation="vertical" className="mx-4 h-6" />
 
-        <LanguageSwitcher />
         <ModeToggler
           system={false}
-          darkTooltip={dict.common.theme.dark}
-          lightTooltip={dict.common.theme.light}
+          darkTooltip={uiCopy.common.theme.dark}
+          lightTooltip={uiCopy.common.theme.light}
         />
         <AnimationToggle
-          animatingTooltip={dict.common.animationToggle.pause}
-          pausedTooltip={dict.common.animationToggle.play}
+          animatingTooltip={uiCopy.common.animationToggle.pause}
+          pausedTooltip={uiCopy.common.animationToggle.play}
         />
       </div>
 
       <div className="flex items-center gap-2 md:hidden">
         <ModeToggler
           system={false}
-          darkTooltip={dict.common.theme.dark}
-          lightTooltip={dict.common.theme.light}
+          darkTooltip={uiCopy.common.theme.dark}
+          lightTooltip={uiCopy.common.theme.light}
         />
         <AnimationToggle
-          animatingTooltip={dict.common.animationToggle.pause}
-          pausedTooltip={dict.common.animationToggle.play}
+          animatingTooltip={uiCopy.common.animationToggle.pause}
+          pausedTooltip={uiCopy.common.animationToggle.play}
         />
 
         <Sheet>
@@ -106,14 +102,13 @@ const Header = async () => {
                           href={r.url}
                           className="hover:text-primary text-sm"
                         >
-                          {dict.header[r.slug as keyof typeof dict.header]}
+                          {uiCopy.header[r.slug as keyof typeof uiCopy.header]}
                         </LocalizedLink>
                       </Button>
                     }
                   />
                 ))}
               </nav>
-              <LanguageSwitcher triggerClassname="w-full" contentClassname="" />
             </div>
           </SheetContent>
         </Sheet>

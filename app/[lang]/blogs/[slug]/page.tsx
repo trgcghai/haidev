@@ -17,7 +17,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import DocActions from "@/components/common/doc-actions";
 import { CONFIG, ROUTES } from "@/constants/config";
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 import { LocalizedLink } from "@/components/common/LocalizedLink";
 import { BlogItem } from "@/components/blogs/blog-item";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
@@ -112,8 +112,6 @@ const Page = async ({ params }: PageProps<"/[lang]/blogs/[slug]">) => {
 
   const toc = getTableOfContents(doc.content);
 
-  const dict = await getSafeDictionary();
-
   const grouped = await getGroupedBlogs(doc);
 
   return (
@@ -146,12 +144,12 @@ const Page = async ({ params }: PageProps<"/[lang]/blogs/[slug]">) => {
           render={
             <LocalizedLink href="/blogs">
               <ArrowLeftIcon />
-              {dict.pages.blogs.heading}
+              {uiCopy.pages.blogs.heading}
             </LocalizedLink>
           }
         />
 
-        <DocActions doc={doc} dict={dict.common.docActions} />
+        <DocActions doc={doc} dict={uiCopy.common.docActions} />
       </div>
 
       <section className="mb-4 space-y-4">
@@ -186,7 +184,7 @@ const Page = async ({ params }: PageProps<"/[lang]/blogs/[slug]">) => {
 
       {doc.metadata.showToc && (
         <div className="mb-4">
-          <Toc items={toc} title={dict.common.toc} />
+          <Toc items={toc} title={uiCopy.common.toc} />
         </div>
       )}
 
@@ -196,7 +194,7 @@ const Page = async ({ params }: PageProps<"/[lang]/blogs/[slug]">) => {
         <section className="mt-12">
           <h3 className="text-2xl font-bold text-primary" id="related-blogs">
             <LetterSwapForward
-              label={dict.common.relatedBlogs}
+              label={uiCopy.common.relatedBlogs}
               reverse={true}
               className="md:text-2xl font-bold md:w-fit text-[14px] w-full"
             />

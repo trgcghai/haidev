@@ -1,4 +1,4 @@
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 import PasswordGenerator from "@/app/[lang]/tools/password-generator/password-generator";
 import {
   jsonLdBreadcrumbList,
@@ -81,8 +81,6 @@ const Page = async () => {
     notFound();
   }
 
-  const dict = await getSafeDictionary();
-
   return (
     <>
       <JsonLdScript data={getPageJsonLd(tool)} />
@@ -104,12 +102,12 @@ const Page = async () => {
         ])}
       />
 
-      <BackButton dict={dict} />
+      <BackButton label={uiCopy.pages.tools.heading} />
 
       <PasswordGenerator
         title={tool.name}
         description={tool.description}
-        dict={dict.tools["password-generator"]}
+        dict={uiCopy.tools["password-generator"]}
       />
     </>
   );

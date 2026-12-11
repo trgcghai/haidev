@@ -9,7 +9,7 @@ import { CopyButton } from "@/components/common/copy-button";
 import { Slider } from "@/components/ui/slider";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
-import { Dictionary } from "@/app/[lang]/dictionaries";
+import type { UiCopy } from "@/lib/ui-copy";
 
 const LOWERCASE = "abcdefghijklmnopqrstuvwxyz";
 const UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -19,7 +19,7 @@ const SPECIAL = "!@#$%^&*()_+-=[]{}|;:,.<>?";
 interface PasswordGeneratorProps {
   title: string;
   description: string;
-  dict: Dictionary["tools"]["password-generator"];
+  dict: UiCopy["tools"]["password-generator"];
 }
 
 export default function PasswordGenerator({

@@ -1,6 +1,6 @@
 "use client";
 
-import { Dictionary } from "@/app/[lang]/dictionaries";
+import type { UiCopy } from "@/lib/ui-copy";
 import { CopyButton } from "@/components/common/copy-button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { absoluteUrl } from "@/lib/utils";
@@ -10,7 +10,7 @@ import { toast } from "sonner";
 
 interface DocActionsProps {
   doc: Doc;
-  dict: Dictionary["common"]["docActions"];
+  dict: UiCopy["common"]["docActions"];
   sharePath?: string;
 }
 

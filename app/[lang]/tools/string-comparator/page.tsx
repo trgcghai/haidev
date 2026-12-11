@@ -1,4 +1,4 @@
-import { getSafeDictionary } from "@/app/[lang]/dictionaries";
+import { uiCopy } from "@/lib/ui-copy";
 import StringComparator from "@/app/[lang]/tools/string-comparator/string-comparator";
 import {
   jsonLdBreadcrumbList,
@@ -81,8 +81,6 @@ const Page = async () => {
     notFound();
   }
 
-  const dict = await getSafeDictionary();
-
   return (
     <>
       <JsonLdScript data={getPageJsonLd(tool)} />
@@ -104,12 +102,12 @@ const Page = async () => {
         ])}
       />
 
-      <BackButton dict={dict} />
+      <BackButton label={uiCopy.pages.tools.heading} />
 
       <StringComparator
         title={tool.name}
         description={tool.description}
-        dict={dict.tools["string-comparator"]}
+        dict={uiCopy.tools["string-comparator"]}
       />
     </>
   );

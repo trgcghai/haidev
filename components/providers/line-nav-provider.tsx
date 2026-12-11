@@ -1,10 +1,10 @@
 "use client";
-import { Dictionary } from "@/app/[lang]/dictionaries";
+import type { UiCopy } from "@/lib/ui-copy";
 import HomeLineNav from "@/components/common/home-line-nav";
 import { Locale, locales } from "@/constants/dictionary";
 import { usePathname } from "next/navigation";
 
-const LineNavProvider = ({ dict }: { dict: Dictionary["lineNav"] }) => {
+const LineNavProvider = ({ dict }: { dict: UiCopy["lineNav"] }) => {
   const name = usePathname();
 
   if (
