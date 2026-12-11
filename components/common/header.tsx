@@ -15,7 +15,6 @@ import Image from "next/image";
 import { CONFIG } from "@/constants/config";
 import { Menu } from "lucide-react";
 import { uiCopy } from "@/lib/ui-copy";
-import { LocalizedLink } from "@/components/common/LocalizedLink";
 
 const Header = () => {
   return (
@@ -36,12 +35,9 @@ const Header = () => {
             .filter((r) => r.header)
             .map((r) => (
               <Button variant="ghost" size="default" key={r.slug}>
-                <LocalizedLink
-                  href={r.url}
-                  className="hover:text-primary text-sm"
-                >
+                <Link href={r.url} className="hover:text-primary text-sm">
                   {uiCopy.header[r.slug as keyof typeof uiCopy.header]}
-                </LocalizedLink>
+                </Link>
               </Button>
             ))}
         </div>
@@ -98,12 +94,12 @@ const Header = () => {
                         size="default"
                         className="justify-start"
                       >
-                        <LocalizedLink
+                        <Link
                           href={r.url}
                           className="hover:text-primary text-sm"
                         >
                           {uiCopy.header[r.slug as keyof typeof uiCopy.header]}
-                        </LocalizedLink>
+                        </Link>
                       </Button>
                     }
                   />

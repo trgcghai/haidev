@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     description: CONFIG.USER.description,
     countryName: CONFIG.USER.address,
     siteName: CONFIG.SITE.name,
-    locale: CONFIG.USER.locale,
+    locale: CONFIG.SITE.locale,
     images: {
       url: `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`,
       width: 1200,

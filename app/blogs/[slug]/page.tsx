@@ -18,7 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import DocActions from "@/components/common/doc-actions";
 import { CONFIG, ROUTES } from "@/constants/config";
 import { uiCopy } from "@/lib/ui-copy";
-import { LocalizedLink } from "@/components/common/LocalizedLink";
+import Link from "next/link";
 import { BlogItem } from "@/components/blogs/blog-item";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 
@@ -29,7 +29,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[lang]/blogs/[slug]">): Promise<Metadata> {
+}: PageProps<"/blogs/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const doc = await getBlogsBySlug(slug);
 
@@ -48,6 +48,7 @@ export async function generateMetadata({
       canonical: absoluteUrl(postUrl),
     },
     openGraph: {
+      locale: CONFIG.SITE.locale,
       url: absoluteUrl(postUrl),
       type: "article",
       publishedTime: new Date(createdAt).toISOString(),
@@ -95,14 +96,14 @@ function getPageJsonLd(doc: Doc): WithContext<BlogPosting> {
       .join(","),
     isPartOf: {
       "@type": "Blog",
-      "@id": absoluteUrl("/blog"),
+      "@id": absoluteUrl("/blogs"),
       name: "Blogs - Công Hải",
-      url: absoluteUrl("/blog"),
+      url: absoluteUrl("/blogs"),
     },
   };
 }
 
-const Page = async ({ params }: PageProps<"/[lang]/blogs/[slug]">) => {
+const Page = async ({ params }: PageProps<"/blogs/[slug]">) => {
   const { slug } = await params;
   const doc = await getBlogsBySlug(slug);
 
@@ -126,11 +127,11 @@ const Page = async ({ params }: PageProps<"/[lang]/blogs/[slug]">) => {
           },
           {
             name: "Blog",
-            href: "/blog",
+            href: "/blogs",
           },
           {
             name: doc.metadata.title,
-            href: `/blog/${slug}`,
+            href: `/blogs/${slug}`,
           },
         ])}
       />
@@ -142,10 +143,10 @@ const Page = async ({ params }: PageProps<"/[lang]/blogs/[slug]">) => {
           size="sm"
           nativeButton={false}
           render={
-            <LocalizedLink href="/blogs">
+            <Link href="/blogs">
               <ArrowLeftIcon />
               {uiCopy.pages.blogs.heading}
-            </LocalizedLink>
+            </Link>
           }
         />
 

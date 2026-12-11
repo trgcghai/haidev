@@ -1,5 +1,5 @@
 import { uiCopy } from "@/lib/ui-copy";
-import StringComparator from "@/app/[lang]/tools/string-comparator/string-comparator";
+import StringComparator from "@/app/tools/string-comparator/string-comparator";
 import {
   jsonLdBreadcrumbList,
   JsonLdScript,
@@ -30,6 +30,7 @@ export async function generateMetadata() {
       canonical: absoluteUrl(toolUrl),
     },
     openGraph: {
+      locale: CONFIG.SITE.locale,
       url: absoluteUrl(toolUrl),
       type: "article",
       publishedTime: new Date(createdAt).toISOString(),

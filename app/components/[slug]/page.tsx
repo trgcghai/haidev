@@ -1,4 +1,4 @@
-import { LocalizedLink } from "@/components/common/LocalizedLink";
+import Link from "next/link";
 import {
   JsonLdScript,
   jsonLdBreadcrumbList,
@@ -24,7 +24,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[lang]/components/[slug]">): Promise<Metadata> {
+}: PageProps<"/components/[slug]">): Promise<Metadata> {
   const { slug } = await params;
 
   const doc = await getComponentBySlug(slug);
@@ -45,6 +45,7 @@ export async function generateMetadata({
     creator: CONFIG.SITE.creator,
     publisher: CONFIG.SITE.publisher,
     openGraph: {
+      locale: CONFIG.SITE.locale,
       type: "article",
       title,
       description,
@@ -91,7 +92,7 @@ function getPageJsonLd(doc: Doc): WithContext<TechArticle> {
   };
 }
 
-const Page = async ({ params }: PageProps<"/[lang]/components/[slug]">) => {
+const Page = async ({ params }: PageProps<"/components/[slug]">) => {
   const { slug } = await params;
 
   const doc = await getComponentBySlug(slug);
@@ -130,10 +131,10 @@ const Page = async ({ params }: PageProps<"/[lang]/components/[slug]">) => {
           nativeButton={false}
           className="h-7 gap-2 border-none px-0 text-sm tracking-wider text-muted-foreground hover:text-primary hover:no-underline"
           render={
-            <LocalizedLink href={ROUTES.COMPONENTS.url}>
+            <Link href={ROUTES.COMPONENTS.url}>
               <ArrowLeftIcon />
               Components
-            </LocalizedLink>
+            </Link>
           }
         />
         <DocActions doc={doc} dict={uiCopy.common.docActions} />

@@ -1,5 +1,5 @@
 import { uiCopy } from "@/lib/ui-copy";
-import PasswordGenerator from "@/app/[lang]/tools/password-generator/password-generator";
+import PasswordGenerator from "@/app/tools/password-generator/password-generator";
 import {
   jsonLdBreadcrumbList,
   JsonLdScript,
@@ -30,6 +30,7 @@ export async function generateMetadata() {
       canonical: absoluteUrl(toolUrl),
     },
     openGraph: {
+      locale: CONFIG.SITE.locale,
       url: absoluteUrl(toolUrl),
       type: "article",
       publishedTime: new Date(createdAt).toISOString(),

@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: CONFIG.USER.description,
       countryName: CONFIG.USER.address,
       siteName: CONFIG.SITE.name,
-      locale: CONFIG.USER.locale,
+      locale: CONFIG.SITE.locale,
       images: [new URL(CONFIG.USER.banner, CONFIG.SITE.url).toString()],
     },
     keywords: CONFIG.USER.keywords,

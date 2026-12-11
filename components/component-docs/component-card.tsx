@@ -1,5 +1,5 @@
 import Image from "@/components/common/Image";
-import { LocalizedLink } from "@/components/common/LocalizedLink";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { PinIcon } from "lucide-react";
 
@@ -21,7 +21,7 @@ export function ComponentCard({
   index,
 }: ComponentCardProps) {
   return (
-    <LocalizedLink
+    <Link
       href={url}
       className={cn(
         "flex flex-col gap-2 p-2 transition-[background-color] ease-out hover:bg-accent/30 rounded-xl",
@@ -54,6 +54,6 @@ export function ComponentCard({
           </div>
         )}
       </div>
-    </LocalizedLink>
+    </Link>
   );
 }

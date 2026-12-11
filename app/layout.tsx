@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
-import "../globals.css";
+import "./globals.css";
 import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -12,7 +12,6 @@ import { JsonLdScript } from "@/components/providers/JsonLdScript";
 import { websiteJsonLd } from "@/constants/json-ld";
 import { Toaster } from "@/components/ui/toast";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
-import { locales } from "@/constants/dictionary";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { uiCopy } from "@/lib/ui-copy";
@@ -29,10 +28,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export async function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
-
 export const metadata: Metadata = {
   title: CONFIG.USER.displayName,
   description: CONFIG.USER.description,
@@ -48,7 +43,7 @@ export const metadata: Metadata = {
     lastName: CONFIG.USER.lastName,
     username: CONFIG.USER.username,
     siteName: CONFIG.SITE.name,
-    locale: CONFIG.USER.locale,
+    locale: CONFIG.SITE.locale,
     publishedTime: new Date().toISOString(),
     images: [new URL(CONFIG.USER.banner, CONFIG.SITE.url).toString()],
   },
@@ -60,13 +55,10 @@ export const metadata: Metadata = {
   publisher: CONFIG.SITE.publisher,
 };
 
-export default async function RootLayout({
-  children,
-  params,
-}: LayoutProps<"/[lang]">) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang={(await params).lang}
+      lang="en"
       className={cn(
         "h-full",
         "antialiased",

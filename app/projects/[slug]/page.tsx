@@ -1,6 +1,6 @@
 import { uiCopy } from "@/lib/ui-copy";
 import DocActions from "@/components/common/doc-actions";
-import { LocalizedLink } from "@/components/common/LocalizedLink";
+import Link from "next/link";
 import Toc from "@/components/common/toc";
 import MDX from "@/components/mdx/MDX";
 import {
@@ -27,7 +27,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[lang]/projects/[slug]">): Promise<Metadata> {
+}: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const doc = await getProjectBySlug(slug);
 
@@ -46,6 +46,7 @@ export async function generateMetadata({
       canonical: absoluteUrl(postUrl),
     },
     openGraph: {
+      locale: CONFIG.SITE.locale,
       url: absoluteUrl(postUrl),
       type: "article",
       publishedTime: new Date(createdAt).toISOString(),
@@ -102,7 +103,7 @@ function getPageJsonLd(doc: Doc): WithContext<SoftwareApplication> {
   };
 }
 
-const Page = async ({ params }: PageProps<"/[lang]/projects/[slug]">) => {
+const Page = async ({ params }: PageProps<"/projects/[slug]">) => {
   const { slug } = await params;
   const doc = await getProjectBySlug(slug);
 
@@ -140,10 +141,10 @@ const Page = async ({ params }: PageProps<"/[lang]/projects/[slug]">) => {
           size="sm"
           nativeButton={false}
           render={
-            <LocalizedLink href="/projects">
+            <Link href="/projects">
               <ArrowLeftIcon />
               {uiCopy.pages.projects.heading}
-            </LocalizedLink>
+            </Link>
           }
         />
 

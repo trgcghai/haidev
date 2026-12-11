@@ -88,6 +88,7 @@ export const CONFIG = {
     timezone: "Asia/Ho_Chi_Minh",
   },
   SITE: {
+    locale: "en_US",
     name: "Công Hải",
     title: "Portfolio - Công Hải",
     url: process.env.NEXT_PUBLIC_APP_URL,

@@ -1,5 +1,5 @@
 import { uiCopy } from "@/lib/ui-copy";
-import QrCodeGenerator from "@/app/[lang]/tools/qr-code-generator/qr-code-generator";
+import UrlSanitizer from "@/app/tools/url-sanitizer/url-sanitizer";
 import {
   jsonLdBreadcrumbList,
   JsonLdScript,
@@ -10,13 +10,11 @@ import { JSON_LD_ID } from "@/constants/json-ld";
 import { getToolBySlug } from "@/lib/tools";
 import { absoluteUrl } from "@/lib/utils";
 import { Tool } from "@/types/tool";
-import { Loader2Icon } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { WebApplication, WithContext } from "schema-dts";
 
 export async function generateMetadata() {
-  const tool = await getToolBySlug("qr-code-generator");
+  const tool = await getToolBySlug("url-sanitizer");
 
   if (!tool) {
     return notFound();
@@ -32,6 +30,7 @@ export async function generateMetadata() {
       canonical: absoluteUrl(toolUrl),
     },
     openGraph: {
+      locale: CONFIG.SITE.locale,
       url: absoluteUrl(toolUrl),
       type: "article",
       publishedTime: new Date(createdAt).toISOString(),
@@ -76,7 +75,7 @@ function getPageJsonLd(tool: Tool): WithContext<WebApplication> {
 }
 
 const Page = async () => {
-  const slug = "qr-code-generator";
+  const slug = "url-sanitizer";
   const tool = await getToolBySlug(slug);
 
   if (!tool) {
@@ -106,20 +105,11 @@ const Page = async () => {
 
       <BackButton label={uiCopy.pages.tools.heading} />
 
-      <Suspense
-        fallback={
-          <div>
-            <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
-            {uiCopy.pages.tools.loading}
-          </div>
-        }
-      >
-        <QrCodeGenerator
-          title={tool.name}
-          description={tool.description}
-          dict={uiCopy.tools["qr-code-generator"]}
-        />
-      </Suspense>
+      <UrlSanitizer
+        title={tool.name}
+        description={tool.description}
+        dict={uiCopy.tools["url-sanitizer"]}
+      />
     </>
   );
 };

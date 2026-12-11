@@ -1,6 +1,6 @@
 "use client";
 import type { UiCopy } from "@/lib/ui-copy";
-import { sanitizeUrl } from "@/app/[lang]/tools/url-sanitizer/url-sanitizer-util";
+import { sanitizeUrl } from "@/app/tools/url-sanitizer/url-sanitizer-util";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";

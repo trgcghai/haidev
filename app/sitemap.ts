@@ -1,5 +1,4 @@
 import { CONFIG, ROUTES } from "@/constants/config";
-import { locales } from "@/constants/dictionary";
 import { getAllDocs } from "@/lib/documents";
 import { getAllTools } from "@/lib/tools";
 import type { MetadataRoute } from "next";
@@ -23,10 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(tool.updatedAt),
     })),
   ];
-  return locales.flatMap((locale) =>
-    entries.map(({ path, lastModified }) => ({
-      url: `${CONFIG.SITE.url}/${locale}${path}`,
-      lastModified,
-    })),
-  );
+  return entries.map(({ path, lastModified }) => ({
+    url: `${CONFIG.SITE.url}${path}`,
+    lastModified,
+  }));
 }

@@ -5,7 +5,7 @@ import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim"
 import { ROUTES } from "@/constants/config";
 import { getFeaturedProjects } from "@/lib/documents";
 import { uiCopy } from "@/lib/ui-copy";
-import { LocalizedLink } from "@/components/common/LocalizedLink";
+import Link from "next/link";
 
 const FeaturedProjects = async () => {
   const featuredProjects = await getFeaturedProjects();
@@ -37,14 +37,14 @@ const FeaturedProjects = async () => {
                 <p className="leading-relaxed text-base text-muted-foreground">
                   {truncate(project.metadata.description, { length: 110 })}
                   {".."}
-                  <LocalizedLink
+                  <Link
                     href={`/${ROUTES.PROJECTS.slug}/${project.slug}`}
                     className="text-primary hover:underline"
                   >
                     <ComesInGoesOutUnderline direction="left">
                       {`${uiCopy.common.seeMore}`}
                     </ComesInGoesOutUnderline>
-                  </LocalizedLink>
+                  </Link>
                 </p>
               </div>
             </div>

@@ -1,4 +1,4 @@
-import { LocalizedLink } from "@/components/common/LocalizedLink";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeftIcon } from "lucide-react";
 
@@ -11,10 +11,10 @@ const BackButton = ({ label }: { label: string }) => {
         size="sm"
         nativeButton={false}
         render={
-          <LocalizedLink href="/tools">
+          <Link href="/tools">
             <ArrowLeftIcon />
             {label}
-          </LocalizedLink>
+          </Link>
         }
       />
     </div>

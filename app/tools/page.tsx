@@ -12,7 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 import { uiCopy } from "@/lib/ui-copy";
 import { getAllTools } from "@/lib/tools";
-import { LocalizedLink } from "@/components/common/LocalizedLink";
+import Link from "next/link";
 
 const DESCRIPTION =
   "Explore a collection of useful tools and utilities designed to enhance your productivity and simplify your tasks.";
@@ -28,11 +28,11 @@ export async function generateMetadata(): Promise<Metadata> {
       description: CONFIG.USER.description,
       countryName: CONFIG.USER.address,
       siteName: CONFIG.SITE.name,
-      locale: CONFIG.USER.locale,
+      locale: CONFIG.SITE.locale,
       images: [new URL(CONFIG.USER.banner, CONFIG.SITE.url).toString()],
     },
     keywords: CONFIG.USER.keywords,
-    alternates: CONFIG.SITE.alternates,
+    alternates: { canonical: "/tools" },
     icons: CONFIG.SITE.icons,
     authors: CONFIG.SITE.authors,
     creator: CONFIG.SITE.creator,
@@ -107,7 +107,7 @@ const Page = async () => {
         <div className="relative py-4 -mx-1">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-4 items-stretch">
             {tools.map((tool) => (
-              <LocalizedLink
+              <Link
                 href={`/${ROUTES.TOOLS.slug}/${tool.slug}`}
                 key={tool.slug}
                 className={cn(
@@ -127,7 +127,7 @@ const Page = async () => {
                     </p>
                   </CardContent>
                 </Card>
-              </LocalizedLink>
+              </Link>
             ))}
           </div>
         </div>
