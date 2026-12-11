@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Maximize, Pause, Play, Repeat, Volume2, VolumeX } from "lucide-react";
+import { Maximize, Repeat } from "lucide-react";
 import { usePlayer, type PlayerProps } from "./usePlayer";
+import { PlayerPlayButton, PlayerMuteButton } from "./player-buttons";
 import { handlePlayerKey, toggleFullscreen } from "./player-helpers";
 export type { PlayerHandle, PlayerProps } from "./usePlayer";
 import { cn } from "@/lib/utils";
@@ -140,24 +141,11 @@ export function VideoPlayer(props: PlayerProps) {
         </CardContent>
         {props.controls !== false && (
           <CardFooter className="flex-wrap gap-1.5 py-2">
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button
-                    aria-keyshortcuts="Space"
-                    size="icon-lg"
-                    className="rounded-full"
-                    aria-label={playing ? "Pause video" : "Play video"}
-                    onClick={actions.play}
-                  >
-                    {playing ? <Pause /> : <Play />}
-                  </Button>
-                }
-              />
-              <TooltipContent>
-                {playing ? "Pause (Space)" : "Play (Space)"}
-              </TooltipContent>
-            </Tooltip>
+            <PlayerPlayButton
+              media="video"
+              playing={playing}
+              onClick={actions.play}
+            />
             <Button
               variant="ghost"
               size="sm"
@@ -205,26 +193,15 @@ export function VideoPlayer(props: PlayerProps) {
                 data-open={volumeOpen}
                 className="absolute inset-y-0 right-0 z-10 flex w-8 flex-row-reverse items-center overflow-hidden rounded-full ring-1 ring-inset ring-transparent transition-[width] duration-100 ease-out data-[open=true]:w-28 data-[open=true]:bg-popover data-[open=true]:text-popover-foreground data-[open=true]:ring-border motion-reduce:transition-none"
               >
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <Button
-                        aria-keyshortcuts="M ArrowUp ArrowDown"
-                        size="icon-lg"
-                        variant="ghost"
-                        className="rounded-full hover:bg-transparent"
-                        aria-label={muted ? "Unmute video" : "Mute video"}
-                        onClick={() => {
-                          setVolumeOpen(true);
-                          actions.mute();
-                        }}
-                      >
-                        {muted || !volume ? <VolumeX /> : <Volume2 />}
-                      </Button>
-                    }
-                  />
-                  <TooltipContent>Mute (M)</TooltipContent>
-                </Tooltip>
+                <PlayerMuteButton
+                  media="video"
+                  muted={muted}
+                  volume={volume}
+                  onClick={() => {
+                    setVolumeOpen(true);
+                    actions.mute();
+                  }}
+                />
                 <div inert={!volumeOpen} className="shrink-0 px-2">
                   <Slider
                     aria-label="Video volume"

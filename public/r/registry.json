@@ -61,7 +61,18 @@
         {
           "path": "registry/components/components/players/player-helpers.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/components/components/players/player-buttons.tsx",
+          "type": "registry:component"
         }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "tooltip"
       ]
     },
     {

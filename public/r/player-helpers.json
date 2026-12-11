@@ -2,6 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "player-helpers",
   "title": "Player Helpers",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "tooltip"
+  ],
   "files": [
     {
       "path": "registry/components/components/players/usePlayer.ts",
@@ -11,6 +18,11 @@
     {
       "path": "registry/components/components/players/player-helpers.tsx",
       "content": "import type { KeyboardEvent } from \"react\";\nimport { mediaDuration } from \"./usePlayer\";\n\nexport async function toggleFullscreen(\n  frame: HTMLElement | null,\n  report: (message: string) => void,\n) {\n  try {\n    if (document.fullscreenElement === frame && frame)\n      await document.exitFullscreen();\n    else if (frame && document.fullscreenEnabled)\n      await frame.requestFullscreen();\n    else report(\"Fullscreen is unavailable in this browser.\");\n  } catch {\n    report(\"Could not toggle fullscreen.\");\n  }\n}\n\nexport function handlePlayerKey(\n  event: KeyboardEvent<HTMLDivElement>,\n  media: HTMLMediaElement | null,\n  actions: {\n    play: () => void;\n    loop: () => void;\n    mute: () => void;\n    volume: (value: number) => void;\n    fullscreen?: () => void;\n  },\n) {\n  const target = event.target;\n  if (\n    !media ||\n    !(target instanceof HTMLElement) ||\n    event.nativeEvent.isComposing ||\n    event.altKey ||\n    event.metaKey ||\n    event.shiftKey ||\n    target.closest(\n      '[role=\"combobox\"],[role=\"listbox\"],[role=\"option\"],textarea,select,input:not([type=\"range\"]),[contenteditable=\"true\"]',\n    )\n  )\n    return;\n\n  const key = event.key.toLowerCase();\n  if (key === \"f\" && !actions.fullscreen) return;\n  if (event.ctrlKey && key !== \"l\") return;\n  // Keep Space available for activating a focused button.\n  if (key === \" \" && target.closest(\"button\")) return;\n\n  if (event.ctrlKey) {\n    if (!event.repeat) actions.loop();\n  } else if (key === \" \" || key === \"m\" || key === \"f\") {\n    if (!event.repeat) {\n      if (key === \" \") actions.play();\n      if (key === \"m\") actions.mute();\n      if (key === \"f\") actions.fullscreen?.();\n    }\n  } else if (key === \"arrowup\" || key === \"arrowdown\") {\n    const current = media.muted ? 0 : media.volume;\n    actions.volume(\n      Math.min(1, Math.max(0, current + (key === \"arrowup\" ? 0.05 : -0.05))),\n    );\n  } else {\n    const seekSteps: Record<string, number> = {\n      arrowleft: -10,\n      arrowright: 10,\n      j: -5,\n      l: 5,\n    };\n    if (!Object.hasOwn(seekSteps, key)) return;\n    const end = mediaDuration(media);\n    if (end > 0)\n      media.currentTime = Math.min(\n        end,\n        Math.max(0, media.currentTime + seekSteps[key]),\n      );\n  }\n  event.preventDefault();\n  event.stopPropagation();\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/components/components/players/player-buttons.tsx",
+      "content": "\"use client\";\n\nimport { Pause, Play, Volume2, VolumeX } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\";\n\nexport function PlayerPlayButton({\n  playing,\n  media,\n  onClick,\n}: {\n  playing: boolean;\n  media: \"audio\" | \"video\";\n  onClick: () => void;\n}) {\n  return (\n    <Tooltip>\n      <TooltipTrigger\n        render={\n          <Button\n            aria-keyshortcuts=\"Space\"\n            size=\"icon-lg\"\n            className=\"rounded-full\"\n            aria-label={`${playing ? \"Pause\" : \"Play\"} ${media}`}\n            onClick={onClick}\n          >\n            {playing ? <Pause /> : <Play />}\n          </Button>\n        }\n      />\n      <TooltipContent>\n        {playing ? \"Pause (Space)\" : \"Play (Space)\"}\n      </TooltipContent>\n    </Tooltip>\n  );\n}\n\nexport function PlayerMuteButton({\n  muted,\n  volume,\n  media,\n  onClick,\n}: {\n  muted: boolean;\n  volume: number;\n  media: \"audio\" | \"video\";\n  onClick: () => void;\n}) {\n  return (\n    <Tooltip>\n      <TooltipTrigger\n        render={\n          <Button\n            aria-keyshortcuts=\"M ArrowUp ArrowDown\"\n            size=\"icon-lg\"\n            variant=\"ghost\"\n            className=\"rounded-full hover:bg-transparent\"\n            aria-label={`${muted ? \"Unmute\" : \"Mute\"} ${media}`}\n            onClick={onClick}\n          >\n            {muted || !volume ? <VolumeX /> : <Volume2 />}\n          </Button>\n        }\n      />\n      <TooltipContent>Mute (M)</TooltipContent>\n    </Tooltip>\n  );\n}\n",
       "type": "registry:component"
     }
   ],
