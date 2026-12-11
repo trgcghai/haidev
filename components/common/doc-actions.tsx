@@ -1,6 +1,6 @@
 "use client";
 
-import type { UiCopy } from "@/lib/ui-copy";
+import type { UiCopy } from "@/lib/ui";
 import { CopyButton } from "@/components/common/copy-button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { absoluteUrl } from "@/lib/utils";

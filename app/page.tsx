@@ -9,7 +9,7 @@ import { CONFIG } from "@/constants/config";
 import { rootPageJsonLd } from "@/constants/json-ld";
 import Image from "next/image";
 import { MetricsBlock } from "@/components/metrics";
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 
 export default function Home() {
   return (

@@ -1,4 +1,4 @@
-import type { UiCopy } from "@/lib/ui-copy";
+import type { UiCopy } from "@/lib/ui";
 import {
   Metric,
   MetricChange,

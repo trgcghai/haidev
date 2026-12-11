@@ -1,4 +1,4 @@
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import PasswordGenerator from "@/app/tools/password-generator/password-generator";
 import {
   jsonLdBreadcrumbList,

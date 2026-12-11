@@ -1,4 +1,4 @@
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import DocActions from "@/components/common/doc-actions";
 import Link from "next/link";
 import Toc from "@/components/common/toc";

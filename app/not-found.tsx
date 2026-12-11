@@ -1,4 +1,4 @@
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import { Button } from "@/components/ui/button";
 import { Home } from "lucide-react";
 import Link from "next/link";

@@ -1,4 +1,4 @@
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import { CopyButton } from "@/components/common/copy-button";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 import ComesInGoesOutUnderline from "@/components/fancy/text/underline-comes-in-goes-out";

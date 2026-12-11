@@ -14,7 +14,7 @@ import { AnimationToggle } from "@/components/common/animation-toggle";
 import Image from "next/image";
 import { CONFIG } from "@/constants/config";
 import { Menu } from "lucide-react";
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 
 const Header = () => {
   return (

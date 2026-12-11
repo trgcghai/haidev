@@ -1,4 +1,4 @@
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import QrCodeGenerator from "@/app/tools/qr-code-generator/qr-code-generator";
 import {
   jsonLdBreadcrumbList,

@@ -23,7 +23,7 @@ import {
 } from "@/types/qr";
 import { CopyQrButton } from "@/components/common/copy-button";
 import useQrGenerator from "@/hooks/use-qr-generator";
-import type { UiCopy } from "@/lib/ui-copy";
+import type { UiCopy } from "@/lib/ui";
 
 interface QrCodeGeneratorProps {
   title: string;

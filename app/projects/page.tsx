@@ -11,7 +11,7 @@ import { absoluteUrl } from "@/lib/utils";
 import { CollectionPage, WithContext } from "schema-dts";
 import { getProjectPosts } from "@/lib/documents";
 import { Doc } from "@/types/document";
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 
 const DESCRIPTION =
   "Check out my projects, where I showcase my work and demonstrate my skills in web development, design, and problem-solving.";

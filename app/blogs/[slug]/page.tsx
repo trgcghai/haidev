@@ -17,7 +17,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import DocActions from "@/components/common/doc-actions";
 import { CONFIG, ROUTES } from "@/constants/config";
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import Link from "next/link";
 import { BlogItem } from "@/components/blogs/blog-item";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";

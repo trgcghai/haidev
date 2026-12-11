@@ -1,4 +1,4 @@
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import { MetricsBlock } from "@/components/metrics";
 import {
   jsonLdBreadcrumbList,

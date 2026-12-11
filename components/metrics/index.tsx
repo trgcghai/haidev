@@ -1,7 +1,7 @@
 "use client";
 import { format } from "date-fns";
 
-import type { UiCopy } from "@/lib/ui-copy";
+import type { UiCopy } from "@/lib/ui";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 import {
   MetricsSeriesSkeleton,

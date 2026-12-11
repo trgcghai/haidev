@@ -1,4 +1,4 @@
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import Typewriter from "@/components/fancy/text/typewriter";
 import { CONFIG } from "@/constants/config";
 

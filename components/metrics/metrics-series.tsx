@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import Grid from "@/components/charts/grid";
 import LineChart, { Line } from "@/components/charts/line-chart";
 import { ChartTooltip } from "@/components/charts/tooltip";
-import type { UiCopy } from "@/lib/ui-copy";
+import type { UiCopy } from "@/lib/ui";
 import { InsightsSeriesItem } from "@/types/metrics";
 
 interface MetricsSeriesProps {

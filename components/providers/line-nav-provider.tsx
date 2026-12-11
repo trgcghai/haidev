@@ -1,5 +1,5 @@
 "use client";
-import type { UiCopy } from "@/lib/ui-copy";
+import type { UiCopy } from "@/lib/ui";
 import HomeLineNav from "@/components/common/home-line-nav";
 import { usePathname } from "next/navigation";
 

@@ -1,4 +1,4 @@
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import StringComparator from "@/app/tools/string-comparator/string-comparator";
 import {
   jsonLdBreadcrumbList,

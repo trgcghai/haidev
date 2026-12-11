@@ -1,4 +1,4 @@
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 import { GraduationCap } from "lucide-react";
 

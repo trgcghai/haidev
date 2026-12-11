@@ -1,4 +1,4 @@
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import UrlSanitizer from "@/app/tools/url-sanitizer/url-sanitizer";
 import {
   jsonLdBreadcrumbList,

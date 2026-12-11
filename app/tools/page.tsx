@@ -10,7 +10,7 @@ import { Metadata } from "next";
 import { CollectionPage, WithContext } from "schema-dts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import { getAllTools } from "@/lib/tools";
 import Link from "next/link";
 

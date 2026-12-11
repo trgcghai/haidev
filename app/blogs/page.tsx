@@ -11,7 +11,7 @@ import { getBlogPosts } from "@/lib/documents";
 import { Blog, WithContext } from "schema-dts";
 import { absoluteUrl } from "@/lib/utils";
 import { Doc } from "@/types/document";
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 
 const DESCRIPTION =
   "Explore my blogs, where I share my thoughts, experiences, and insights on various topics.";

@@ -4,7 +4,7 @@ import truncate from "lodash/truncate";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 import { ROUTES } from "@/constants/config";
 import { getFeaturedProjects } from "@/lib/documents";
-import { uiCopy } from "@/lib/ui-copy";
+import { uiCopy } from "@/lib/ui";
 import Link from "next/link";
 
 const FeaturedProjects = async () => {
