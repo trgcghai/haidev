@@ -103,7 +103,7 @@ function getPageJsonLd(doc: Doc): WithContext<BlogPosting> {
 }
 
 const Page = async ({ params }: PageProps<"/[lang]/blogs/[slug]">) => {
-  const { slug, lang } = await params;
+  const { slug } = await params;
   const doc = await getBlogsBySlug(slug);
 
   if (!doc) {
@@ -178,7 +178,7 @@ const Page = async ({ params }: PageProps<"/[lang]/blogs/[slug]">) => {
           {doc.metadata.description}
         </p>
         <p className="text-sm text-muted-foreground capitalize">
-          {formatDate(doc.metadata.createdAt, lang)}
+          {formatDate(doc.metadata.createdAt)}
         </p>
       </section>
 

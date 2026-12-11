@@ -103,7 +103,7 @@ function getPageJsonLd(doc: Doc): WithContext<SoftwareApplication> {
 }
 
 const Page = async ({ params }: PageProps<"/[lang]/projects/[slug]">) => {
-  const { slug, lang } = await params;
+  const { slug } = await params;
   const doc = await getProjectBySlug(slug);
 
   if (!doc) {
@@ -176,7 +176,7 @@ const Page = async ({ params }: PageProps<"/[lang]/projects/[slug]">) => {
           {doc.metadata.description}
         </p>
         <p className="text-sm text-muted-foreground capitalize">
-          {formatDate(doc.metadata.createdAt, lang)}
+          {formatDate(doc.metadata.createdAt)}
         </p>
       </section>
 
