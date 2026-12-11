@@ -33,12 +33,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const viComponents = (await getComponentDocs("vi")).map((component) => ({
     url: `${CONFIG.SITE.url}/vi/${ROUTES.COMPONENTS.slug}/${component.slug}`,
-    lastModified: new Date(component.metadata.updatedAt).toISOString(),
+    lastModified: new Date(component.metadata.createdAt).toISOString(),
   }));
 
   const enComponents = (await getComponentDocs("en")).map((component) => ({
     url: `${CONFIG.SITE.url}/en/${ROUTES.COMPONENTS.slug}/${component.slug}`,
-    lastModified: new Date(component.metadata.updatedAt).toISOString(),
+    lastModified: new Date(component.metadata.createdAt).toISOString(),
   }));
 
   const viTools = getViTools().map((tool) => ({
