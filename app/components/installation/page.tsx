@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeftIcon } from "lucide-react";
 import { CodeBlock } from "@/components/component-docs/code-block";
 import { Heading } from "@/components/ui/heading";
 import config from "@/components.json";
-import { Button } from "@/components/ui/button";
-import { ROUTES } from "@/constants/config";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 import { PackageManagerCommand } from "@/components/component-docs/package-manager-command";
+import BackButton from "@/components/tools/back-button";
+import { ROUTES } from "@/constants/config";
 
 export const metadata: Metadata = {
   title: "Installation - Components",
@@ -24,20 +22,7 @@ const registryExample = JSON.stringify(
 export default function InstallationPage() {
   return (
     <article>
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <Button
-          variant="link"
-          size="sm"
-          nativeButton={false}
-          className="h-7 gap-2 border-none px-0 text-sm tracking-wider text-muted-foreground hover:text-primary hover:no-underline"
-          render={
-            <Link href={ROUTES.COMPONENTS.url}>
-              <ArrowLeftIcon />
-              Components
-            </Link>
-          }
-        />
-      </div>
+      <BackButton label="Components" url={ROUTES.COMPONENTS.url} />
       <header className="mb-4 space-y-4">
         <h1
           data-slot="doc-title"

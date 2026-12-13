@@ -103,7 +103,7 @@ const Page = async () => {
         ])}
       />
 
-      <BackButton label={uiCopy.pages.tools.heading} />
+      <BackButton label={uiCopy.pages.tools.heading} url={ROUTES.TOOLS.url} />
 
       <PasswordGenerator
         title={tool.name}

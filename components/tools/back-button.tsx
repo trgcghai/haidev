@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeftIcon } from "lucide-react";
 
-const BackButton = ({ label }: { label: string }) => {
+const BackButton = ({ label, url }: { label: string; url: string }) => {
   return (
     <div className="mb-4 flex items-center justify-between gap-4">
       <Button
@@ -11,7 +11,7 @@ const BackButton = ({ label }: { label: string }) => {
         size="sm"
         nativeButton={false}
         render={
-          <Link href="/tools">
+          <Link href={url}>
             <ArrowLeftIcon />
             {label}
           </Link>

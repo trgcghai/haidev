@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeftIcon, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { Heading } from "@/components/ui/heading";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/config";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
+import BackButton from "@/components/tools/back-button";
 
 export const metadata: Metadata = {
   title: "Introduction - Components",
@@ -15,20 +16,7 @@ export const metadata: Metadata = {
 export default function IntroductionPage() {
   return (
     <article>
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <Button
-          variant="link"
-          size="sm"
-          nativeButton={false}
-          className="h-7 gap-2 border-none px-0 text-sm tracking-wider text-muted-foreground hover:text-primary hover:no-underline"
-          render={
-            <Link href={ROUTES.COMPONENTS.url}>
-              <ArrowLeftIcon />
-              Components
-            </Link>
-          }
-        />
-      </div>
+      <BackButton label="Components" url={ROUTES.COMPONENTS.url} />
       <header className="mb-4 space-y-4">
         <h1
           data-slot="doc-title"
