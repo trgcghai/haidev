@@ -5,7 +5,9 @@ import { getComponentDocs } from "@/lib/documents";
 export default async function ComponentLayout({
   children,
 }: LayoutProps<"/components">) {
-  const docs = await getComponentDocs();
+  const docs = await getComponentDocs().then((docs) =>
+    docs.sort((a, b) => a.metadata.title.localeCompare(b.metadata.title)),
+  );
 
   return (
     <>

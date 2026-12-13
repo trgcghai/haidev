@@ -74,7 +74,9 @@ function getCollectionPageJsonLd(docs: Doc[]): WithContext<CollectionPage> {
 }
 
 const ComponentsListPage = async () => {
-  const docs = await getComponentDocs();
+  const docs = await getComponentDocs().then((docs) =>
+    docs.sort((a, b) => a.metadata.title.localeCompare(b.metadata.title)),
+  );
 
   return (
     <>
