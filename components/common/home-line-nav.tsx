@@ -1,3 +1,4 @@
+"use client";
 import type { UiCopy } from "@/lib/ui";
 import { LineNav } from "@/components/common/line-nav";
 import { useState } from "react";

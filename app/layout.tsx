@@ -7,7 +7,6 @@ import { MotionProvider } from "@/components/providers/motion-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
-import LineNavProvider from "@/components/providers/line-nav-provider";
 import { CONFIG } from "@/constants/config";
 import { JsonLdScript } from "@/components/providers/JsonLdScript";
 import { websiteJsonLd } from "@/constants/json-ld";
@@ -15,7 +14,6 @@ import { Toaster } from "@/components/ui/toast";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { uiCopy } from "@/lib/ui";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -102,9 +100,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Footer />
               </div>
             </TooltipProvider>
-            <div className="fixed top-1/2 left-0 z-50 -translate-y-1/2 p-2 hidden xl:block">
-              <LineNavProvider dict={uiCopy.lineNav} />
-            </div>
           </MotionProvider>
           <Toaster position="top-center" />
           <Analytics />
