@@ -17,6 +17,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeftIcon } from "lucide-react";
 import type { Doc } from "@/types/document";
 import type { TechArticle, WithContext } from "schema-dts";
+import ComponentDetailLineNav from "@/components/common/component-detail-line-nav";
+import { getTableOfContents } from "fumadocs-core/content/toc";
 
 export async function generateStaticParams() {
   return (await getComponentDocs()).map(({ slug }) => ({ slug }));
@@ -100,6 +102,9 @@ const Page = async ({ params }: PageProps<"/components/[slug]">) => {
   if (!doc) {
     return notFound();
   }
+  const toc = getTableOfContents(doc.content);
+
+  console.log("toc", toc);
 
   const { metadata, content } = doc;
 
@@ -154,6 +159,15 @@ const Page = async ({ params }: PageProps<"/components/[slug]">) => {
       <ComponentGuide slug={slug} title={metadata.title} />
 
       <MDX code={content} />
+
+      <div className="fixed top-33 right-4 z-50 hidden 2xl:block">
+        <ComponentDetailLineNav
+          items={toc.map((item) => ({
+            title: item.title?.toString() || "Untitled",
+            href: item.url,
+          }))}
+        />
+      </div>
     </>
   );
 };
