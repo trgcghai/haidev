@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 
 const PAGE_SIZE_OPTIONS = [10, 20, 50, 100];
 
@@ -46,6 +47,8 @@ interface PaginationProps {
 
   // Show items count, hide this will also hide the page size select dropdown, which means the user cannot change the page size
   showItemsCount?: boolean;
+
+  className?: string;
 }
 
 function getPageNumbers(
@@ -90,20 +93,20 @@ export function Pagination({
   pageSizeOptions = PAGE_SIZE_OPTIONS,
   showControlsOnlyWhenMultiplePages = false,
   showItemsCount = true,
+  className,
 }: PaginationProps) {
-  if (showControlsOnlyWhenMultiplePages && totalPages <= 1) {
-    return null;
-  }
-
   const currentCount = Math.min(pageSize, totalItems - (page - 1) * pageSize);
   const pageNumbers = getPageNumbers(page, totalPages);
 
   return (
-    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+    <div
+      className={cn("flex flex-wrap items-center gap-3 sm:gap-4", className)}
+    >
       {showItemsCount && (
         <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <span>
-            {currentCount} of {totalItems} items
+            {currentCount * (page - 1) + 1} - {currentCount * page} of{" "}
+            {totalItems} items
           </span>
           {allowPageSizeChange && (
             <Select
@@ -129,11 +132,12 @@ export function Pagination({
         </div>
       )}
 
-      {totalPages > 1 && (
+      {((showControlsOnlyWhenMultiplePages && totalPages > 1) ||
+        !showControlsOnlyWhenMultiplePages) && (
         <div className="flex max-w-full flex-wrap items-center justify-end gap-1">
           <Button
             variant="outline"
-            size="icon-sm"
+            size="icon-lg"
             disabled={page <= 1}
             onClick={() => onPageChange(1)}
             aria-label="First page"
@@ -142,7 +146,7 @@ export function Pagination({
           </Button>
           <Button
             variant="outline"
-            size="icon-sm"
+            size="icon-lg"
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
             aria-label="Previous page"
@@ -162,7 +166,7 @@ export function Pagination({
               <Button
                 key={p}
                 variant={p === page ? "default" : "outline"}
-                size="sm"
+                size="icon-lg"
                 onClick={() => onPageChange(p)}
               >
                 {p}
@@ -172,7 +176,7 @@ export function Pagination({
 
           <Button
             variant="outline"
-            size="icon-sm"
+            size="icon-lg"
             disabled={page >= totalPages}
             onClick={() => onPageChange(page + 1)}
             aria-label="Next page"
@@ -181,7 +185,7 @@ export function Pagination({
           </Button>
           <Button
             variant="outline"
-            size="icon-sm"
+            size="icon-lg"
             disabled={page >= totalPages}
             onClick={() => onPageChange(totalPages)}
             aria-label="Last page"
