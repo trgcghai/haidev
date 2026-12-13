@@ -1,3 +1,8 @@
+import PaginationBasic from "./pagination/pagination-basic";
+import PaginationFixedPageSize from "./pagination/pagination-fixed-page-size";
+import PaginationCustomPageSizes from "./pagination/pagination-custom-page-sizes";
+import PaginationMultiplePagesOnly from "./pagination/pagination-multiple-pages-only";
+import PaginationHiddenItemCount from "./pagination/pagination-hidden-item-count";
 import AudioPlayerStandalone from "./player/audio-player-standalone";
 import AudioPlayerControlled from "./player/audio-player-controlled";
 import VideoPlayerStandalone from "./player/video-player-standalone";
@@ -20,7 +25,42 @@ const videoPlayerControlled = {
   source: "registry/components/examples/player/video-player-controlled.tsx",
 };
 
+const paginationBasic = {
+  Component: PaginationBasic,
+  source: "registry/components/examples/pagination/pagination-basic.tsx",
+};
+
+const paginationFixedPageSize = {
+  Component: PaginationFixedPageSize,
+  source:
+    "registry/components/examples/pagination/pagination-fixed-page-size.tsx",
+};
+
+const paginationCustomPageSizes = {
+  Component: PaginationCustomPageSizes,
+  source:
+    "registry/components/examples/pagination/pagination-custom-page-sizes.tsx",
+};
+
+const paginationMultiplePagesOnly = {
+  Component: PaginationMultiplePagesOnly,
+  source:
+    "registry/components/examples/pagination/pagination-multiple-pages-only.tsx",
+};
+
+const paginationHiddenItemCount = {
+  Component: PaginationHiddenItemCount,
+  source:
+    "registry/components/examples/pagination/pagination-hidden-item-count.tsx",
+};
+
 export const examples = {
+  pagination: paginationBasic,
+  "pagination-basic": paginationBasic,
+  "pagination-fixed-page-size": paginationFixedPageSize,
+  "pagination-custom-page-sizes": paginationCustomPageSizes,
+  "pagination-multiple-pages-only": paginationMultiplePagesOnly,
+  "pagination-hidden-item-count": paginationHiddenItemCount,
   "audio-player": audioPlayerStandalone,
   "audio-player-standalone": audioPlayerStandalone,
   "audio-player-controlled": audioPlayerControlled,
