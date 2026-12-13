@@ -91,7 +91,7 @@ const ComponentsListPage = async () => {
           },
         ])}
       />
-      <div lang="en">
+      <div>
         <h2 id="components">
           <LetterSwapForward
             label="# Components"
@@ -102,6 +102,7 @@ const ComponentsListPage = async () => {
         <p className="my-4 text-sm sm:text-base text-muted-foreground w-full wrap-break-word text-wrap tracking-wide">
           {DESCRIPTION}
         </p>
+
         <div className="relative py-4 -mx-1">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {docs.map((doc, index) => (

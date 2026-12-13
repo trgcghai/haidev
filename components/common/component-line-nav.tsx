@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 const DEFAULT_ITEMS = [
   { title: "Introduction", href: "/components/introduction" },
   { title: "Installation", href: "/components/installation" },
+  { title: "Showcase", href: "/components/showcase" },
 ];
 
 const ComponentLineNav = ({ items }: { items: LineNavItem[] }) => {
