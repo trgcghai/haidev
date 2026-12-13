@@ -4,11 +4,12 @@ import { memo, useEffect, useRef } from "react";
 import * as m from "motion/react-m";
 
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 const lineVariants = {
-  normal: { width: 15 },
-  active: { width: 20 },
-  hover: { width: 20 },
+  normal: { width: 10 },
+  active: { width: 15 },
+  hover: { width: 15 },
 };
 
 export type LineNavItem = {
@@ -17,6 +18,7 @@ export type LineNavItem = {
 };
 
 export type LineNavProps = {
+  ariaLabel?: string;
   className?: string;
   /** @fumadocsHref #linenavitem */
   items: LineNavItem[];
@@ -29,14 +31,18 @@ export type LineNavProps = {
     item: LineNavItem,
     event: React.MouseEvent<HTMLAnchorElement>,
   ) => void;
+  /** Align the line nav to the left or right. */
+  align?: "left" | "right";
 };
 
 export function LineNav({
+  ariaLabel,
   className,
   items,
   activeHref,
   scrollActiveIntoView = true,
   onItemClick,
+  align = "left",
 }: LineNavProps) {
   const activeItemRef = useRef<HTMLAnchorElement | null>(null);
 
@@ -48,7 +54,12 @@ export function LineNav({
 
   return (
     <nav
-      className={cn("flex flex-col gap-2 py-5.25", className)}
+      aria-label={ariaLabel}
+      className={cn(
+        "flex flex-col gap-2 py-5.25",
+        align === "right" && "items-end",
+        className,
+      )}
       style={
         {
           "--line-nav-width": `${lineVariants.normal.width}px`,
@@ -61,6 +72,7 @@ export function LineNav({
         return (
           <LineNavItem
             key={item.href}
+            align={align}
             ref={isActive ? activeItemRef : undefined}
             title={item.title}
             href={item.href}
@@ -76,6 +88,8 @@ export function LineNav({
   );
 }
 
+const MotionLink = m.create(Link);
+
 const LineNavItem = memo(function LineNavItem({
   ref,
   title,
@@ -83,6 +97,7 @@ const LineNavItem = memo(function LineNavItem({
   active = false,
   isLast = false,
   onClick,
+  align = "left",
 }: {
   ref?: React.Ref<HTMLAnchorElement>;
   title: string;
@@ -90,6 +105,7 @@ const LineNavItem = memo(function LineNavItem({
   active?: boolean;
   isLast?: boolean;
   onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+  align?: "left" | "right";
 }) {
   return (
     <>
@@ -98,10 +114,13 @@ const LineNavItem = memo(function LineNavItem({
         navigation in Next.js, swap `m.a` for `m.create(Link)`
         (import Link from "next/link").
       */}
-      <m.a
+      <MotionLink
         ref={ref}
         aria-current={active ? "page" : undefined}
-        className="group relative flex h-px items-center gap-3 after:absolute after:top-1/2 after:left-0 after:size-full after:-translate-y-1/2 after:p-3.5"
+        className={cn(
+          "group relative flex h-px w-full items-center gap-3 after:absolute after:top-1/2 after:left-0 after:size-full after:-translate-y-1/2 after:p-3.5",
+          align === "right" && "flex-row-reverse text-right",
+        )}
         href={href}
         initial={false}
         animate={active ? "active" : "normal"}
@@ -116,7 +135,7 @@ const LineNavItem = memo(function LineNavItem({
         <span className="text-sm whitespace-nowrap text-muted-foreground transition-[color] ease-out group-hover:text-foreground group-aria-[current=page]:text-foreground">
           {title}
         </span>
-      </m.a>
+      </MotionLink>
 
       {!isLast && (
         <>
