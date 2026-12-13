@@ -68,46 +68,42 @@ export const getAllDocs = cache(async () => {
 });
 
 export async function getProjectBySlug(slug: string) {
-  return getDocsByCategory(PROJECTS_CATEGORY).then((docs) =>
-    docs.find((doc) => doc.slug === slug),
-  );
+  const projects = await getDocsByCategory(PROJECTS_CATEGORY);
+  return projects.find((doc) => doc.slug === slug);
 }
 
 export async function getBlogsBySlug(slug: string) {
-  return getDocsByCategory(BLOGS_CATEGORY).then((docs) =>
-    docs.find((doc) => doc.slug === slug),
-  );
+  const blogs = await getDocsByCategory(BLOGS_CATEGORY);
+  return blogs.find((doc) => doc.slug === slug);
 }
 
 export async function getComponentBySlug(slug: string) {
-  return getDocsByCategory(COMPONENTS_CATEGORY).then((docs) =>
-    docs.find((doc) => doc.slug === slug),
-  );
+  const componentDocs = await getDocsByCategory(COMPONENTS_CATEGORY);
+  return componentDocs.find((doc) => doc.slug === slug);
 }
 
 export async function getDocsByCategory(category: string) {
-  return getAllDocs().then((docs) =>
-    docs.filter((doc) => doc.metadata.category === category),
-  );
+  const allDocs = await getAllDocs();
+  return allDocs.filter((doc) => doc.metadata.category === category);
 }
 
 /** Blog posts — docs under the `blog/` content folder. */
-export async function getBlogPosts() {
+export function getBlogPosts() {
   return getDocsByCategory(BLOGS_CATEGORY);
 }
 
 /** Component docs — docs under the `components/` content folder. */
-export async function getComponentDocs() {
+export function getComponentDocs() {
   return getDocsByCategory(COMPONENTS_CATEGORY);
 }
 
 /** Project docs — docs under the `projects/` content folder. */
-export async function getProjectPosts() {
+export function getProjectPosts() {
   return getDocsByCategory(PROJECTS_CATEGORY);
 }
 
 /** Get featured projects. */
-export async function getFeaturedProjects() {
+export function getFeaturedProjects() {
   return getProjectPosts().then((docs) =>
     docs.filter((doc) => doc.metadata.featured),
   );
