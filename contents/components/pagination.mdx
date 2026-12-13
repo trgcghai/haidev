@@ -26,7 +26,7 @@ Pass `pageSizeOptions={[5, 15, 30]}` to offer those three sizes. This example st
 
 ### Hide on single page
 
-Set `showControlsOnlyWhenMultiplePages` to hide the entire component when there is one page or fewer. Select **Limit to 5 items** to see the controls disappear, then clear it to bring them back.
+Set `showControlsOnlyWhenMultiplePages` to hide the entire component when there is one page or fewer. Page size can affect this.
 
 <UsageExample
   name="pagination-multiple-pages-only"
@@ -35,7 +35,7 @@ Set `showControlsOnlyWhenMultiplePages` to hide the entire component when there 
 
 ### Hide the item count
 
-Set `showItemsCount={false}` to hide both the count and the page size selector. The page buttons remain available when there are multiple pages.
+Set `showItemsCount={false}` to hide both the count and the page size selector.
 
 <UsageExample name="pagination-hidden-item-count" label="Hide the item count" />
 
@@ -53,3 +53,4 @@ Set `showItemsCount={false}` to hide both the count and the page size selector. 
 | `pageSizeOptions`                   | `[10, 20, 50, 100]` | `number[]`               |
 | `showControlsOnlyWhenMultiplePages` | `false`             | `boolean`                |
 | `showItemsCount`                    | `true`              | `boolean`                |
+| `className`                         | -                   | `string`                 |

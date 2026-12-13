@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Pagination } from "@/registry/components/components/pagination/pagination";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 
 export default function PaginationMultiplePagesOnly() {
   const [page, setPage] = useState(1);
@@ -11,17 +13,18 @@ export default function PaginationMultiplePagesOnly() {
 
   return (
     <div>
-      <label className="flex items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          checked={singlePage}
-          onChange={(event) => {
-            setSinglePage(event.target.checked);
-            setPage(1);
-          }}
-        />
-        Limit to 5 items
-      </label>
+      <div className="flex justify-center items-center gap-4 mb-4">
+        <Label className="flex items-center gap-2 text-sm">
+          <Checkbox
+            checked={singlePage}
+            onCheckedChange={(checked) => {
+              setSinglePage(checked);
+              setPage(1);
+            }}
+          />
+          Limit to 5 items
+        </Label>
+      </div>
       <Pagination
         page={page}
         totalPages={Math.ceil(totalItems / pageSize)}
