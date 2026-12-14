@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/config";
 import LetterSwapForward from "@/components/fancy/text/letter-swap-forward-anim";
 import BackButton from "@/components/tools/back-button";
+import LinkGithubButton from "@/components/projects/link-github-button";
 
 export const metadata: Metadata = {
   title: "Introduction - Components",
@@ -77,6 +78,40 @@ export default function IntroductionPage() {
           The registry currently supports the Base UI version of shadcn/ui.
           Radix UI projects are not supported yet.
         </p>
+      </section>
+
+      <section className="mt-12 mb-6 space-y-3">
+        <Heading as="h2" id="principles">
+          <LetterSwapForward
+            label={"Principles"}
+            reverse={true}
+            className="text-xl font-semibold text-primary justify-start"
+          />
+        </Heading>
+        <p className="text-base text-secondary-foreground/80 tracking-wide leading-loose">
+          This registry provides functional components. The main philosophy is
+          you own the components and can customize its behaviors and styles to
+          fit with your projects.
+        </p>
+      </section>
+
+      <section className="mt-12 mb-6 space-y-3">
+        <Heading as="h2" id="license">
+          <LetterSwapForward
+            label={"License"}
+            reverse={true}
+            className="text-xl font-semibold text-primary justify-start"
+          />
+        </Heading>
+        <p className="text-base text-secondary-foreground/80 tracking-wide leading-loose">
+          This project and all of its components are licensed under the MIT
+          license. You can use them in your personal or commercial projects
+          without any restrictions.
+        </p>
+        <LinkGithubButton
+          href="https://github.com/trgcghai/haidev/blob/main/LICENSE"
+          title="View License"
+        />
       </section>
     </article>
   );
