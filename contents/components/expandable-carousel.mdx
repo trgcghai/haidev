@@ -14,7 +14,20 @@ Each image fills its panel with a centered crop. Use `gap` to set the spacing be
 
 <UsageExample name="expandable-carousel" label="Basic usage" />
 
-<UsageExample name="expandable-carousel-square" label="Basic usage" />
+### Show alt text
+
+Set `showAlt` to `true` to show a badge of alt text of the active image if it exists.
+
+<UsageExample
+  name="expandable-carousel-show-alt"
+  label="Carousel with alt text"
+/>
+
+### Square images
+
+Set `ratio="square"` to give the expanded panel a 1:1 frame. The other panels share its height and show a narrower crop.
+
+<UsageExample name="expandable-carousel-square" label="Square images" />
 
 ### Keyboard controls
 
@@ -27,23 +40,24 @@ With a panel focused, use these keys to select an image. When reduced motion is 
 
 ### API reference
 
-| Prop                     | Default            | Type                   | Description                                                                |
-| ------------------------ | ------------------ | ---------------------- | -------------------------------------------------------------------------- |
-| `images` <RequiredDot /> | -                  | `readonly ImageItem[]` | Images in display order. An empty array renders nothing.                   |
-| `gap`                    | `4`                | `number`               | Space between adjacent panels in pixels.                                   |
-| `defaultActiveIndex`     | `0`                | `number`               | Zero-based index of the initially expanded panel.                          |
-| `expandedFlex`           | `4`                | `number`               | Flex weight of the active panel. Use a value greater than `collapsedFlex`. |
-| `collapsedFlex`          | `1`                | `number`               | Positive flex weight of each inactive panel.                               |
-| `autoPlay`               | `true`             | `boolean`              | Advances through the images and wraps to the first.                        |
-| `intervalMs`             | `5000`             | `number`               | Time between automatic selections in milliseconds.                         |
-| `label`                  | `"Image carousel"` | `string`               | Accessible name for the carousel.                                          |
-| `showAlt`                | `false`            | `boolean`              | Shows a badge when the selected image has alt text.                        |
-| `className`              | `""`               | `string`               | Additional classes for the carousel container.                             |
+| Prop                     | Default            | Type                   | Description                                       |
+| ------------------------ | ------------------ | ---------------------- | ------------------------------------------------- |
+| `images` <RequiredDot /> | -                  | `readonly ImageItem[]` | Images in display order.                          |
+| `gap`                    | `4`                | `number`               | Space between adjacent panels in pixels.          |
+| `ratio`                  | `"video"`          | `"video" \| "square"`  | The ratio of the displayed images.                |
+| `defaultActiveIndex`     | `0`                | `number`               | Zero-based index of the initially expanded panel. |
+| `expandedFlex`           | `4`                | `number`               | Flex weight of the active panel.                  |
+| `collapsedFlex`          | `1`                | `number`               | Flex weight of each inactive panel.               |
+| `autoPlay`               | `true`             | `boolean`              | Auto change between images continuously           |
+| `intervalMs`             | `5000`             | `number`               | Interval time in milliseconds for changing images |
+| `label`                  | `"Image carousel"` | `string`               | Accessible name for the carousel.                 |
+| `showAlt`                | `false`            | `boolean`              | Shows a badge alt text if existed.                |
+| `className`              | `""`               | `string`               | Additional classes for the carousel container.    |
 
 #### Image item
 
-| Field                 | Type     | Description                                                                                           |
-| --------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `id` <RequiredDot />  | `string` | Unique, stable key for the image across renders.                                                      |
-| `src` <RequiredDot /> | `string` | Image URL, such as `"/samples/image01.png"`.                                                          |
-| `alt`                 | `string` | Names the panel for screen readers. Blank or omitted text gives the panel a numbered accessible name. |
+| Field                 | Type     | Description                              |
+| --------------------- | -------- | ---------------------------------------- |
+| `id` <RequiredDot />  | `string` | Unique key for the image across renders. |
+| `src` <RequiredDot /> | `string` | Image URL.                               |
+| `alt`                 | `string` | Names the panel for screen readers.      |

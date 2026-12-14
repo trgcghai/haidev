@@ -9,6 +9,7 @@ import VideoPlayerStandalone from "./player/video-player-standalone";
 import VideoPlayerControlled from "./player/video-player-controlled";
 import ExpandableCarouselBasic from "./expandable-carousel/expandable-carousel-basic";
 import ExpandableCarouselSquare from "@/registry/components/examples/expandable-carousel/expandable-carousel-square";
+import ExpandableCarouselShowAlt from "@/registry/components/examples/expandable-carousel/expandable-carousel-show-alt";
 
 const audioPlayerStandalone = {
   Component: AudioPlayerStandalone,
@@ -68,9 +69,16 @@ const expandableCarouselSquare = {
     "registry/components/examples/expandable-carousel/expandable-carousel-square.tsx",
 };
 
+const expandableCarouselShowAlt = {
+  Component: ExpandableCarouselShowAlt,
+  source:
+    "registry/components/examples/expandable-carousel/expandable-carousel-show-alt.tsx",
+};
+
 export const examples = {
   "expandable-carousel": expandableCarousel,
   "expandable-carousel-square": expandableCarouselSquare,
+  "expandable-carousel-show-alt": expandableCarouselShowAlt,
 
   pagination: paginationBasic,
   "pagination-basic": paginationBasic,

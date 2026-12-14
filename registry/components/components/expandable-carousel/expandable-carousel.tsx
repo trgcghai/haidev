@@ -51,6 +51,7 @@ export interface ExpandableCarouselProps {
   /** Show the alt badge of the active image. */
   showAlt?: boolean;
 
+  /** Use a square expanded panel or the default responsive video frame. */
   ratio?: "video" | "square";
 
   className?: string;
@@ -134,12 +135,21 @@ export function ExpandableCarousel({
 
   if (!count) return null;
 
+  // The row keeps this height while flex-grow animates between selections.
+  const expandedShare =
+    expanded / Math.max(1, expanded + collapsed * (count - 1));
+  const squareSize = `calc((100cqw - ${Math.max(0, gap) * (count - 1)}px) * ${expandedShare})`;
+
   return (
     <div
       role="group"
       aria-roledescription="carousel"
       aria-label={label}
-      className={`flex h-[clamp(11.5rem,36.8vw,27.6rem)] w-full overflow-hidden ${className}`}
+      className={cn(
+        "flex w-full overflow-hidden",
+        ratio === "square" ? "@container" : "h-[clamp(11.5rem,36.8vw,27.6rem)]",
+        className,
+      )}
       style={{ gap }}
     >
       {images.map((image, index) => (
@@ -147,6 +157,7 @@ export function ExpandableCarousel({
           key={image.id}
           data-grow={index === active ? expanded : collapsed}
           data-count={count}
+          style={ratio === "square" ? { height: squareSize } : undefined}
           ref={(element) => {
             buttons.current[index] = element;
           }}
@@ -163,11 +174,7 @@ export function ExpandableCarousel({
             src={image.src}
             alt={image.alt || ""}
             draggable={false}
-            className={cn(
-              "absolute inset-0 block size-full object-cover aspect-video",
-              ratio === "square" && "aspect-square",
-              ratio === "video" && "aspect-video",
-            )}
+            className="absolute inset-0 block size-full object-cover"
           />
           {showAlt && image.alt && selection?.index === index && (
             <span className="absolute bottom-1 left-1/2 -translate-x-1/2  block bg-black/70 px-3 py-1.5 rounded-lg text-xs text-foreground">
