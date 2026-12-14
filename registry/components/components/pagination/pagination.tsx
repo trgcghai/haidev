@@ -95,7 +95,10 @@ export function Pagination({
   showItemsCount = true,
   className,
 }: PaginationProps) {
-  const currentCount = Math.min(pageSize, totalItems - (page - 1) * pageSize);
+  const offset = (page - 1) * pageSize;
+  const firstItem = offset < totalItems ? offset + 1 : 0;
+  const lastItem =
+    firstItem === 0 ? 0 : Math.min(offset + pageSize, totalItems);
   const pageNumbers = getPageNumbers(page, totalPages);
 
   return (
@@ -105,8 +108,7 @@ export function Pagination({
       {showItemsCount && (
         <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <span>
-            {currentCount * (page - 1) + 1} - {currentCount * page} of{" "}
-            {totalItems} items
+            {firstItem} - {lastItem} of {totalItems} items
           </span>
           {allowPageSizeChange && (
             <Select
