@@ -1,3 +1,4 @@
+import CarouselDemo from "./expandable-carousel/demo";
 import PaginationBasic from "./pagination/pagination-basic";
 import PaginationFixedPageSize from "./pagination/pagination-fixed-page-size";
 import PaginationCustomPageSizes from "./pagination/pagination-custom-page-sizes";
@@ -54,7 +55,13 @@ const paginationHiddenItemCount = {
     "registry/components/examples/pagination/pagination-hidden-item-count.tsx",
 };
 
+const expandableCarousel = {
+  Component: CarouselDemo,
+  source: "registry/components/examples/expandable-carousel/demo.tsx",
+};
+
 export const examples = {
+  "expandable-carousel": expandableCarousel,
   pagination: paginationBasic,
   "pagination-basic": paginationBasic,
   "pagination-fixed-page-size": paginationFixedPageSize,

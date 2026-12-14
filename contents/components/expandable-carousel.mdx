@@ -1,0 +1,47 @@
+---
+title: Expandable Carousel
+description: Expand an image in place while keeping the rest of the gallery visible.
+createdAt: "2026-12-14"
+---
+
+## Examples
+
+### Basic usage
+
+Pass the images to `images` in display order. Give each image a unique, stable `id` and a `src`. Supply `alt` text to give each panel an accessible name. Select a panel to expand it in place. Each manual selection restarts the autoplay timer.
+
+Each image fills its panel with a centered crop. Panels expand and collapse over 500 ms with an ease-out transition. Use `gap` to set the spacing between panels in pixels.
+
+<UsageExample name="expandable-carousel" label="Basic usage" />
+
+### Keyboard controls
+
+With a panel focused, use these keys to select an image. When reduced motion is enabled, autoplay pauses and each selection takes effect immediately.
+
+| Key                                                              | Action                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------- |
+| <Kbd><LucideArrowLeft /></Kbd> / <Kbd><LucideArrowRight /></Kbd> | Select the previous or next panel, wrapping at either end. |
+| <Kbd>Home</Kbd> / <Kbd>End</Kbd>                                 | Select the first or last panel.                            |
+
+### API reference
+
+| Prop                     | Default            | Type                   | Description                                                                |
+| ------------------------ | ------------------ | ---------------------- | -------------------------------------------------------------------------- |
+| `images` <RequiredDot /> | -                  | `readonly ImageItem[]` | Images in display order. An empty array renders nothing.                   |
+| `gap`                    | `4`                | `number`               | Space between adjacent panels in pixels.                                   |
+| `defaultActiveIndex`     | `0`                | `number`               | Zero-based index of the initially expanded panel.                          |
+| `expandedFlex`           | `4`                | `number`               | Flex weight of the active panel. Use a value greater than `collapsedFlex`. |
+| `collapsedFlex`          | `1`                | `number`               | Positive flex weight of each inactive panel.                               |
+| `autoPlay`               | `true`             | `boolean`              | Advances through the images and wraps to the first.                        |
+| `intervalMs`             | `5000`             | `number`               | Time between automatic selections in milliseconds.                         |
+| `label`                  | `"Image carousel"` | `string`               | Accessible name for the carousel.                                          |
+| `showAlt`                | `false`            | `boolean`              | Shows a badge when the selected image has alt text.                        |
+| `className`              | `""`               | `string`               | Additional classes for the carousel container.                             |
+
+#### Image item
+
+| Field                 | Type     | Description                                                                                           |
+| --------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `id` <RequiredDot />  | `string` | Unique, stable key for the image across renders.                                                      |
+| `src` <RequiredDot /> | `string` | Image URL, such as `"/samples/image01.png"`.                                                          |
+| `alt`                 | `string` | Names the panel for screen readers. Blank or omitted text gives the panel a numbered accessible name. |
