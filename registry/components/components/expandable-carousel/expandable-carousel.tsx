@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import {
   useEffect,
   useRef,
@@ -50,6 +51,8 @@ export interface ExpandableCarouselProps {
   /** Show the alt badge of the active image. */
   showAlt?: boolean;
 
+  ratio?: "video" | "square";
+
   className?: string;
 }
 
@@ -63,6 +66,7 @@ export function ExpandableCarousel({
   intervalMs = 5000,
   label = "Image carousel",
   showAlt = false,
+  ratio = "video",
   className = "",
 }: ExpandableCarouselProps) {
   const [selection, setSelection] = useState(() => ({
@@ -159,7 +163,11 @@ export function ExpandableCarousel({
             src={image.src}
             alt={image.alt || ""}
             draggable={false}
-            className="absolute inset-0 block size-full object-cover aspect-video"
+            className={cn(
+              "absolute inset-0 block size-full object-cover aspect-video",
+              ratio === "square" && "aspect-square",
+              ratio === "video" && "aspect-video",
+            )}
           />
           {showAlt && image.alt && selection?.index === index && (
             <span className="absolute bottom-1 left-1/2 -translate-x-1/2  block bg-black/70 px-3 py-1.5 rounded-lg text-xs text-foreground">

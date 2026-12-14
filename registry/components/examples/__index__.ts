@@ -1,4 +1,3 @@
-import CarouselDemo from "./expandable-carousel/demo";
 import PaginationBasic from "./pagination/pagination-basic";
 import PaginationFixedPageSize from "./pagination/pagination-fixed-page-size";
 import PaginationCustomPageSizes from "./pagination/pagination-custom-page-sizes";
@@ -8,6 +7,8 @@ import AudioPlayerStandalone from "./player/audio-player-standalone";
 import AudioPlayerControlled from "./player/audio-player-controlled";
 import VideoPlayerStandalone from "./player/video-player-standalone";
 import VideoPlayerControlled from "./player/video-player-controlled";
+import ExpandableCarouselBasic from "./expandable-carousel/expandable-carousel-basic";
+import ExpandableCarouselSquare from "@/registry/components/examples/expandable-carousel/expandable-carousel-square";
 
 const audioPlayerStandalone = {
   Component: AudioPlayerStandalone,
@@ -56,21 +57,32 @@ const paginationHiddenItemCount = {
 };
 
 const expandableCarousel = {
-  Component: CarouselDemo,
-  source: "registry/components/examples/expandable-carousel/demo.tsx",
+  Component: ExpandableCarouselBasic,
+  source:
+    "registry/components/examples/expandable-carousel/expandable-carousel-basic.tsx",
+};
+
+const expandableCarouselSquare = {
+  Component: ExpandableCarouselSquare,
+  source:
+    "registry/components/examples/expandable-carousel/expandable-carousel-square.tsx",
 };
 
 export const examples = {
   "expandable-carousel": expandableCarousel,
+  "expandable-carousel-square": expandableCarouselSquare,
+
   pagination: paginationBasic,
   "pagination-basic": paginationBasic,
   "pagination-fixed-page-size": paginationFixedPageSize,
   "pagination-custom-page-sizes": paginationCustomPageSizes,
   "pagination-multiple-pages-only": paginationMultiplePagesOnly,
   "pagination-hidden-item-count": paginationHiddenItemCount,
+
   "audio-player": audioPlayerStandalone,
   "audio-player-standalone": audioPlayerStandalone,
   "audio-player-controlled": audioPlayerControlled,
+
   "video-player": videoPlayerStandalone,
   "video-player-standalone": videoPlayerStandalone,
   "video-player-controlled": videoPlayerControlled,

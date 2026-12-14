@@ -23,7 +23,7 @@ const images = [
   },
 ];
 
-export default function CarouselDemo() {
+export default function ExpandableCarouselBasic() {
   return (
     <ExpandableCarousel
       images={images}
