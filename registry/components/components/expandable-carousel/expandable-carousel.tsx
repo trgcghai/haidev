@@ -1,0 +1,173 @@
+"use client";
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+} from "react";
+
+const motionPreference = "(prefers-reduced-motion: reduce)";
+
+function subscribeToPreference(update: () => void) {
+  const query = window.matchMedia(motionPreference);
+  query.addEventListener("change", update);
+  return () => query.removeEventListener("change", update);
+}
+
+export interface ImageItem {
+  id: string;
+  src: string;
+  alt?: string;
+}
+
+export interface ExpandableCarouselProps {
+  /** The images to display in the carousel. */
+  images: readonly ImageItem[];
+
+  /** The gap between the images in pixels. */
+  gap?: number;
+
+  /** The index of the image to display first. */
+  defaultActiveIndex?: number;
+
+  /** The flex-grow value for the expanded image. */
+  expandedFlex?: number;
+
+  /** The flex-grow value for the collapsed images. */
+  collapsedFlex?: number;
+
+  /** Whether the carousel should automatically advance to the next image. */
+  autoPlay?: boolean;
+
+  /** The interval in milliseconds between automatic advances. */
+  intervalMs?: number;
+
+  /** The label for the carousel, used for accessibility. */
+  label?: string;
+
+  /** Show the alt badge of the active image. */
+  showAlt?: boolean;
+
+  className?: string;
+}
+
+export function ExpandableCarousel({
+  images,
+  gap = 4,
+  defaultActiveIndex = 0,
+  expandedFlex = 4,
+  collapsedFlex = 1,
+  autoPlay = true,
+  intervalMs = 5000,
+  label = "Image carousel",
+  showAlt = false,
+  className = "",
+}: ExpandableCarouselProps) {
+  const [selection, setSelection] = useState(() => ({
+    index: Number.isFinite(defaultActiveIndex)
+      ? Math.trunc(defaultActiveIndex)
+      : 0,
+  }));
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const reducedMotion = useSyncExternalStore(
+    subscribeToPreference,
+    () => window.matchMedia(motionPreference).matches,
+    () => true,
+  );
+  const count = images.length;
+  const active = Math.max(0, Math.min(selection.index, count - 1));
+  const collapsed =
+    Number.isFinite(collapsedFlex) && collapsedFlex > 0 ? collapsedFlex : 1;
+  const expanded =
+    Number.isFinite(expandedFlex) && expandedFlex > collapsed
+      ? expandedFlex
+      : collapsed * 4;
+
+  useEffect(() => {
+    if (
+      !autoPlay ||
+      reducedMotion ||
+      count < 2 ||
+      !Number.isFinite(intervalMs) ||
+      intervalMs <= 0
+    )
+      return;
+    const timer = window.setTimeout(
+      () => setSelection({ index: (active + 1) % count }),
+      intervalMs,
+    );
+    return () => window.clearTimeout(timer);
+    // A fresh selection restarts the timer even when reselecting the current panel.
+  }, [selection, active, count, autoPlay, intervalMs, reducedMotion]);
+
+  function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight":
+        next = (index + 1) % count;
+        break;
+      case "ArrowLeft":
+        next = (index - 1 + count) % count;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = count - 1;
+        break;
+      case "Enter":
+      case " ":
+        event.preventDefault();
+      default:
+        return;
+    }
+    event.preventDefault();
+    setSelection({ index: next });
+    buttons.current[next]?.focus({ preventScroll: true });
+  }
+
+  if (!count) return null;
+
+  return (
+    <div
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={label}
+      className={`flex h-[clamp(11.5rem,36.8vw,27.6rem)] w-full overflow-hidden ${className}`}
+      style={{ gap }}
+    >
+      {images.map((image, index) => (
+        <button
+          key={image.id}
+          data-grow={index === active ? expanded : collapsed}
+          data-count={count}
+          ref={(element) => {
+            buttons.current[index] = element;
+          }}
+          type="button"
+          aria-label={image.alt?.trim() || `Image ${index + 1}`}
+          aria-pressed={index === active}
+          onClick={() => setSelection({ index })}
+          onKeyDown={(event) => navigate(event, index)}
+          className="relative min-w-[min(1px,calc(100%/attr(data-count_number,1)))] basis-0 grow-[attr(data-grow_number,1)] cursor-pointer overflow-hidden border-0 p-0 -outline-offset-4 transition-[flex-grow] duration-500 ease-out motion-reduce:transition-none"
+        >
+          {/* Native images keep the registry component usable outside Next.js. You can use <Image /> from 'next/image' instead. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={image.src}
+            alt={image.alt || ""}
+            draggable={false}
+            className="absolute inset-0 block size-full object-cover aspect-video"
+          />
+          {showAlt && image.alt && selection?.index === index && (
+            <span className="absolute bottom-1 left-1/2 -translate-x-1/2  block bg-black/70 px-3 py-1.5 rounded-lg text-xs text-foreground">
+              {image.alt}
+            </span>
+          )}
+        </button>
+      ))}
+    </div>
+  );
+}

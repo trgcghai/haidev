@@ -4,6 +4,18 @@
   "homepage": "https://haidev.id.vn",
   "items": [
     {
+      "name": "expandable-carousel",
+      "type": "registry:component",
+      "title": "Expandable Carousel",
+      "description": "Select an image to expand its panel in place.",
+      "files": [
+        {
+          "path": "registry/components/components/expandable-carousel/expandable-carousel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pagination",
       "type": "registry:component",
       "title": "Pagination",
