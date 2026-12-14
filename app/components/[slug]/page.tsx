@@ -104,8 +104,6 @@ const Page = async ({ params }: PageProps<"/components/[slug]">) => {
   }
   const toc = getTableOfContents(doc.content);
 
-  console.log("toc", toc);
-
   const { metadata, content } = doc;
 
   return (
