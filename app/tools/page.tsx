@@ -70,6 +70,11 @@ function getCollectionPageJsonLd(tools: Tool[]): WithContext<CollectionPage> {
         ),
       })),
     },
+    image:
+      CONFIG.USER.banner ||
+      absoluteUrl(
+        `/images?title=${encodeURIComponent("Tools - Công Hải")}&description=${encodeURIComponent(DESCRIPTION)}`,
+      ),
   };
 }
 
