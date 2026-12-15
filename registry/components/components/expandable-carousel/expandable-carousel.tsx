@@ -139,11 +139,16 @@ export function ExpandableCarousel({
         <motion.button
           key={image.id}
           initial={false}
-          animate={{ flexGrow: index === active ? expanded : collapsed }}
+          animate={index === active ? "expanded" : "collapsed"}
+          variants={{
+            expanded: { flexGrow: expanded },
+            collapsed: { flexGrow: collapsed },
+          }}
           transition={{
             type: "tween",
             duration: reducedMotion ? 0 : 0.5,
             ease: "easeOut",
+            when: index === active ? "beforeChildren" : undefined,
           }}
           data-count={count}
           style={ratio === "square" ? { height: squareSize } : undefined}
@@ -165,10 +170,25 @@ export function ExpandableCarousel({
             draggable={false}
             className="absolute inset-0 block size-full object-cover"
           />
-          {showAlt && image.alt && selection?.index === index && (
-            <span className="absolute bottom-1 left-1/2 -translate-x-1/2  block bg-black/70 px-3 py-1.5 rounded-lg text-xs text-foreground">
+          {showAlt && image.alt && (
+            <motion.span
+              aria-hidden="true"
+              variants={{
+                collapsed: {
+                  clipPath: "inset(0 50% round 0.5rem)",
+                  transition: { duration: 0.1, ease: "easeIn", type: "tween" },
+                },
+                expanded: { clipPath: "inset(0 0% round 0.5rem)" },
+              }}
+              transition={{
+                type: "tween",
+                duration: reducedMotion ? 0 : 0.1,
+                ease: "easeOut",
+              }}
+              className="absolute bottom-1 left-1/2 -translate-x-1/2 block bg-black/70 px-3 py-1.5 rounded-lg text-xs text-foreground"
+            >
               {image.alt}
-            </span>
+            </motion.span>
           )}
         </motion.button>
       ))}
