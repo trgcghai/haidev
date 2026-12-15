@@ -65,12 +65,17 @@ function getCollectionPageJsonLd(docs: Doc[]): WithContext<CollectionPage> {
         publisher: { "@id": JSON_LD_ID.person },
         author: { "@id": JSON_LD_ID.person },
         image:
-          doc.metadata.image ||
+          (doc.metadata.image && absoluteUrl(doc.metadata.image)) ||
           absoluteUrl(
             `/images?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`,
           ),
       })),
     },
+    image:
+      CONFIG.USER.banner ||
+      absoluteUrl(
+        `/images?title=${encodeURIComponent("Projects - Công Hải")}&description=${encodeURIComponent(DESCRIPTION)}`,
+      ),
   };
 }
 

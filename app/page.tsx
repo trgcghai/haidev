@@ -10,6 +10,7 @@ import { rootPageJsonLd } from "@/constants/json-ld";
 import Image from "next/image";
 import { MetricsBlock } from "@/components/metrics";
 import { uiCopy } from "@/lib/ui";
+import HomeLineNav from "@/components/common/home-line-nav";
 
 export default function Home() {
   return (
@@ -40,6 +41,10 @@ export default function Home() {
       <MetricsBlock dict={uiCopy.pages.insight} />
 
       <JsonLdScript data={rootPageJsonLd} />
+
+      <div className="fixed top-1/2 left-4 z-50 -translate-y-1/2 hidden 2xl:block">
+        <HomeLineNav dict={uiCopy.lineNav} />
+      </div>
     </>
   );
 }

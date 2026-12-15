@@ -22,6 +22,7 @@ import LinkGithubButton from "@/components/projects/link-github-button";
 import Carousel from "@/components/common/carousel";
 import { cn } from "@/lib/utils";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Space } from "lucide-react";
+import RequiredDot from "@/components/common/required-dot";
 
 export const components: MDXRemoteProps["components"] = {
   h1: (props: React.ComponentProps<"h1">) => (
@@ -155,6 +156,7 @@ export const components: MDXRemoteProps["components"] = {
   Step: ({ className, ...props }: React.ComponentProps<"h3">) => (
     <h3 className={cn("step font-medium", className)} {...props} />
   ),
+  RequiredDot,
 };
 
 export const iconComponents: MDXRemoteProps["components"] = {

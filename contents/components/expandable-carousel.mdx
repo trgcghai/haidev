@@ -1,0 +1,62 @@
+---
+title: Expandable Carousel
+description: Expand an image in place while keeping the rest of the gallery visible.
+createdAt: "2026-12-14"
+---
+
+## Examples
+
+### Grayscale
+
+Choose which panels appear in grayscale. With **Inactive panels** selected, the expanded image appears in color. Select another image to see the color follow the selection.
+
+<UsageExample name="expandable-carousel-grayscale" label="Grayscale modes" />
+
+### Show alt text
+
+Toggle **Show alt text** to show or hide the active image’s alt text badge.
+
+<UsageExample
+  name="expandable-carousel-show-alt"
+  label="Carousel with alt text"
+/>
+
+### Square images
+
+Set `ratio="square"` to give the expanded panel a 1:1 frame. The other panels share its height and show a narrower crop.
+
+<UsageExample name="expandable-carousel-square" label="Square images" />
+
+### Keyboard controls
+
+With a panel focused, use these keys to select an image. When reduced motion is enabled, autoplay pauses and each selection takes effect immediately.
+
+| Key                                                              | Action                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------- |
+| <Kbd><LucideArrowLeft /></Kbd> / <Kbd><LucideArrowRight /></Kbd> | Select the previous or next panel, wrapping at either end. |
+| <Kbd>Home</Kbd> / <Kbd>End</Kbd>                                 | Select the first or last panel.                            |
+
+### API reference
+
+| Prop                     | Default            | Type                            | Description                                                     |
+| ------------------------ | ------------------ | ------------------------------- | --------------------------------------------------------------- |
+| `images` <RequiredDot /> | -                  | `readonly ImageItem[]`          | Images in display order.                                        |
+| `gap`                    | `4`                | `number`                        | Space between adjacent panels in pixels.                        |
+| `grayscale`              | `"none"`           | `"none" \| "unactive" \| "all"` | Applies grayscale to no panels, inactive panels, or all panels. |
+| `ratio`                  | `"video"`          | `"video" \| "square"`           | The ratio of the displayed images.                              |
+| `defaultActiveIndex`     | `0`                | `number`                        | Zero-based index of the initially expanded panel.               |
+| `expandedFlex`           | `4`                | `number`                        | Flex weight of the active panel.                                |
+| `collapsedFlex`          | `1`                | `number`                        | Flex weight of each inactive panel.                             |
+| `autoPlay`               | `true`             | `boolean`                       | Auto change between images continuously                         |
+| `intervalMs`             | `5000`             | `number`                        | Interval time in milliseconds for changing images               |
+| `label`                  | `"Image carousel"` | `string`                        | Accessible name for the carousel.                               |
+| `showAlt`                | `false`            | `boolean`                       | Shows a badge alt text if existed.                              |
+| `className`              | `""`               | `string`                        | Additional classes for the carousel container.                  |
+
+#### Image item
+
+| Field                 | Type     | Description                              |
+| --------------------- | -------- | ---------------------------------------- |
+| `id` <RequiredDot />  | `string` | Unique key for the image across renders. |
+| `src` <RequiredDot /> | `string` | Image URL.                               |
+| `alt`                 | `string` | Names the panel for screen readers.      |

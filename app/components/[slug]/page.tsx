@@ -17,6 +17,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeftIcon } from "lucide-react";
 import type { Doc } from "@/types/document";
 import type { TechArticle, WithContext } from "schema-dts";
+import ComponentDetailLineNav from "@/components/common/component-detail-line-nav";
+import { getTableOfContents } from "fumadocs-core/content/toc";
 
 export async function generateStaticParams() {
   return (await getComponentDocs()).map(({ slug }) => ({ slug }));
@@ -53,6 +55,16 @@ export async function generateMetadata({
       siteName: CONFIG.SITE.name,
       publishedTime: createdAt ? new Date(createdAt).toISOString() : undefined,
       modifiedTime: updatedAt ? new Date(updatedAt).toISOString() : undefined,
+      images: {
+        url:
+          (doc.metadata.image && absoluteUrl(doc.metadata.image)) ||
+          absoluteUrl(
+            `/images?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`,
+          ),
+        width: 1200,
+        height: 630,
+        alt: doc.metadata.title,
+      },
     },
   };
 }
@@ -89,6 +101,11 @@ function getPageJsonLd(doc: Doc): WithContext<TechArticle> {
       name: "Components - Công Hải",
       url: absoluteUrl("/components"),
     },
+    image:
+      (doc.metadata.image && absoluteUrl(doc.metadata.image)) ||
+      absoluteUrl(
+        `/images?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`,
+      ),
   };
 }
 
@@ -100,6 +117,7 @@ const Page = async ({ params }: PageProps<"/components/[slug]">) => {
   if (!doc) {
     return notFound();
   }
+  const toc = getTableOfContents(doc.content);
 
   const { metadata, content } = doc;
 
@@ -154,6 +172,15 @@ const Page = async ({ params }: PageProps<"/components/[slug]">) => {
       <ComponentGuide slug={slug} title={metadata.title} />
 
       <MDX code={content} />
+
+      <div className="fixed top-33 right-4 z-50 hidden 2xl:block">
+        <ComponentDetailLineNav
+          items={toc.map((item) => ({
+            title: item.title?.toString() || "Untitled",
+            href: item.url,
+          }))}
+        />
+      </div>
     </>
   );
 };

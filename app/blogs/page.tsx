@@ -68,11 +68,16 @@ function getBlogJsonLd(posts: Doc[]): WithContext<Blog> {
         ?.split(",")
         .map((keyword) => keyword.trim()),
       image:
-        post.metadata.image ||
+        (post.metadata.image && absoluteUrl(post.metadata.image)) ||
         absoluteUrl(
           `/images?title=${encodeURIComponent(post.metadata.title)}&description=${encodeURIComponent(post.metadata.description)}`,
         ),
     })),
+    image:
+      CONFIG.USER.banner ||
+      absoluteUrl(
+        `/images?title=${encodeURIComponent("Blogs - Công Hải")}&description=${encodeURIComponent(DESCRIPTION)}`,
+      ),
   };
 }
 

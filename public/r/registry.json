@@ -4,12 +4,37 @@
   "homepage": "https://haidev.id.vn",
   "items": [
     {
+      "name": "expandable-carousel",
+      "type": "registry:component",
+      "title": "Expandable Carousel",
+      "description": "Select an image to expand its panel in place.",
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/components/components/expandable-carousel/expandable-carousel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:component",
+      "title": "Pagination",
+      "description": "Page navigation with an optional item count and page size selector.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "select"],
+      "files": [
+        {
+          "path": "registry/components/components/pagination/pagination.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "audio-player",
       "type": "registry:component",
       "title": "Audio Player",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "alert",
         "button",
@@ -30,9 +55,7 @@
       "name": "video-player",
       "type": "registry:component",
       "title": "Video Player",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "alert",
         "button",
@@ -67,23 +90,15 @@
           "type": "registry:component"
         }
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "button",
-        "tooltip"
-      ]
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "tooltip"]
     },
     {
       "name": "player-select",
       "type": "registry:component",
       "title": "Player Select",
       "description": "A Base UI select that can render its popup inside a fullscreen player.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/components/components/players/player-select.tsx",

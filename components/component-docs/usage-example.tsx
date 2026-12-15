@@ -5,17 +5,29 @@ import { CodeBlock } from "./code-block";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { examples } from "@/registry/components/examples/__index__";
 
+interface UsageExampleProps {
+  name: string;
+  label: string;
+  showCode?: boolean;
+}
+
 export async function UsageExample({
   name,
   label,
-}: {
-  name: string;
-  label: string;
-}) {
+  showCode = true,
+}: UsageExampleProps) {
   const { Component: Example, source } =
     examples[name as keyof typeof examples];
 
   const code = await readFile(path.resolve(source), "utf8");
+
+  if (!showCode) {
+    return (
+      <ComponentPreview fullWidth>
+        <Example />
+      </ComponentPreview>
+    );
+  }
 
   return (
     <Tabs defaultValue="preview">

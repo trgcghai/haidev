@@ -1,0 +1,56 @@
+---
+title: Pagination
+description: Navigate between pages, choose how many items to show, and see how many items are on the current page.
+createdAt: "2026-12-13"
+---
+
+## Examples
+
+### Basic usage
+
+Keep `page` and `pageSize` in the parent and calculate `totalPages` with `Math.ceil(totalItems / pageSize)`. When the page size changes, reset to page 1 so the current page stays in range. Try the last page at 10 items per page to see the count change to “3 of 83 items”.
+
+<UsageExample name="pagination-basic" label="Basic usage" />
+
+### Fixed page size
+
+Set `allowPageSizeChange={false}` to hide the page size selector. The item count stays visible as you move through the results in pages of 10.
+
+<UsageExample name="pagination-fixed-page-size" label="Fixed page size" />
+
+### Custom page sizes
+
+Pass `pageSizeOptions={[5, 15, 30]}` to offer those three sizes. This example starts at 5 items per page and recalculates the page count when you select a different size.
+
+<UsageExample name="pagination-custom-page-sizes" label="Custom page sizes" />
+
+### Hide on single page
+
+Set `showControlsOnlyWhenMultiplePages` to hide the page navigation when there is one page or fewer. Page size control is still visible.
+
+<UsageExample
+  name="pagination-multiple-pages-only"
+  label="Show controls only for multiple pages"
+/>
+
+### Hide the item count
+
+Set `showItemsCount={false}` to hide both the count and the page size selector.
+
+<UsageExample name="pagination-hidden-item-count" label="Hide the item count" />
+
+### API reference
+
+| Prop                                | Default             | Type                     |
+| ----------------------------------- | ------------------- | ------------------------ |
+| `page` <RequiredDot />              | -                   | `number`                 |
+| `totalPages` <RequiredDot />        | -                   | `number`                 |
+| `totalItems` <RequiredDot />        | -                   | `number`                 |
+| `pageSize` <RequiredDot />          | -                   | `number`                 |
+| `onPageChange` <RequiredDot />      | -                   | `(page: number) => void` |
+| `onPageSizeChange`                  | -                   | `(size: number) => void` |
+| `allowPageSizeChange`               | `true`              | `boolean`                |
+| `pageSizeOptions`                   | `[10, 20, 50, 100]` | `number[]`               |
+| `showControlsOnlyWhenMultiplePages` | `false`             | `boolean`                |
+| `showItemsCount`                    | `true`              | `boolean`                |
+| `className`                         | -                   | `string`                 |

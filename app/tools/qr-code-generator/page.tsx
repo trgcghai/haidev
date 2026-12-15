@@ -37,6 +37,7 @@ export async function generateMetadata() {
       type: "article",
       publishedTime: new Date(createdAt).toISOString(),
       modifiedTime: new Date(updatedAt).toISOString(),
+      images: [new URL(CONFIG.USER.banner, CONFIG.SITE.url).toString()],
     },
     icons: CONFIG.SITE.icons,
     authors: CONFIG.SITE.authors,
@@ -73,6 +74,11 @@ function getPageJsonLd(tool: Tool): WithContext<WebApplication> {
       name: "Tools - Công Hải",
       url: absoluteUrl("/tools"),
     },
+    image:
+      CONFIG.USER.banner ||
+      absoluteUrl(
+        `/images?title=${encodeURIComponent(tool.name)}&description=${encodeURIComponent(tool.description)}`,
+      ),
   };
 }
 
@@ -105,7 +111,7 @@ const Page = async () => {
         ])}
       />
 
-      <BackButton label={uiCopy.pages.tools.heading} />
+      <BackButton label={uiCopy.pages.tools.heading} url={ROUTES.TOOLS.url} />
 
       <Suspense
         fallback={
