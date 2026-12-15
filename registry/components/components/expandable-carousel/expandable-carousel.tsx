@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { ImageOff } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
@@ -8,6 +9,42 @@ export interface ImageItem {
   id: string;
   src: string;
   alt?: string;
+}
+
+function PanelImage({
+  image,
+  grayscale,
+}: {
+  image: ImageItem;
+  grayscale: boolean;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed || !image.src?.trim()) {
+    return (
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 grid place-items-center bg-gray-200 dark:bg-gray-500"
+      >
+        <ImageOff className="size-8 text-gray-400 dark:text-gray-200" />
+      </span>
+    );
+  }
+
+  return (
+    // Native images keep the registry component usable outside Next.js. If you are using Next.js, you can replace this with the `next/image` component for better performance.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={image.src}
+      alt={image.alt || ""}
+      draggable={false}
+      onError={() => setFailed(true)}
+      className={cn(
+        "absolute inset-0 block size-full object-cover",
+        grayscale && "grayscale",
+      )}
+    />
+  );
 }
 
 export interface ExpandableCarouselProps {
@@ -166,17 +203,13 @@ export function ExpandableCarousel({
           onKeyDown={(event) => navigate(event, index)}
           className="relative min-w-[min(1px,calc(100%/attr(data-count_number,1)))] basis-0 cursor-pointer overflow-hidden border-0 p-0 -outline-offset-4"
         >
-          {/* Native images keep the registry component usable outside Next.js. You can use <Image /> from 'next/image' instead. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={image.src}
-            alt={image.alt || ""}
-            draggable={false}
-            className={cn(
-              "absolute inset-0 block size-full object-cover",
-              grayscale === "unactive" && index !== active && "grayscale",
-              grayscale === "all" && "grayscale",
-            )}
+          <PanelImage
+            key={image.src}
+            image={image}
+            grayscale={
+              grayscale === "all" ||
+              (grayscale === "unactive" && index !== active)
+            }
           />
           {showAlt && image.alt && (
             <motion.span
