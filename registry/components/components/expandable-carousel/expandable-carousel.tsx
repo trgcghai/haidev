@@ -1,21 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import {
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type KeyboardEvent,
-} from "react";
-
-const motionPreference = "(prefers-reduced-motion: reduce)";
-
-function subscribeToPreference(update: () => void) {
-  const query = window.matchMedia(motionPreference);
-  query.addEventListener("change", update);
-  return () => query.removeEventListener("change", update);
-}
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 export interface ImageItem {
   id: string;
@@ -76,11 +63,7 @@ export function ExpandableCarousel({
       : 0,
   }));
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-  const reducedMotion = useSyncExternalStore(
-    subscribeToPreference,
-    () => window.matchMedia(motionPreference).matches,
-    () => true,
-  );
+  const reducedMotion = useReducedMotion() ?? true;
   const count = images.length;
   const active = Math.max(0, Math.min(selection.index, count - 1));
   const collapsed =
@@ -153,9 +136,15 @@ export function ExpandableCarousel({
       style={{ gap }}
     >
       {images.map((image, index) => (
-        <button
+        <motion.button
           key={image.id}
-          data-grow={index === active ? expanded : collapsed}
+          initial={false}
+          animate={{ flexGrow: index === active ? expanded : collapsed }}
+          transition={{
+            type: "tween",
+            duration: reducedMotion ? 0 : 0.5,
+            ease: "easeOut",
+          }}
           data-count={count}
           style={ratio === "square" ? { height: squareSize } : undefined}
           ref={(element) => {
@@ -166,7 +155,7 @@ export function ExpandableCarousel({
           aria-pressed={index === active}
           onClick={() => setSelection({ index })}
           onKeyDown={(event) => navigate(event, index)}
-          className="relative min-w-[min(1px,calc(100%/attr(data-count_number,1)))] basis-0 grow-[attr(data-grow_number,1)] cursor-pointer overflow-hidden border-0 p-0 -outline-offset-4 transition-[flex-grow] duration-500 ease-out motion-reduce:transition-none"
+          className="relative min-w-[min(1px,calc(100%/attr(data-count_number,1)))] basis-0 cursor-pointer overflow-hidden border-0 p-0 -outline-offset-4"
         >
           {/* Native images keep the registry component usable outside Next.js. You can use <Image /> from 'next/image' instead. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -181,7 +170,7 @@ export function ExpandableCarousel({
               {image.alt}
             </span>
           )}
-        </button>
+        </motion.button>
       ))}
     </div>
   );

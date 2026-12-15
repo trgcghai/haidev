@@ -8,6 +8,7 @@
       "type": "registry:component",
       "title": "Expandable Carousel",
       "description": "Select an image to expand its panel in place.",
+      "dependencies": ["motion"],
       "files": [
         {
           "path": "registry/components/components/expandable-carousel/expandable-carousel.tsx",
