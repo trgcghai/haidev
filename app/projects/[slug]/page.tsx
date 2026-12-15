@@ -51,6 +51,16 @@ export async function generateMetadata({
       type: "article",
       publishedTime: new Date(createdAt).toISOString(),
       modifiedTime: new Date(updatedAt).toISOString(),
+      images: {
+        url:
+          (doc.metadata.image && absoluteUrl(doc.metadata.image)) ||
+          absoluteUrl(
+            `/images?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`,
+          ),
+        width: 1200,
+        height: 630,
+        alt: doc.metadata.title,
+      },
     },
     keywords: doc.metadata.keywords
       ?.split(",")
@@ -84,7 +94,7 @@ function getPageJsonLd(doc: Doc): WithContext<SoftwareApplication> {
       .concat(CONFIG.USER.keywords)
       .join(","),
     image:
-      doc.metadata.image ||
+      (doc.metadata.image && absoluteUrl(doc.metadata.image)) ||
       absoluteUrl(
         `/images?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`,
       ),

@@ -6,6 +6,7 @@ import {
 } from "@/components/providers/JsonLdScript";
 import { CONFIG } from "@/constants/config";
 import { Metadata } from "next";
+import { absoluteUrl } from "@/lib/utils";
 
 const title = "Insights";
 const description =
@@ -26,7 +27,11 @@ export const metadata: Metadata = {
     siteName: CONFIG.SITE.name,
     locale: CONFIG.SITE.locale,
     images: {
-      url: `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`,
+      url:
+        CONFIG.USER.banner ||
+        absoluteUrl(
+          `/images?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`,
+        ),
       width: 1200,
       height: 630,
       alt: title,
