@@ -41,6 +41,9 @@ export interface ExpandableCarouselProps {
   /** Use a square expanded panel or the default responsive video frame. */
   ratio?: "video" | "square";
 
+  /** Grayscale effect for images. */
+  grayscale?: "unactive" | "all" | "none";
+
   className?: string;
 }
 
@@ -55,6 +58,7 @@ export function ExpandableCarousel({
   label = "Image carousel",
   showAlt = false,
   ratio = "video",
+  grayscale = "none",
   className = "",
 }: ExpandableCarouselProps) {
   const [selection, setSelection] = useState(() => ({
@@ -168,7 +172,11 @@ export function ExpandableCarousel({
             src={image.src}
             alt={image.alt || ""}
             draggable={false}
-            className="absolute inset-0 block size-full object-cover"
+            className={cn(
+              "absolute inset-0 block size-full object-cover",
+              grayscale === "unactive" && index !== active && "grayscale",
+              grayscale === "all" && "grayscale",
+            )}
           />
           {showAlt && image.alt && (
             <motion.span

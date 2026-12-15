@@ -8,6 +8,7 @@ import AudioPlayerControlled from "./player/audio-player-controlled";
 import VideoPlayerStandalone from "./player/video-player-standalone";
 import VideoPlayerControlled from "./player/video-player-controlled";
 import ExpandableCarouselBasic from "./expandable-carousel/expandable-carousel-basic";
+import ExpandableCarouselGrayscale from "./expandable-carousel/expandable-carousel-grayscale";
 import ExpandableCarouselSquare from "@/registry/components/examples/expandable-carousel/expandable-carousel-square";
 import ExpandableCarouselShowAlt from "@/registry/components/examples/expandable-carousel/expandable-carousel-show-alt";
 
@@ -77,6 +78,11 @@ const expandableCarouselShowAlt = {
 
 export const examples = {
   "expandable-carousel": expandableCarousel,
+  "expandable-carousel-grayscale": {
+    Component: ExpandableCarouselGrayscale,
+    source:
+      "registry/components/examples/expandable-carousel/expandable-carousel-grayscale.tsx",
+  },
   "expandable-carousel-square": expandableCarouselSquare,
   "expandable-carousel-show-alt": expandableCarouselShowAlt,
 

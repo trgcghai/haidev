@@ -109,6 +109,7 @@ const Page = async () => {
               description={doc.metadata.description}
               pinned={doc.metadata.pinned}
               url={`${ROUTES.COMPONENTS.url}/${doc.slug}`}
+              className={doc.slug == "expandable-carousel" ? "col-span-2" : ""}
             />
           ))}
         </div>

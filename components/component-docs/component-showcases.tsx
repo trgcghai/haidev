@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PinIcon } from "lucide-react";
 import { UsageExample } from "@/components/component-docs/usage-example";
+import { cn } from "@/lib/utils";
 
 export type ComponentShowcaseItemProps = {
   url: string;
@@ -8,6 +9,7 @@ export type ComponentShowcaseItemProps = {
   name: string;
   description: string;
   pinned: boolean | null | undefined;
+  className?: string;
 };
 
 export function ComponentShowcaseItem({
@@ -16,10 +18,16 @@ export function ComponentShowcaseItem({
   name,
   description,
   pinned,
+  className,
 }: ComponentShowcaseItemProps) {
   return (
-    <div className="flex flex-col gap-2 p-2 transition-[background-color] ease-out hover:bg-accent/30 rounded-xl">
-      <div className="relative aspect-video">
+    <div
+      className={cn(
+        "flex flex-col gap-2 p-2 transition-[background-color] ease-out hover:bg-accent/30 rounded-xl",
+        className,
+      )}
+    >
+      <div className="relative">
         <UsageExample name={slug} label={name} showCode={false} />
       </div>
 

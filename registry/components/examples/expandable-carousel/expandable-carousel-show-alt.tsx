@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { ExpandableCarousel } from "@/registry/components/components/expandable-carousel/expandable-carousel";
 
 const images = [
@@ -24,13 +28,21 @@ const images = [
 ];
 
 export default function ExpandableCarouselShowAlt() {
+  const [showAlt, setShowAlt] = useState(true);
+
   return (
-    <ExpandableCarousel
-      images={images}
-      label="Makeine scenes"
-      gap={4}
-      className="rounded-xl"
-      showAlt
-    />
+    <div className="grid w-full gap-4">
+      <label className="flex w-fit items-center gap-2 text-sm">
+        <Checkbox checked={showAlt} onCheckedChange={setShowAlt} />
+        Show alt text
+      </label>
+      <ExpandableCarousel
+        images={images}
+        label="Makeine scenes"
+        gap={4}
+        className="rounded-xl"
+        showAlt={showAlt}
+      />
+    </div>
   );
 }
