@@ -79,7 +79,7 @@ export interface ExpandableCarouselProps {
   ratio?: "video" | "square";
 
   /** Grayscale effect for images. */
-  grayscale?: "unactive" | "all" | "none";
+  grayscale?: "inactive" | "all" | "none";
 
   className?: string;
 }
@@ -208,7 +208,7 @@ export function ExpandableCarousel({
             image={image}
             grayscale={
               grayscale === "all" ||
-              (grayscale === "unactive" && index !== active)
+              (grayscale === "inactive" && index !== active)
             }
           />
           {showAlt && image.alt && (

@@ -110,14 +110,10 @@ export function Pagination({
           <span>
             {firstItem} - {lastItem} of {totalItems} items
           </span>
-          {allowPageSizeChange && (
+          {allowPageSizeChange && onPageSizeChange && (
             <Select
               value={String(pageSize)}
-              onValueChange={(v) => {
-                if (allowPageSizeChange && onPageSizeChange) {
-                  onPageSizeChange(Number(v));
-                }
-              }}
+              onValueChange={(v) => onPageSizeChange(Number(v))}
             >
               <SelectTrigger className="w-20">
                 <SelectValue />

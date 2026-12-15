@@ -13,13 +13,13 @@ const images = [
 
 const modes = [
   { value: "none", label: "None" },
-  { value: "unactive", label: "Inactive panels" },
+  { value: "inactive", label: "Inactive panels" },
   { value: "all", label: "All panels" },
 ] as const;
 
 export default function ExpandableCarouselGrayscale() {
   const [grayscale, setGrayscale] =
-    useState<(typeof modes)[number]["value"]>("unactive");
+    useState<(typeof modes)[number]["value"]>("inactive");
 
   return (
     <div className="grid w-full gap-4">
