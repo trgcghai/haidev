@@ -55,6 +55,16 @@ export async function generateMetadata({
       siteName: CONFIG.SITE.name,
       publishedTime: createdAt ? new Date(createdAt).toISOString() : undefined,
       modifiedTime: updatedAt ? new Date(updatedAt).toISOString() : undefined,
+      images: {
+        url:
+          (doc.metadata.image && absoluteUrl(doc.metadata.image)) ||
+          absoluteUrl(
+            `/images?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`,
+          ),
+        width: 1200,
+        height: 630,
+        alt: doc.metadata.title,
+      },
     },
   };
 }
@@ -91,6 +101,11 @@ function getPageJsonLd(doc: Doc): WithContext<TechArticle> {
       name: "Components - Công Hải",
       url: absoluteUrl("/components"),
     },
+    image:
+      (doc.metadata.image && absoluteUrl(doc.metadata.image)) ||
+      absoluteUrl(
+        `/images?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`,
+      ),
   };
 }
 

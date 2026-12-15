@@ -15,28 +15,26 @@ import { ComponentCard } from "@/components/component-docs/component-card";
 const DESCRIPTION =
   "Preview React components, explore their source, and install them in your project.";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: "Components - Công Hải",
-    description: DESCRIPTION,
-    openGraph: {
-      url: absoluteUrl("/components"),
-      type: "website",
-      title: CONFIG.SITE.title,
-      description: CONFIG.USER.description,
-      countryName: CONFIG.USER.address,
-      siteName: CONFIG.SITE.name,
-      locale: CONFIG.SITE.locale,
-      images: [new URL(CONFIG.USER.banner, CONFIG.SITE.url).toString()],
-    },
-    keywords: CONFIG.USER.keywords,
-    alternates: { canonical: absoluteUrl("/components") },
-    icons: CONFIG.SITE.icons,
-    authors: CONFIG.SITE.authors,
-    creator: CONFIG.SITE.creator,
-    publisher: CONFIG.SITE.publisher,
-  };
-}
+export const metadata: Metadata = {
+  title: "Components - Công Hải",
+  description: DESCRIPTION,
+  openGraph: {
+    url: absoluteUrl("/components"),
+    type: "website",
+    title: CONFIG.SITE.title,
+    description: CONFIG.USER.description,
+    countryName: CONFIG.USER.address,
+    siteName: CONFIG.SITE.name,
+    locale: CONFIG.SITE.locale,
+    images: [new URL(CONFIG.USER.banner, CONFIG.SITE.url).toString()],
+  },
+  keywords: CONFIG.USER.keywords,
+  alternates: { canonical: absoluteUrl("/components") },
+  icons: CONFIG.SITE.icons,
+  authors: CONFIG.SITE.authors,
+  creator: CONFIG.SITE.creator,
+  publisher: CONFIG.SITE.publisher,
+};
 
 function getCollectionPageJsonLd(docs: Doc[]): WithContext<CollectionPage> {
   return {
@@ -64,12 +62,17 @@ function getCollectionPageJsonLd(docs: Doc[]): WithContext<CollectionPage> {
         publisher: { "@id": JSON_LD_ID.person },
         author: { "@id": JSON_LD_ID.person },
         image:
-          doc.metadata.image ||
+          (doc.metadata.image && absoluteUrl(doc.metadata.image)) ||
           absoluteUrl(
             `/images?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`,
           ),
       })),
     },
+    image:
+      CONFIG.USER.banner ||
+      absoluteUrl(
+        `/images?title=${encodeURIComponent("Components - Công Hải")}&description=${encodeURIComponent(DESCRIPTION)}`,
+      ),
   };
 }
 
