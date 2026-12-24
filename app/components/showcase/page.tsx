@@ -101,19 +101,29 @@ const Page = async () => {
       <BackButton label="Components" url={ROUTES.COMPONENTS.url} />
       <div className="relative py-4 -mx-1">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {docs.map((doc) => (
-            <ComponentShowcaseItem
-              key={doc.slug}
-              slug={doc.slug}
-              name={doc.metadata.title}
-              description={doc.metadata.description}
-              pinned={doc.metadata.pinned}
-              url={`${ROUTES.COMPONENTS.url}/${doc.slug}`}
-              className={
-                doc.slug == "expandable-carousel" ? "sm:col-span-2" : ""
-              }
-            />
-          ))}
+          {docs.map((doc) => {
+            let docCN = "";
+
+            switch (doc.slug) {
+              case "expandable-carousel":
+              case "video-player":
+              case "image-stack-hover":
+                docCN += "sm:col-span-2";
+                break;
+            }
+
+            return (
+              <ComponentShowcaseItem
+                key={doc.slug}
+                slug={doc.slug}
+                name={doc.metadata.title}
+                description={doc.metadata.description}
+                pinned={doc.metadata.pinned}
+                url={`${ROUTES.COMPONENTS.url}/${doc.slug}`}
+                className={docCN}
+              />
+            );
+          })}
         </div>
       </div>
     </>

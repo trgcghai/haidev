@@ -1,3 +1,5 @@
+import ImageStackHoverBasic from "./image-stack-hover/image-stack-hover-basic";
+import ImageStackHoverToggleable from "./image-stack-hover/image-stack-hover-toggleable";
 import CheckboxCheckBasic from "./checkbox-check/checkbox-check-basic";
 import CheckboxCheckStates from "./checkbox-check/checkbox-check-states";
 import IconSwapBasic from "./icon-swap/icon-swap-basic";
@@ -81,6 +83,16 @@ const expandableCarouselShowAlt = {
 };
 
 export const examples = {
+  "image-stack-hover": {
+    Component: ImageStackHoverBasic,
+    source:
+      "registry/components/examples/image-stack-hover/image-stack-hover-basic.tsx",
+  },
+  "image-stack-hover-toggleable": {
+    Component: ImageStackHoverToggleable,
+    source:
+      "registry/components/examples/image-stack-hover/image-stack-hover-toggleable.tsx",
+  },
   "checkbox-check": {
     Component: CheckboxCheckBasic,
     source:

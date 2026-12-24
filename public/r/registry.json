@@ -4,6 +4,18 @@
   "homepage": "https://haidev.id.vn",
   "items": [
     {
+      "name": "image-stack-hover",
+      "type": "registry:component",
+      "title": "Image Stack Hover",
+      "description": "Fan out a stack of images on hover or focus, with optional click-to-pin.",
+      "files": [
+        {
+          "path": "registry/components/components/image-stack-hover/image-stack-hover.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "checkbox-check",
       "type": "registry:component",
       "title": "Checkbox Check",
