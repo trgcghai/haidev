@@ -1,0 +1,83 @@
+.overlay {
+  height: 0;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  /* Follow the background animation control on the body. */
+  animation-play-state: inherit;
+}
+
+.trim {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.hat {
+  position: absolute;
+  left: -3px;
+  bottom: calc(100% - 11px);
+  width: 38px;
+  pointer-events: none;
+  transform-origin: 37.5% 100%;
+  transform: rotate(-16deg) scaleX(-1);
+}
+
+.tree {
+  position: fixed;
+  right: env(safe-area-inset-right, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+  width: clamp(40px, 6.25vw, 95px);
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  animation-play-state: inherit;
+}
+
+.flake {
+  position: absolute;
+  top: -20px;
+  color: #668ca4;
+  opacity: 0.66;
+  animation: snowfall linear infinite;
+  animation-play-state: inherit;
+}
+
+:global(.dark) .flake {
+  color: #e0eff9;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(14px, 51vh) rotate(32deg);
+  }
+  to {
+    transform: translate(-6px, calc(100vh + 24px)) rotate(65deg);
+  }
+}
+
+@media (max-width: 40rem) {
+  .flake:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
+
+@media print, (forced-colors: active) {
+  .overlay,
+  .hat {
+    display: none;
+  }
+}
