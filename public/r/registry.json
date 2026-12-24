@@ -4,6 +4,20 @@
   "homepage": "https://haidev.id.vn",
   "items": [
     {
+      "name": "icon-swap",
+      "type": "registry:component",
+      "title": "Icon Swap",
+      "description": "A toggle button that rotates and scales between two icons.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "registry/components/components/icon-swap/icon-swap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "expandable-carousel",
       "type": "registry:component",
       "title": "Expandable Carousel",

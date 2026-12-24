@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { IconSwap } from "@/registry/components/components/icon-swap/icon-swap";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
@@ -32,15 +32,16 @@ export function AnimationToggle({
     <Tooltip>
       <TooltipTrigger
         render={
-          <Button
+          <IconSwap
+            fromIcon={<Play />}
+            toIcon={<Pause />}
+            pressed={isAnimating}
             variant="outline"
             size="icon"
             onClick={() => setIsAnimating((prev) => !prev)}
-            aria-label="Toggle animation"
+            aria-label="Background animation"
             className="text-xl"
-          >
-            {isAnimating ? <Pause /> : <Play />}
-          </Button>
+          />
         }
       />
       <TooltipContent side="bottom">
