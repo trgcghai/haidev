@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-swap",
+  "title": "Icon Swap",
+  "description": "A toggle button that rotates and scales between two icons.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/components/components/icon-swap/icon-swap.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\nimport {\n  isValidElement,\n  useState,\n  type ComponentProps,\n  type ReactNode,\n} from \"react\";\nimport { Button } from \"@/components/ui/button\";\n\nexport type IconSwapProps = Omit<\n  ComponentProps<\"button\">,\n  \"children\" | \"aria-pressed\"\n> &\n  Pick<ComponentProps<typeof Button>, \"size\" | \"variant\"> & {\n    fromIcon: ReactNode;\n    toIcon: ReactNode;\n    pressed?: boolean;\n  };\n\nexport function IconSwap({\n  fromIcon,\n  toIcon,\n  pressed: controlledPressed,\n  size = \"icon\",\n  type = \"button\",\n  onClick,\n  \"aria-label\": label = \"Toggle icon\",\n  ...props\n}: IconSwapProps) {\n  const [localPressed, setLocalPressed] = useState(false);\n  const pressed = controlledPressed ?? localPressed;\n  const icon = pressed ? toIcon : fromIcon;\n  const reduceMotion = useReducedMotion();\n\n  return (\n    <Button\n      {...props}\n      size={size}\n      type={type}\n      aria-label={label}\n      aria-pressed={pressed}\n      onClick={(event) => {\n        onClick?.(event);\n        if (!event.defaultPrevented && controlledPressed === undefined) {\n          setLocalPressed((previous) => !previous);\n        }\n      }}\n    >\n      <motion.span\n        key={`${pressed}-${isValidElement(icon) ? (icon.key ?? \"\") : \"\"}`}\n        aria-hidden=\"true\"\n        className=\"inline-flex\"\n        initial={reduceMotion ? false : { rotate: -55, scale: 0.6 }}\n        animate={{ rotate: 0, scale: 1 }}\n      >\n        {icon}\n      </motion.span>\n    </Button>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

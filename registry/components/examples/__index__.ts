@@ -1,3 +1,5 @@
+import IconSwapBasic from "./icon-swap/icon-swap-basic";
+import IconSwapVariants from "./icon-swap/icon-swap-variants";
 import PaginationBasic from "./pagination/pagination-basic";
 import PaginationFixedPageSize from "./pagination/pagination-fixed-page-size";
 import PaginationCustomPageSizes from "./pagination/pagination-custom-page-sizes";
@@ -77,6 +79,14 @@ const expandableCarouselShowAlt = {
 };
 
 export const examples = {
+  "icon-swap": {
+    Component: IconSwapBasic,
+    source: "registry/components/examples/icon-swap/icon-swap-basic.tsx",
+  },
+  "icon-swap-variants": {
+    Component: IconSwapVariants,
+    source: "registry/components/examples/icon-swap/icon-swap-variants.tsx",
+  },
   "expandable-carousel": expandableCarousel,
   "expandable-carousel-grayscale": {
     Component: ExpandableCarouselGrayscale,

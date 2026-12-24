@@ -1,0 +1,29 @@
+---
+title: Icon Swap
+description: Toggle between two icons with a short rotation and scale animation.
+createdAt: "2026-12-24"
+---
+
+## Examples
+
+### Icon pairs
+
+Try the play/pause, favorite, bookmark, and mute buttons. Each toggles independently.
+
+<UsageExample name="icon-swap-variants" label="Icon pairs" />
+
+### API reference
+
+| Prop                       | Default         | Type                                   | Description                                                        |
+| -------------------------- | --------------- | -------------------------------------- | ------------------------------------------------------------------ |
+| `fromIcon` <RequiredDot /> | –               | `ReactNode`                            | Icon shown initially and whenever the toggle is off.               |
+| `toIcon` <RequiredDot />   | –               | `ReactNode`                            | Icon shown whenever the toggle is on.                              |
+| `pressed`                  | –               | `boolean`                              | Controls the toggle from external state, such as the active theme. |
+| `className`                | –               | `string`                               | Additional classes on the button.                                  |
+| `size`                     | `"icon"`        | `Button` size                          | Uses the installed shadcn button’s sizes.                          |
+| `variant`                  | `"default"`     | `Button` variant                       | Uses the installed shadcn button’s variants.                       |
+| `aria-label`               | `"Toggle icon"` | `string`                               | Names the action for assistive technologies.                       |
+| `disabled`                 | `false`         | `boolean`                              | Disables the toggle.                                               |
+| `onClick`                  | –               | `MouseEventHandler<HTMLButtonElement>` | Runs before the icon changes.                                      |
+
+Other native button props, including `id`, `title`, `ref`, and `type`, pass through to the button. The default `type="button"` prevents accidental form submission.
