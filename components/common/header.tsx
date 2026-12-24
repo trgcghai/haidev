@@ -16,10 +16,10 @@ import { CONFIG } from "@/constants/config";
 import { Menu } from "lucide-react";
 import { uiCopy } from "@/lib/ui";
 
-const Header = () => {
+const Header = ({ logoDecoration }: { logoDecoration?: React.ReactNode }) => {
   return (
     <div className="container max-w-7xl mt-8 mx-auto border rounded-sm px-4 py-2 flex items-center justify-between bg-neutral-50/40 dark:bg-neutral-800/40">
-      <Link href="/" className="flex items-center gap-2 shrink-0">
+      <Link href="/" className="relative flex items-center gap-2 shrink-0">
         <Image
           src="/logo/svg/logo-empty-black.svg"
           alt="Logo"
@@ -27,6 +27,7 @@ const Header = () => {
           height={50}
           className="aspect-square"
         />
+        {logoDecoration}
       </Link>
 
       <div className="hidden md:flex items-center gap-2 flex-1 justify-end">
