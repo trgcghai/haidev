@@ -1,0 +1,25 @@
+---
+title: Checkbox Check
+description: A native checkbox that draws its checkmark from left to right.
+createdAt: "2026-12-24"
+---
+
+## Examples
+
+### Checkbox states
+
+Toggle email notifications to update a value held in React state. Required notifications stay checked and disabled. With reduced motion enabled, the checkmark appears immediately.
+
+<UsageExample name="checkbox-check-states" label="Checkbox states" />
+
+### API reference
+
+| Prop             | Default | Type                                   | Description                                                                |
+| ---------------- | ------- | -------------------------------------- | -------------------------------------------------------------------------- |
+| `checked`        | –       | `boolean`                              | Sets the checked state from the parent. Pair with `onChange` to update it. |
+| `defaultChecked` | `false` | `boolean`                              | Sets the initial state of an uncontrolled checkbox.                        |
+| `onChange`       | –       | `ChangeEventHandler<HTMLInputElement>` | Read the new value from `event.currentTarget.checked`.                     |
+| `disabled`       | `false` | `boolean`                              | Disables the input.                                                        |
+| `className`      | –       | `string`                               | Adds classes to the input, including size and checked colors.              |
+
+The box is `1.3em` wide and tall. Set a Tailwind text size such as `text-sm` on the label to scale the box and checkmark together. Wrap the checkbox in a label or associate a label with its `id`. Native input props such as `name`, `value`, `required`, and `ref` pass through to the checkbox.
