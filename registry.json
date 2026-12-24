@@ -4,6 +4,18 @@
   "homepage": "https://haidev.id.vn",
   "items": [
     {
+      "name": "checkbox-check",
+      "type": "registry:component",
+      "title": "Checkbox Check",
+      "description": "A native checkbox that draws its checkmark from left to right.",
+      "files": [
+        {
+          "path": "registry/components/components/checkbox-check/checkbox-check.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-swap",
       "type": "registry:component",
       "title": "Icon Swap",

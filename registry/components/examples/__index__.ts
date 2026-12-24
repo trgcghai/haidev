@@ -1,3 +1,5 @@
+import CheckboxCheckBasic from "./checkbox-check/checkbox-check-basic";
+import CheckboxCheckStates from "./checkbox-check/checkbox-check-states";
 import IconSwapBasic from "./icon-swap/icon-swap-basic";
 import IconSwapVariants from "./icon-swap/icon-swap-variants";
 import PaginationBasic from "./pagination/pagination-basic";
@@ -79,6 +81,16 @@ const expandableCarouselShowAlt = {
 };
 
 export const examples = {
+  "checkbox-check": {
+    Component: CheckboxCheckBasic,
+    source:
+      "registry/components/examples/checkbox-check/checkbox-check-basic.tsx",
+  },
+  "checkbox-check-states": {
+    Component: CheckboxCheckStates,
+    source:
+      "registry/components/examples/checkbox-check/checkbox-check-states.tsx",
+  },
   "icon-swap": {
     Component: IconSwapBasic,
     source: "registry/components/examples/icon-swap/icon-swap-basic.tsx",
